@@ -1,0 +1,117 @@
+/* HosPRO NDA — styles (match hospro.co.uk: Manrope, navy/teal) */
+:root{
+  --navy:#14232f; --navy-2:#1d3240; --teal:#20b2a2; --teal-dk:#159187;
+  --paper:#f6f8f8; --wash:#e8f5f3; --ink:#14232f; --slate:#5a6b78; --line:#dde5e6;
+  --amber:#b85c0c; --amber-bg:#fdf0e4; --ok:#117a4a; --ok-bg:#dcf2e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-dk);text-decoration:none;font-weight:600}
+a:hover{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.wrap-narrow{max-width:760px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+header.top{background:var(--navy);color:#fff;padding:16px 0;border-bottom:3px solid var(--teal)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header.top .logo{font-size:22px;font-weight:800;letter-spacing:-.5px;color:#fff}
+header.top .logo span{color:var(--teal)}
+header.top .meta{font-size:12px;color:#a8bcc4;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+
+main{padding:40px 0 80px}
+
+h1{font-size:30px;font-weight:800;color:var(--navy);letter-spacing:-.5px;margin-bottom:8px}
+h2{font-size:20px;font-weight:800;color:var(--navy);margin:28px 0 12px}
+h3{font-size:16px;font-weight:800;color:var(--navy);margin:16px 0 6px}
+p{margin-bottom:10px;color:var(--ink)}
+.lead{font-size:17px;color:var(--slate);margin-bottom:24px}
+
+/* cards & form */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}
+.card.tint{background:var(--wash);border-color:transparent}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+.form-row.one{grid-template-columns:1fr}
+@media(max-width:640px){.form-row{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.field .hint{font-size:12px;color:var(--slate);margin-top:3px}
+.field input,.field textarea,.field select{
+  width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);
+  border-radius:9px;background:#fff;color:var(--ink);transition:.15s
+}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--teal)}
+.field.bad input,.field.bad textarea,.field.bad select{border-color:#c0392b}
+
+/* buttons */
+.btn{display:inline-block;background:var(--teal);color:#fff;font:inherit;font-weight:700;font-size:15px;
+  padding:12px 22px;border:none;border-radius:9px;cursor:pointer;transition:.15s;text-decoration:none}
+.btn:hover{background:var(--teal-dk)}
+.btn.navy{background:var(--navy)}.btn.navy:hover{background:var(--navy-2)}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--navy);color:var(--navy)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.big{font-size:17px;padding:16px 28px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+
+/* status pills */
+.pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:3px 10px;border-radius:999px;text-transform:uppercase}
+.pill.sent{background:var(--amber-bg);color:var(--amber)}
+.pill.viewed{background:#eef2f6;color:var(--navy)}
+.pill.signed{background:var(--ok-bg);color:var(--ok)}
+.pill.declined{background:#fbeaea;color:#b3261e}
+.pill.draft{background:#eef2f6;color:var(--slate)}
+
+/* table */
+table.ndas{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.ndas th{background:var(--navy);color:#fff;text-align:left;padding:12px 14px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+table.ndas td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+table.ndas tr:last-child td{border-bottom:none}
+table.ndas tr.row{cursor:pointer}
+table.ndas tr.row:hover{background:var(--wash)}
+.empty{text-align:center;padding:36px;color:var(--slate);background:#fff;border:1px dashed var(--line);border-radius:14px}
+
+/* gate */
+#gate{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+#gate .box{background:#fff;border-radius:16px;padding:36px 30px;max-width:380px;width:100%;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+#gate h2{margin:0 0 8px}
+#gate p{color:var(--slate);font-size:14px;margin-bottom:16px}
+#gate input{font-size:28px;letter-spacing:.5em;text-align:center;padding:12px;border:2px solid var(--line);border-radius:10px;width:100%;margin-bottom:12px;font-family:inherit}
+#gate input:focus{outline:none;border-color:var(--teal)}
+#gate .err{color:#b3261e;font-weight:700;font-size:13px;min-height:18px;margin-bottom:10px}
+
+/* NDA document panel (sign page) */
+.doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;max-height:520px;overflow-y:auto;
+  font-family:"Georgia",serif;font-size:14.5px;line-height:1.7;color:#222;white-space:pre-wrap;scroll-behavior:smooth}
+.doc-wrap{position:relative}
+.scroll-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;
+  font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;pointer-events:none;opacity:1;transition:.3s}
+.scroll-hint.hide{opacity:0}
+
+/* signature pad */
+.sig-wrap{border:2px dashed var(--line);border-radius:12px;background:#fff;padding:10px}
+.sig-wrap.on{border-color:var(--teal);border-style:solid}
+canvas.sig{display:block;width:100%;height:160px;background:#fff;border-radius:8px;cursor:crosshair;touch-action:none}
+.sig-actions{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12.5px;color:var(--slate)}
+.sig-actions a{color:var(--slate);cursor:pointer}
+
+/* banners */
+.banner{padding:14px 18px;border-radius:12px;font-size:14.5px;margin-bottom:18px}
+.banner.ok{background:var(--ok-bg);color:var(--ok)}
+.banner.info{background:var(--wash);color:var(--navy)}
+.banner.warn{background:var(--amber-bg);color:var(--amber)}
+.banner.bad{background:#fbeaea;color:#b3261e}
+
+/* done state */
+.done{text-align:center;padding:40px 24px;background:var(--ok-bg);border-radius:16px;margin-bottom:24px}
+.done .tick{width:66px;height:66px;background:var(--ok);color:#fff;border-radius:50%;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800}
+.done h1{color:var(--ok)}
+
+footer{background:var(--navy);color:#a8bcc4;padding:28px 0;text-align:center;font-size:13px;margin-top:40px}
+footer a{color:var(--teal)}
+
+/* small preview of the NDA text on the create page */
+.preview-nda{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:16px;font-family:Georgia,serif;font-size:13px;line-height:1.6;max-height:300px;overflow-y:auto;white-space:pre-wrap;color:#333}

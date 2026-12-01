@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Sign NDA — HosPRO</title>
+<link rel="icon" href="../mark-colour.svg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nda.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="nda-common.js"></script>
+</head>
+<body>
+
+<div id="gate"><form class="box" id="gate-form">
+  <img src="../mark-colour.svg" alt="HosPRO" style="height:38px;margin:0 auto 14px;display:block">
+  <h2>HosPRO · Non-disclosure agreement</h2>
+  <p>You have been sent a code to open this agreement. Please enter it to continue.</p>
+  <input id="gate-code" type="text" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••••••">
+  <div class="err" id="gate-err"></div>
+  <button class="btn" type="submit">Enter</button>
+</form></div>
+
+<header class="top"><div class="wrap">
+  <div class="logo">Hos<span>PRO</span></div>
+  <div class="meta">Non-disclosure agreement</div>
+</div></header>
+
+<main><div class="wrap-narrow" id="main">
+
+  <!-- DONE STATE -->
+  <div id="done" style="display:none">
+    <div class="done">
+      <div class="tick">✓</div>
+      <h1>Thank you — signed</h1>
+      <p style="margin-top:8px;font-size:17px">Download a copy of the signed agreement for your records. HosPRO has received your signature.</p>
+      <div class="btnrow" style="justify-content:center;margin-top:20px">
+        <button class="btn" id="dlPdf">Download the signed PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNING UI -->
+  <div id="ui">
+    <h1>Non-disclosure agreement</h1>
+    <p class="lead">Before we share information about the HosPRO platform, please fill in
+      your details, read the agreement and sign it below. You can download a copy once signed.</p>
+
+    <!-- 1. Your details -->
+    <div class="card">
+      <h2 style="margin-top:0">Your details</h2>
+      <form id="details" novalidate>
+        <div class="form-row">
+          <div class="field"><label>Full name</label>
+            <input name="fullName" required placeholder="e.g. Jane Smith">
+          </div>
+          <div class="field"><label>Job title <span style="color:var(--slate);font-weight:500">(optional)</span></label>
+            <input name="jobTitle" placeholder="e.g. Founder, Director">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Company</label>
+            <input name="company" required placeholder="Your company's full name">
+          </div>
+          <div class="field"><label>Email</label>
+            <input name="email" type="email" required placeholder="you@company.com">
+          </div>
+        </div>
+        <div class="form-row one">
+          <div class="field"><label>Company address</label>
+            <textarea name="address" required placeholder="Street, Town, Postcode, Country"></textarea>
+          </div>
+        </div>
+        <div class="form-row one">
+          <div class="field"><label>Purpose of the discussions with HosPRO</label>
+            <select name="purposePreset">
+              <option value="evaluating a potential joint venture, investment or technology partnership between the Parties involving the HosPRO platform">Evaluating a joint venture, investment or technology partnership</option>
+              <option value="evaluating a potential supplier, service or integration relationship between the Parties">Supplier, service or integration evaluation</option>
+              <option value="evaluating a potential licence of the HosPRO platform or any part of it">Licence evaluation</option>
+              <option value="evaluating a potential employment, consultancy or advisory arrangement with the Disclosing Party">Employment, consultancy or advisory evaluation</option>
+              <option value="__custom">Other — write our own…</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row one" id="custom-purpose-wrap" style="display:none">
+          <div class="field"><label>Describe the purpose</label>
+            <textarea name="purposeCustom" placeholder='Starting lower-case, e.g. "exploring a joint pitch to…"'></textarea>
+            <div class="hint">This completes: "…in connection with [your text]."</div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. Agreement -->
+    <div class="card">
+      <h2 style="margin-top:0">The agreement</h2>
+      <p style="font-size:13.5px;color:var(--slate);margin-bottom:12px">
+        Scroll to the bottom of the agreement to unlock the signing section below.
+        Fill in your details above first — they appear in the agreement.
+      </p>
+      <div class="doc-wrap">
+        <div class="doc" id="doc"></div>
+        <div class="scroll-hint" id="hint">▼ Scroll to read the whole agreement</div>
+      </div>
+    </div>
+
+    <!-- 3. Sign -->
+    <div class="card" id="sign-card" style="opacity:.4;pointer-events:none">
+      <h2 style="margin-top:0">Sign</h2>
+      <div id="locked-msg" class="banner info" style="margin-bottom:14px">
+        Fill in your details above and scroll through the agreement to unlock this section.
+      </div>
+
+      <div class="form-row">
+        <div class="field"><label>Re-type your full name to confirm</label>
+          <input id="typed" placeholder="Must match the name above">
+        </div>
+      </div>
+
+      <h3>Your signature</h3>
+      <div class="sig-wrap" id="sigWrap"><canvas class="sig" id="sig"></canvas></div>
+      <div class="sig-actions">
+        <span>Draw with your finger or mouse</span>
+        <a id="clearSig">Clear signature</a>
+      </div>
+
+      <div style="margin-top:18px;display:flex;flex-direction:column;gap:8px">
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px">
+          <input type="checkbox" id="chk1" style="margin-top:3px">
+          <span>I confirm I have read and understood this Non-disclosure Agreement in full and I agree to be bound by its terms.</span>
+        </label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px">
+          <input type="checkbox" id="chk2" style="margin-top:3px">
+          <span id="chk2-label">I confirm that I am authorised to sign this Agreement on behalf of my company.</span>
+        </label>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn big" id="signBtn" disabled>I agree and sign</button>
+      </div>
+      <p style="font-size:12px;color:var(--slate);margin-top:14px">
+        Electronic signature: by typing your name, drawing your signature and clicking
+        "I agree and sign" you enter into a legally binding agreement under English law.
+        Your IP address and timestamp are recorded as part of the audit trail.
+      </p>
+    </div>
+  </div>
+
+</div></main>
+
+<footer><div class="wrap">HosPRO · 17 Hanover Square, London W1S 1BN · <a href="https://www.hospro.co.uk">www.hospro.co.uk</a></div></footer>
+
+<script>
+(function(){
+
+  // ── access gate ──
+  const gate = document.getElementById("gate");
+  if (sessionStorage.getItem("ndaRecipient") === "1") {
+    gate.style.display = "none";
+  }
+  document.getElementById("gate-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = document.getElementById("gate-code").value.trim();
+    if (v === window.NDA_RECIPIENT_CODE) {
+      sessionStorage.setItem("ndaRecipient", "1");
+      gate.style.display = "none";
+    } else {
+      document.getElementById("gate-err").textContent = "That code isn't recognised. Please contact Ajay Kawa at ajay@hospro.co.uk if you need a new one.";
+      document.getElementById("gate-code").value = "";
+    }
+  });
+  if (gate.style.display !== "none") document.getElementById("gate-code").focus();
+
+  let pad = null, agreement = null, signedBlob = null;
+
+  const form = document.getElementById("details");
+  const docEl = document.getElementById("doc");
+  const signCard = document.getElementById("sign-card");
+  const lockedMsg = document.getElementById("locked-msg");
+  let scrolledToEnd = false;
+
+  function current(){
+    const f = form.elements;
+    const purposePreset = f.purposePreset.value;
+    const purpose = purposePreset === "__custom"
+      ? (f.purposeCustom.value || "the matters agreed between the Parties")
+      : purposePreset;
+    return {
+      createdAt: new Date(),
+      recipient: {
+        fullName: f.fullName.value.trim(),
+        jobTitle: f.jobTitle.value.trim(),
+        company:  f.company.value.trim(),
+        address:  f.address.value.trim(),
+        email:    f.email.value.trim()
+      },
+      purpose,
+      templateVersion: "1.0"
+    };
+  }
+
+  function renderDoc(){
+    const a = current();
+    docEl.textContent = ndaRender(a);
+    document.getElementById("chk2-label").innerHTML =
+      "I confirm that I am authorised to sign this Agreement on behalf of <b>" +
+      ndaEscape(a.recipient.company || "my company") + "</b>.";
+  }
+
+  function detailsFilled(){
+    const a = current().recipient;
+    return a.fullName && a.company && a.address && /^\S+@\S+\.\S+$/.test(a.email);
+  }
+
+  function unlockSignIfReady(){
+    const unlock = detailsFilled() && scrolledToEnd;
+    if (unlock){
+      signCard.style.opacity = "1";
+      signCard.style.pointerEvents = "auto";
+      lockedMsg.style.display = "none";
+    } else {
+      signCard.style.opacity = ".4";
+      signCard.style.pointerEvents = "none";
+      lockedMsg.style.display = "";
+      lockedMsg.textContent = !detailsFilled()
+        ? "Fill in your details above first."
+        : "Scroll through the agreement to unlock this section.";
+    }
+    validate();
+  }
+
+  function fitCanvas(c){
+    const ratio = Math.max(window.devicePixelRatio||1, 1);
+    const w = c.offsetWidth, h = c.offsetHeight;
+    c.width = w*ratio; c.height = h*ratio;
+    c.getContext("2d").scale(ratio, ratio);
+  }
+
+  function nameMatches(){
+    const typed = document.getElementById("typed").value.trim().toLowerCase().replace(/\s+/g," ");
+    const actual = form.elements.fullName.value.trim().toLowerCase().replace(/\s+/g," ");
+    return typed && actual && typed === actual;
+  }
+
+  function validate(){
+    const okName = nameMatches();
+    const okSig  = pad && !pad.isEmpty();
+    const okChk  = document.getElementById("chk1").checked && document.getElementById("chk2").checked;
+    const okDet  = detailsFilled() && scrolledToEnd;
+    const typedField = document.getElementById("typed").closest(".field");
+    typedField.classList.toggle("bad", document.getElementById("typed").value.trim() && !okName);
+    document.getElementById("signBtn").disabled = !(okDet && okName && okSig && okChk);
+  }
+
+  // live preview + unlock
+  form.addEventListener("input", ()=>{ renderDoc(); unlockSignIfReady(); });
+  form.addEventListener("change", ()=>{ renderDoc(); unlockSignIfReady(); });
+  form.purposePreset.addEventListener("change", ()=>{
+    document.getElementById("custom-purpose-wrap").style.display =
+      form.purposePreset.value === "__custom" ? "" : "none";
+    renderDoc();
+  });
+
+  docEl.addEventListener("scroll", ()=>{
+    if (docEl.scrollTop + docEl.clientHeight >= docEl.scrollHeight - 10){
+      scrolledToEnd = true;
+      document.getElementById("hint").classList.add("hide");
+      unlockSignIfReady();
+    }
+  });
+
+  // signature
+  const canvas = document.getElementById("sig");
+  fitCanvas(canvas);
+  pad = new SignaturePad(canvas, {backgroundColor:"rgba(255,255,255,0)", penColor:"#14232f"});
+  pad.addEventListener("endStroke", ()=>{ document.getElementById("sigWrap").classList.add("on"); validate(); });
+  document.getElementById("clearSig").addEventListener("click", ()=> {
+    pad.clear(); document.getElementById("sigWrap").classList.remove("on"); validate();
+  });
+  window.addEventListener("resize", ()=> fitCanvas(canvas));
+
+  ["typed","chk1","chk2"].forEach(id => {
+    document.getElementById(id).addEventListener("input", validate);
+    document.getElementById(id).addEventListener("change", validate);
+  });
+
+  renderDoc();
+
+  // sign
+  document.getElementById("signBtn").addEventListener("click", async ()=>{
+    const btn = document.getElementById("signBtn");
+    btn.disabled = true; btn.textContent = "Signing…";
+    try {
+      const { db, fv } = ndaInitFirebase();
+      const id = ndaRandomId();
+      const a = current();
+      const ip = await fetch("https://api.ipify.org?format=json").then(r=>r.json()).then(j=>j.ip).catch(()=>null);
+      const signature = {
+        typedName: document.getElementById("typed").value.trim(),
+        dataUrl: pad.toDataURL("image/png"),
+        ip, userAgent: navigator.userAgent
+      };
+
+      const docData = {
+        ...a, id,
+        status: "signed",
+        createdAt: fv.serverTimestamp(),
+        signedAt: fv.serverTimestamp(),
+        signedAtIso: new Date().toISOString(),
+        signature,
+        disclosing: window.NDA_DISCLOSER
+      };
+      await db.collection("nda_agreements").doc(id).set(docData);
+
+      // read back with timestamp for PDF
+      const snap = await db.collection("nda_agreements").doc(id).get();
+      agreement = snap.data(); agreement.id = id;
+      signedBlob = await ndaMakePdf(agreement);
+
+      document.getElementById("ui").style.display = "none";
+      document.getElementById("done").style.display = "";
+      document.getElementById("dlPdf").onclick = ()=> downloadBlob(signedBlob,
+        `NDA-${a.recipient.company.replace(/\s+/g,"_")}-signed.pdf`);
+      window.scrollTo({top:0, behavior:"smooth"});
+    } catch(err){
+      console.error(err);
+      alert("Something went wrong signing the agreement. Please refresh and try again. (" + err.message + ")");
+      btn.disabled = false; btn.textContent = "I agree and sign";
+    }
+  });
+
+  function downloadBlob(blob, name){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 1000);
+  }
+})();
+</script>
+</body>
+</html>
