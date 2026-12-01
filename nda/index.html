@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>NDA — HosPRO admin</title>
+<link rel="icon" href="../mark-colour.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nda.css">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="nda-common.js"></script>
+</head>
+<body>
+
+<!-- Admin gate -->
+<div id="gate"><form class="box" id="gate-form">
+  <h2>HosPRO · NDA admin</h2>
+  <p>Enter the access code to continue.</p>
+  <input id="code" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••">
+  <div class="err" id="gate-err"></div>
+  <button class="btn" type="submit">Enter</button>
+</form></div>
+
+<header class="top"><div class="wrap">
+  <div class="logo">Hos<span>PRO</span> · NDA</div>
+  <div class="meta">Private · admin</div>
+</div></header>
+
+<main><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+    <div>
+      <h1>Non-disclosure agreements</h1>
+      <p class="lead">Create a UK NDA, send to the recipient, track and download the signed PDF.</p>
+    </div>
+    <a class="btn navy big" href="create.html">+ New NDA</a>
+  </div>
+
+  <div id="nda-list"><div class="empty">Loading…</div></div>
+</div></main>
+
+<footer>
+  <div class="wrap">
+    HosPRO · 17 Hanover Square, London W1S 1BN · <a href="https://www.hospro.co.uk">www.hospro.co.uk</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // --- access gate (session-only) ---
+  const gate = document.getElementById("gate");
+  if(sessionStorage.getItem("ndaAdmin") === "1") gate.style.display = "none";
+  document.getElementById("gate-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = document.getElementById("code").value.trim();
+    if(v === window.NDA_ADMIN_CODE){
+      sessionStorage.setItem("ndaAdmin","1");
+      gate.style.display = "none";
+      load();
+    } else {
+      document.getElementById("gate-err").textContent = "That code is not recognised.";
+      document.getElementById("code").value = "";
+    }
+  });
+  document.getElementById("code").focus();
+
+  // --- list NDAs ---
+  async function load(){
+    try{
+      const { db } = ndaInitFirebase();
+      const snap = await db.collection("nda_agreements").orderBy("createdAt","desc").limit(200).get();
+      const list = document.getElementById("nda-list");
+      if(snap.empty){
+        list.innerHTML = `<div class="empty">No NDAs yet. Click <b>New NDA</b> to create your first one.</div>`;
+        return;
+      }
+      const rows = [];
+      snap.forEach(doc => {
+        const a = doc.data(); a.id = doc.id;
+        const status = a.status || "sent";
+        const dated  = a.createdAt ? ndaFmtDate(a.createdAt) : "—";
+        rows.push(`
+          <tr class="row" data-id="${ndaEscape(a.id)}">
+            <td><b>${ndaEscape(a.recipient?.fullName||"—")}</b><br><span style="color:var(--slate);font-size:13px">${ndaEscape(a.recipient?.email||"")}</span></td>
+            <td>${ndaEscape(a.recipient?.company||"—")}</td>
+            <td style="font-size:13.5px">${ndaEscape((a.purpose||"").slice(0,80))}${(a.purpose||"").length>80?"…":""}</td>
+            <td>${dated}</td>
+            <td><span class="pill ${status}">${status}</span></td>
+            <td style="text-align:right">
+              <a href="view.html?id=${encodeURIComponent(a.id)}" class="btn ghost" style="padding:7px 14px;font-size:13px">View</a>
+            </td>
+          </tr>`);
+      });
+      list.innerHTML = `
+        <table class="ndas">
+          <tr><th>Recipient</th><th>Company</th><th>Purpose</th><th>Sent</th><th>Status</th><th></th></tr>
+          ${rows.join("")}
+        </table>`;
+      list.querySelectorAll("tr.row").forEach(tr => tr.addEventListener("click", e => {
+        if(e.target.closest("a")) return;
+        location.href = "view.html?id=" + encodeURIComponent(tr.dataset.id);
+      }));
+    } catch(err){
+      console.error(err);
+      document.getElementById("nda-list").innerHTML =
+        `<div class="banner bad"><b>Could not load NDAs.</b> Check the Firebase config in nda-common.js. ${ndaEscape(err.message)}</div>`;
+    }
+  }
+  if(sessionStorage.getItem("ndaAdmin") === "1") load();
+})();
+</script>
+</body>
+</html>

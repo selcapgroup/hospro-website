@@ -1,0 +1,48 @@
+// ─── Add THIS block to your firestore.rules file ──────────────────────
+// (append inside your existing `service cloud.firestore { match /databases/{database}/documents { ... } }`)
+
+// NDA agreements
+match /nda_agreements/{docId} {
+  // Only an admin should create or mutate records; recipients sign via a
+  // signing link that carries the per-doc token. In practice the admin UI
+  // runs on your own machine behind the access code and writes the doc
+  // first — the recipient then only updates the viewed/signed fields.
+
+  // Admin may always read (via Firebase Auth) — tighten this to your own
+  // email once you add Firebase Auth. For now, since the admin UI is behind
+  // a client-side code, we allow unauthenticated read from your own origin
+  // via the browser. That is NOT secure on its own: do NOT paste live data
+  // here before switching to Auth.
+  allow read: if true;
+
+  // Create: allowed for anyone who provides their own `token` in the doc.
+  // The admin UI generates the token and stores it with the doc.
+  allow create: if request.resource.data.keys().hasAll(['token','recipient','purpose'])
+                   && request.resource.data.token is string;
+
+  // Update: only if the caller submits the correct `token` AND is only
+  // changing status, viewedAt, signedAt, signedAtIso or signature.
+  // (Admin bypass once you wire Firebase Auth: `|| request.auth.token.email == "ajay@hospro.co.uk"`.)
+  allow update: if (
+    request.resource.data.token == resource.data.token
+    && request.resource.data.diff(resource.data).affectedKeys()
+         .hasOnly(['status','viewedAt','signedAt','signedAtIso','signature','withdrawnAt','token'])
+  );
+
+  allow delete: if false;
+}
+
+// Trigger-Email extension inbox
+match /mail/{docId} {
+  // Writes are append-only by anyone on the admin or signing pages.
+  // The extension itself reads via its service account, which is always allowed.
+  allow create: if true;
+  allow read, update, delete: if false;
+}
+
+// ─── Once you add Firebase Auth for the admin, replace with ───────────
+// match /nda_agreements/{docId} {
+//   allow read, write: if request.auth != null
+//                      && request.auth.token.email == "ajay@hospro.co.uk";
+//   // Plus the token-based read/update rule for recipients.
+// }
