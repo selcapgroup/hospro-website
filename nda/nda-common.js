@@ -10,12 +10,12 @@
 //    or create a new project "hospro-nda". Values come from Firebase console
 //    → Project settings → Your apps → Web app → Config.
 window.NDA_FIREBASE = {
-  apiKey:        "REPLACE_ME",
-  authDomain:    "REPLACE_ME.firebaseapp.com",
-  projectId:     "REPLACE_ME",
-  storageBucket: "REPLACE_ME.appspot.com",
-  messagingSenderId: "REPLACE_ME",
-  appId:         "REPLACE_ME"
+  apiKey:            "AIzaSyDnPWrPGInDRTCF1Go710XC_8_77l_72i0",
+  authDomain:        "brandonhall-7bdef.firebaseapp.com",
+  projectId:         "brandonhall-7bdef",
+  storageBucket:     "brandonhall-7bdef.firebasestorage.app",
+  messagingSenderId: "391317900568",
+  appId:             "1:391317900568:web:643c9d6691f7f16d65226d"
 };
 
 // 2) Admin access code (same pattern as /entity). Client-side only;
