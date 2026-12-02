@@ -19,13 +19,14 @@ window.NDA_ADMIN_CODE = "3132";
 window.NDA_RECIPIENT_CODE = "6795275";   // code shared with the recipient to open /nda
 
 window.NDA_DISCLOSER = {
-  tradingName:  "HosPRO",
-  legalEntity:  "HosPRO",
-  companyNo:    "",
-  address:      "17 Hanover Square, London W1S 1BN, United Kingdom",
-  contactName:  "Ajay Kawa",
-  contactEmail: "ajay@hospro.co.uk",
-  website:      "www.hospro.co.uk"
+  tradingName:    "HosPRO",
+  legalEntity:    "Thinc Digital Limited",
+  companyNo:      "11648911",
+  address:        "Maplefield Grange, Maplefield Lane, Chalfont St. Giles, Buckinghamshire HP8 4TY, United Kingdom",   // registered office (used in the NDA body)
+  tradingAddress: "17 Hanover Square, London W1S 1BN, United Kingdom",                                                   // trading address (used in PDF header & for correspondence)
+  contactName:    "Ajay Kawa",
+  contactEmail:   "ajay@hospro.co.uk",
+  website:        "www.hospro.co.uk"
 };
 
 /* ============================================================
@@ -275,7 +276,7 @@ async function ndaMakePdf(agreement){
   doc.setFont("helvetica","bold"); doc.setFontSize(18);
   doc.text(d.tradingName, 20, 22);
   doc.setFont("helvetica","normal"); doc.setFontSize(9);
-  doc.text(d.address, 20, 28); doc.text(d.website, 20, 32.5);
+  doc.text(d.tradingAddress || d.address, 20, 28); doc.text(d.website, 20, 32.5);
   doc.setLineWidth(0.4); doc.line(20, 36, 190, 36);
   doc.setFontSize(9);
   doc.text("Reference: " + (agreement.id||"-"), 20, 42);
