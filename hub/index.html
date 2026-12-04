@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HosPRO Social Housing — The Hub</title>
+<meta name="description" content="HosPRO Social Housing — the management console, council portal and resident app for curated temporary accommodation.">
+<meta name="theme-color" content="#16264c">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#16264c;--teal:#128a8f;--ink:#1f2b43;--mut:#6b7686;--line:#e6ebf2;--bg:#f4f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--teal)}
+.hero{background:linear-gradient(135deg,#0e1f35,#16264c);color:#fff;padding:54px 0 48px}
+.hero .badge{font:800 12px Lato;letter-spacing:1.6px;text-transform:uppercase;color:#8fb8e8}
+.hero h1{font:900 40px/1.1 Lato;margin:10px 0 10px}
+.hero p{font:600 16.5px/1.6 Lato;max-width:720px;margin:0;color:#cfddf0}
+.sec-h{font:900 13px Lato;letter-spacing:1px;text-transform:uppercase;color:var(--teal);margin:40px 0 4px}
+.sec-s{font:600 14px Lato;color:var(--mut);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(16,32,60,.05);display:flex;flex-direction:column}
+.card .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.card h3{font:900 18px Lato;color:var(--navy);margin:0 0 4px}
+.card .who{font:800 11.5px Lato;letter-spacing:.4px;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.card p{font:600 13.5px/1.6 Lato;color:#48566c;margin:0 0 16px;flex:1}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;border-radius:11px;padding:11px 18px;font:900 13.5px Lato;text-align:center}
+.btn.navy{background:var(--navy)}
+.qr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:4px}
+.qr h3{font:900 16px Lato;color:var(--navy);margin:0 0 3px}
+.qr .sub{font:600 13px Lato;color:var(--mut);margin:0 0 14px}
+.qr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qr-grid a{display:flex;align-items:center;gap:9px;background:#f6f9fc;border:1px solid #e3ebf4;border-radius:11px;padding:11px 13px;text-decoration:none;color:var(--navy);font:800 13px Lato}
+.qr-grid a .e{font-size:17px}
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px}
+.mod h4{font:900 14.5px Lato;color:var(--navy);margin:0 0 3px;display:flex;gap:8px;align-items:center}
+.mod p{font:600 12.5px/1.55 Lato;color:#48566c;margin:0}
+.new{display:inline-block;background:#e6f6ee;color:#1aa260;font:900 9.5px Lato;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 6px;vertical-align:1px}
+.note{background:#eef6f5;border:1px solid #cfe7e5;border-radius:13px;padding:15px 18px;font:600 13.5px/1.65 Lato;color:#0e6e73;margin-top:20px}
+.foot{border-top:1px solid var(--line);margin-top:46px;padding:26px 0 48px;font:600 12.5px/1.7 Lato;color:#8a94a4;text-align:center}
+@media(max-width:800px){.cards,.qr-grid,.mods{grid-template-columns:1fr}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="badge">HosPRO · Social Housing</div>
+  <h1>The Hub — platform overview</h1>
+  <p>A single operating system for curated temporary accommodation: one management console for the on-site team, a live portal for council placement officers, and an app in the resident's pocket — all working from the same data, so a check-out on the floor becomes a turnaround clock, an availability figure for the council, and a saving on the report.</p>
+</div></div>
+
+<div class="wrap">
+
+  <div class="sec-h">Three ways in</div>
+  <div class="sec-s">Each audience gets the view built for them.</div>
+  <div class="cards">
+    <div class="card">
+      <div class="ic" style="background:#eef3fb">🛎️</div>
+      <div class="who">On-site team</div>
+      <h3>Management console</h3>
+      <p>Reception and management run the building here — residents, occupancy, voids &amp; turnaround, maintenance, deliveries, resident support, outcomes and council reporting, all in one place.</p>
+      <a class="btn navy" href="crhousing.html">Open console →</a>
+    </div>
+    <div class="card">
+      <div class="ic" style="background:#e6f7f0">🏛️</div>
+      <div class="who">Council placement officers</div>
+      <h3>Council portal</h3>
+      <p>A read-only window for Ealing and Brent: what's available right now, where their residents are placed, compliance status, and the Schedule&nbsp;X SLA report against every target.</p>
+      <a class="btn" href="cr-council.html">Open council portal →</a>
+    </div>
+    <div class="card">
+      <div class="ic" style="background:#fff3e0">📲</div>
+      <div class="who">Residents</div>
+      <h3>Resident app</h3>
+      <p>Save-to-home-screen app with the handbook in six languages, report-a-repair, local-area information and 24-hour contacts — so the essentials follow the family on their phone.</p>
+      <a class="btn" href="cr-resident.html">Open resident app →</a>
+    </div>
+  </div>
+
+  <div class="sec-h">Self-service · QR sign-in</div>
+  <div class="sec-s">Printed QR codes around the building open these forms directly — no login needed.</div>
+  <div class="qr">
+    <div class="qr-grid">
+      <a href="cr-signin.html?mode=resident"><span class="e">👤</span> Resident check-in</a>
+      <a href="cr-signin.html?mode=visitor"><span class="e">🚶</span> Visitor sign-in</a>
+      <a href="cr-signin.html?mode=contractor"><span class="e">🦺</span> Contractor sign-in</a>
+      <a href="cr-signin.html?mode=support"><span class="e">🤝</span> Support Officer log</a>
+      <a href="cr-signin.html?mode=inventory"><span class="e">📸</span> Room inventory</a>
+      <a href="cr-signin.html?mode=handbook"><span class="e">📘</span> Handbook sign-off</a>
+    </div>
+  </div>
+
+  <div class="sec-h">Inside the console</div>
+  <div class="sec-s">The modules that make up the management platform.</div>
+  <div class="mods">
+    <div class="mod"><h4>📊 Overview</h4><p>Live building status — occupancy, open jobs, arrivals and the day's priorities at a glance.</p></div>
+    <div class="mod"><h4>🔑 Voids &amp; Turnaround <span class="new">New</span></h4><p>How long each room takes to clean and repair after a check-out — the council's turnaround KPI, captured automatically from check-out to "ready".</p></div>
+    <div class="mod"><h4>👥 Residents</h4><p>Every household and resident, their room, their journey and the support they've received.</p></div>
+    <div class="mod"><h4>📈 Occupancy</h4><p>Occupancy and availability trends across the property and the wider portfolio.</p></div>
+    <div class="mod"><h4>🤝 Resident Support <span class="new">New</span></h4><p>Wraparound support logged by the Support Officer — housing options, benefits, health, education, employment and the move-on pipeline.</p></div>
+    <div class="mod"><h4>🧭 Journey &amp; Outcomes <span class="new">New</span></h4><p>Where families came from, how long they stayed, the support given and where they moved on to — plus a live length-of-stay savings calculator for the council case.</p></div>
+    <div class="mod"><h4>🏛️ Council Reports</h4><p>The Schedule&nbsp;X SLA report with RAG status against every target, grouped for placements, property and shared outcomes.</p></div>
+    <div class="mod"><h4>✨ Ask Host <span class="new">New</span></h4><p>Ask a plain-English question of the live data — voids, turnaround, support, move-ons — and get the answer straight back.</p></div>
+    <div class="mod"><h4>📦 Deliveries &amp; 🛠️ Maintenance</h4><p>Parcels logged to residents, and maintenance jobs raised, assigned and tracked through to completion.</p></div>
+    <div class="mod"><h4>🔥 Fire &amp; Emergency</h4><p>Fire procedure, assembly point and emergency contacts, always one tap away.</p></div>
+  </div>
+
+  <div class="sec-h">Property portfolio</div>
+  <div class="sec-s">One platform, three property types — switch between them in the console.</div>
+  <div class="mods">
+    <div class="mod"><h4>🏨 Temporary accommodation</h4><p>The flagship curated family facility — emergency placement with a managed move-on.</p></div>
+    <div class="mod"><h4>🏢 Block <span class="new">New</span></h4><p>50 Windsor Road — a 75-flat self-contained block, with its real unit mix and GA floor plans built in.</p></div>
+    <div class="mod"><h4>🏠 HMO portfolio</h4><p>Dispersed HMO units managed under the same compliance and support framework.</p></div>
+  </div>
+
+  <div class="note"><b>Review access.</b> The console and council portal are code-protected — access codes are provided separately to reviewers. The resident app and QR forms are open by design, as residents and visitors use them without a login.</div>
+
+  <div class="foot">
+    HosPRO Social Housing — The Hub<br>
+    A HosPRO product · built for councils placing curated temporary accommodation<br>
+    Sample data shown for demonstration.
+  </div>
+
+</div>
+</body>
+</html>
