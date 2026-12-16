@@ -1,0 +1,12 @@
+HOST UPDATE for hospro.co.uk (repo: selcapgroup/hospro-website)
+
+Upload EVERYTHING in this folder (including the img and modules folders) to the TOP of the repo:
+https://github.com/selcapgroup/hospro-website/upload/main
+
+Drag the files AND the two folders (img, modules) into the drop box together so their paths are kept.
+These replace the existing pages with the same names and add:
+  - host.html (the new Host page)
+  - host-icon.svg
+  - img/host/ (7 app screenshots)
+
+Do NOT upload anything into the entity folder. You can delete this text file after uploading.

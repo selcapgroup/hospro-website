@@ -116,13 +116,14 @@ footer{background:var(--navy);color:#fff;padding:64px 0 34px}
 .foot-col a:hover{color:var(--teal)}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#8ea3ab;font-size:14px}
 
-@media(max-width:1120px){
+@media(max-width:1200px){
   .nav-links{align-items:flex-start;display:none;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:#fff;padding:20px 28px;gap:16px;border-bottom:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.08)}
   .nav-links.open{display:flex}
   .nav-links a{font-size:16px}.nav-cta{margin-top:4px}
   .menu-toggle{display:block}
 }
-@media(max-width:1240px) and (min-width:1121px){.nav-links{gap:20px}}
+@media(max-width:1340px) and (min-width:1201px){.nav-links{gap:18px}.nav-links a{font-size:14px}}
+.logo{flex-shrink:0}
 @media(max-width:920px){
   .grid-2,.grid-3,.grid-4,.stats,.pms-grid,.feat,.foot-grid{grid-template-columns:1fr}
   .stats,.pms-grid{grid-template-columns:repeat(2,1fr)}
