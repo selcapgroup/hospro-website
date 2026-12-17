@@ -2,243 +2,149 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Host by HOSPRO — your AI general manager, the whole hotel in one app</title>
-<meta name="description" content="Host is the HOSPRO mobile app for general managers, owners and investors: trading, revenue, forecast, comp set, F&amp;B, events, spa, people, finance and operations in one place, with an AI you simply ask, by voice or text.">
-<meta property="og:title" content="Host by HOSPRO — your AI general manager in one app"><meta property="og:description" content="A 360° view of the hotel on your phone. Ask anything, by voice or text."><meta property="og:image" content="img/host/host-ask.jpg"><meta property="og:site_name" content="HOSPRO">
+<title>Host by HOSPRO — the GM app: your whole hotel in your pocket</title>
+<meta name="description" content="Host is the HOSPRO app for general managers, owners and investors: trading, forecast, comp set, F&B, events, spa, people, costs and operations in one app, with an AI you simply ask, by voice or text.">
+<meta property="og:title" content="Host by HOSPRO — the GM app: your whole hotel in your pocket"><meta property="og:description" content="Host is the HOSPRO app for general managers, owners and investors: trading, forecast, comp set, F&B, events, spa, people, costs and operations in one app, with an AI you simply ask, by voice or text."><meta property="og:type" content="website"><meta property="og:site_name" content="HOSPRO"><meta property="og:image" content="https://hospro.co.uk/img/host/host-ask.jpg">
+<meta name="theme-color" content="#0f1d27">
+<link rel="canonical" href="https://hospro.co.uk/host.html">
 <link rel="icon" href="mark-colour.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-<style>
-.h-hero{background:var(--navy);color:#fff;padding:72px 0 0;overflow:hidden}
-.h-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}
-.h-hero .tagline{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.h-hero .tagline img{width:46px;height:46px;border-radius:12px}
-.h-hero .tagline b{font-size:20px;font-weight:800;letter-spacing:-.3px}
-.h-hero .tagline span{display:block;font-size:13px;color:var(--teal);font-weight:700}
-.h-hero h1{font-size:52px;font-weight:800;letter-spacing:-1.8px;line-height:1.04;max-width:12em}
-.h-hero h1 em{font-style:normal;color:var(--teal)}
-.h-hero .lead{font-size:19px;color:#b6c6cd;margin-top:20px;max-width:34em}
-.h-hero .hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:72px}
-.h-hero .btn-ghost{color:#fff}.h-hero .btn-ghost:hover{color:var(--teal)}
-.h-phones{position:relative;height:560px}
-.h-phones img{position:absolute;bottom:-40px;width:270px;border-radius:34px;border:8px solid #0b151d;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.h-phones .p1{left:6%;transform:rotate(-4deg)}
-.h-phones .p2{right:6%;bottom:-10px;transform:rotate(3deg);z-index:2}
-.ask-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
-.ask-grid .phone-shot{width:330px;max-width:100%;margin:0 auto;border-radius:38px;border:9px solid #0b151d;box-shadow:0 26px 70px rgba(20,35,47,.25)}
-.qs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.qgroup{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.qgroup h4{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-dk);margin-bottom:8px}
-.qgroup p{font-size:14.5px;color:var(--ink);padding:6px 0;border-top:1px solid var(--line)}
-.qgroup p:first-of-type{border-top:0}
-.qgroup p::before{content:"“";color:var(--teal);font-weight:800;margin-right:2px}
-.qgroup p::after{content:"”";color:var(--teal);font-weight:800}
-.ai-points{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.ai-points div{border-top:3px solid var(--teal);padding-top:14px}
-.ai-points b{display:block;font-size:16px;color:var(--navy);margin-bottom:5px}
-.ai-points span{font-size:14px;color:var(--slate)}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.gallery figure{margin:0}
-.gallery img{width:100%;border-radius:28px;border:7px solid #0b151d;box-shadow:0 18px 44px rgba(20,35,47,.18);background:#0b151d}
-.gallery figcaption{margin-top:14px;font-size:14px;color:var(--slate);line-height:1.5}
-.gallery figcaption b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:2px}
-.gallery .note-cell{display:flex;flex-direction:column;justify-content:center;background:var(--wash);border-radius:22px;padding:28px}
-.gallery .note-cell h3{font-size:24px;font-weight:800;color:var(--navy);letter-spacing:-.5px;line-height:1.15}
-.gallery .note-cell p{font-size:15px;color:var(--slate);margin-top:10px}
-.fn-group{margin-top:36px}
-.fn-group:first-child{margin-top:0}
-.fn-group>h3{font-size:20px;font-weight:800;color:var(--navy);display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
-.fn-group>h3 span{font-size:14px;font-weight:600;color:var(--slate)}
-.fns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.fn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;display:flex;gap:12px;align-items:flex-start}
-.fn i{flex:none;width:10px;height:10px;border-radius:3px;margin-top:7px}
-.fn b{display:block;font-size:15.5px;color:var(--navy)}
-.fn span{font-size:14px;color:var(--slate);line-height:1.5}
-.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.who-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:28px}
-.who-card .k{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-.who-card h3{font-size:23px;font-weight:800;margin:8px 0 10px;letter-spacing:-.4px}
-.who-card p{color:#a8bcc4;font-size:15px}
-.who-card ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:9px}
-.who-card li{display:flex;gap:10px;font-size:14.5px;color:#e4ecef}
-.who-card li::before{content:"✓";color:var(--teal);font-weight:800;flex-shrink:0}
-.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.ben{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
-.ben .n{font-size:13px;font-weight:800;color:var(--teal-dk)}
-.ben h3{font-size:18.5px;font-weight:800;color:var(--navy);margin:6px 0 8px}
-.ben p{font-size:14.5px;color:var(--slate)}
-.src{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.src span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:14.5px;color:var(--navy)}
-.src span small{font-weight:600;color:var(--slate);margin-left:6px}
-.alert-grid{display:grid;grid-template-columns:1fr .7fr;gap:56px;align-items:center}
-.alert-grid img{width:300px;max-width:100%;margin:0 auto;border-radius:36px;border:9px solid #0b151d;box-shadow:0 26px 70px rgba(0,0,0,.35)}
-.sample{font-size:12.5px;color:var(--slate);text-align:center;margin-top:26px}
-@media(max-width:1000px){.gallery{grid-template-columns:repeat(2,1fr)}.fns{grid-template-columns:repeat(2,1fr)}.ai-points{grid-template-columns:repeat(2,1fr)}.ben-grid,.who-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.h-hero-grid,.ask-grid,.alert-grid{grid-template-columns:1fr}.h-phones{height:440px}.h-phones img{width:210px}.h-hero h1{font-size:38px}.h-hero .hero-cta{padding-bottom:20px}}
-@media(max-width:620px){.gallery,.fns,.qs,.ben-grid,.who-grid,.ai-points{grid-template-columns:1fr}.h-phones{height:380px}.h-phones img{width:180px}.h-hero h1{font-size:32px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a href="index.html" class="logo"><img src="logo-full.svg" alt="HOSPRO"></a>
-  <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
-  <div class="nav-links" id="navlinks"><a href="services.html">Services</a><a href="consultancy.html">Consultancy</a><a href="training.html">Training</a><a href="platform.html">Platform</a><a href="host.html" class="on">Host</a><a href="solutions.html">Solutions</a><a href="social-housing.html">Social Housing</a><a href="integrations.html">Integrations</a><a href="customers.html">Clients</a><a href="about.html">About</a><a href="contact.html" class="nav-cta">Speak to HOSPRO</a></div>
-</nav></div></header>
-
-<!-- HERO -->
-<section class="h-hero"><div class="wrap h-hero-grid">
-  <div>
-    <div class="tagline"><img src="host-icon.svg" alt=""><div><b>Host</b><span>by HOSPRO</span></div></div>
-    <h1>Your whole hotel in your pocket. <em>Just ask.</em></h1>
-    <p class="lead">Host is the mobile app for the general manager, the owner and the investor. Trading, revenue, forecast, rivals' rates, F&amp;B, events, spa, people, costs and operations sit in one app, and an AI general manager answers any question about the hotel, by voice or text.</p>
-    <div class="hero-cta"><a href="contact.html" class="btn-primary">See Host on your hotel</a><a href="#ask" class="btn-ghost">How Ask Host works →</a></div>
-  </div>
-  <div class="h-phones">
-    <img class="p1" src="img/host/host-biz.jpg" alt="Host home screen showing month-to-date revenue and last night's occupancy, ADR and RevPAR">
-    <img class="p2" src="img/host/host-ask.jpg" alt="Ask Host chat answering how the hotel traded last night and what to change on rates">
-  </div>
-</div></section>
-
-<section style="padding:56px 0 40px"><div class="wrap">
-  <div class="stats">
-    <div class="stat"><div class="n">360°</div><div class="l">rooms, F&amp;B, spa, events, people and costs in one app</div></div>
-    <div class="stat"><div class="n">1</div><div class="l">question away from any number in the hotel</div></div>
-    <div class="stat"><div class="n">5 min</div><div class="l">morning review with the GM summary</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">reports to compile by hand</div></div>
-  </div>
-</div></section>
-
-<!-- ASK HOST -->
-<section class="wash" id="ask"><div class="wrap">
-  <div class="ask-grid">
-    <img class="phone-shot" src="img/host/host-ask.jpg" alt="Ask Host conversation on a phone" loading="lazy">
+<a href="#main" class="skip" style="position:absolute;left:-999px">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a href="index.html" class="logo" aria-label="HOSPRO home"><img class="lc" src="logo-full.svg" alt="HOSPRO"><img class="lw" src="logo-white.svg" alt="HOSPRO"></a>
+  <nav class="nav" aria-label="Main"><a href="what-we-do.html">What we do</a><a href="platform.html">Platform</a><a href="host.html" class="on" aria-current="page">Host</a><a href="intelligence.html">Intelligence</a><a href="results.html">Results</a><a href="social-housing.html">Social housing</a><a href="about.html">About</a><a href="contact.html" class="btn btn-p">Speak to HOSPRO</a></nav>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="hero dark grain">
+  <div class="wrap hero-grid">
     <div>
-      <div class="sec-head" style="margin-bottom:0"><div class="eyebrow">Ask Host · AI technology</div><h2>Don't search for the number. Ask for it.</h2>
-      <p>Host is an AI general manager that has read every system in the hotel. Ask in plain English, by typing or simply speaking, and Host answers with the figures, what drove them and what to do next. It talks back, so you can run the morning review on the drive in.</p></div>
-      <div class="qs">
-        <div class="qgroup"><h4>Trading</h4><p>How did we do last night? Give me the flash.</p><p>What's TRevPAR month to date?</p><p>Month to date against forecast, and what drove it?</p></div>
-        <div class="qgroup"><h4>Revenue</h4><p>What should I change on our rates today?</p><p>Check my comp set for the weekend.</p><p>What have we picked up since yesterday?</p></div>
-        <div class="qgroup"><h4>Operations &amp; people</h4><p>Which maintenance jobs are urgent?</p><p>Give me a summary of next week's rota.</p><p>Who's on duty today?</p></div>
-        <div class="qgroup"><h4>Sales &amp; marketing</h4><p>Build me a quote for a 40-person day conference.</p><p>What's on locally in the next two weeks?</p><p>Suggest a promotion to fill our low dates.</p></div>
-      </div>
+      <div class="eyebrow" data-r>Host · by HOSPRO</div>
+      <h1 class="h1" data-r="2">Your whole hotel in your pocket. <em class="s">Just ask.</em></h1>
+      <p class="lead" data-r="3">Host is the app for the general manager, the owner and the investor. Trading, revenue, forecast, rivals' rates, F&amp;B, events, spa, people, costs and operations sit in one place, and an AI general manager answers any question about the hotel, by voice or text.</p>
+      <div class="ctas" data-r="4"><a href="contact.html" class="btn btn-p">See Host on your hotel <span class="ar">→</span></a><a href="#ask" class="btn btn-g">Try Ask Host</a></div>
+      <div class="hero-proof" data-r="4"><div><b>360°</b><span>rooms, F&amp;B, spa, events, people, costs</span></div><div><b>5 min</b><span>morning review</span></div><div><b>Voice</b><span>or text, any hour</span></div></div>
+    </div>
+    <div class="duo" data-r="3" aria-hidden="true">
+      <div class="phone d1"><img src="img/host/host-biz.jpg" alt=""></div>
+      <div class="phone d2"><img src="img/host/host-ask.jpg" alt=""></div>
     </div>
   </div>
-  <div class="ai-points">
-    <div><b>Voice or text</b><span>Speak naturally and Host reads its answer aloud. Say "thanks Host" when you're done.</span></div>
-    <div><b>Answers with reasons</b><span>Not just a figure: what moved it, against budget, last year and the comp set.</span></div>
-    <div><b>It does the work</b><span>Builds quotes, drafts promotions, makes posts and menus, and pulls a report together.</span></div>
-    <div><b>People stay in charge</b><span>Rate changes and spend wait for a person to approve them, in one tap.</span></div>
+</section>
+
+<section id="ask" class="navy grain">
+  <div class="wrap ah" data-ask>
+    <div>
+      <div class="eyebrow" data-r>Ask Host · AI technology</div>
+      <h2 class="h2" data-r="2">Don't search for the number. <em class="s">Ask for it.</em></h2>
+      <p class="lead" data-r="3">Host has read every system in the hotel. Ask in plain English, typed or spoken, and it answers with the figures, what drove them and what to do next. It talks back, so you can run the morning review on the drive in. Say "thanks Host" when you're done.</p>
+      <div class="ah-qs" data-r="4">
+        <button class="ah-q" type="button">What's TRevPAR month to date?</button>
+        <button class="ah-q" type="button">Check my comp set for the weekend</button>
+        <button class="ah-q" type="button">Give me a summary of next week's rota</button>
+        <button class="ah-q" type="button">Suggest a promotion to fill our low dates</button>
+      </div>
+    </div>
+    <div class="phone" data-r="3">
+      <div class="ah-phone">
+        <div class="ah-top"><img src="host-icon.svg" alt=""><div><b>Ask Host</b><small>By voice or text</small></div></div>
+        <div class="ah-chat" aria-live="polite"></div>
+        <div class="ah-bar"><span>Ask Host anything…</span><i class="mic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14233b" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div>
+      </div>
+    </div>
+    <script type="application/json">[
+{"q":"What's TRevPAR month to date?","a":"<b>£172</b> month to date, up <b>9%</b> on last year. Rooms are carrying it: RevPAR is £105. F&amp;B per occupied room is slightly behind budget, mostly the bar.","x":"<div>TRevPAR<strong>£172</strong></div><div>RevPAR<strong>£105</strong></div><div>vs LY<strong>+9%</strong></div>"},
+{"q":"Check my comp set for the weekend","a":"We're <b>£19 under</b> the comp set median on Saturday with 91% sold, and The Lodge Spa is sold out on Sunday. I'd raise Saturday to <b>£159</b> and hold Friday, where pace is behind.","x":"<div class=\"ok\">Approve £159 for Saturday</div>"},
+{"q":"Give me a summary of next week's rota","a":"<b>412 hours</b> rostered, costing <b>£5,180</b>. F&amp;B is 3.1 points over its payroll target because of two double shifts on Saturday. Housekeeping is one short on Tuesday with 88 departures.","x":"<div>Hours<strong>412</strong></div><div>Cost<strong>£5.2k</strong></div><div>Gaps<strong>1</strong></div>"},
+{"q":"Suggest a promotion to fill our low dates","a":"The <b>12th to the 15th</b> are under 55% and there's nothing on locally. Try a <b>midweek spa break</b>: dinner, bed and breakfast with a treatment at £189 for two, sent to the 2,300 guests in your database who stayed midweek last year.","x":"<div class=\"ok\">Draft the email and social post</div>"}
+]</script>
   </div>
-</div></section>
+</section>
 
-<!-- SCREENSHOTS -->
-<section><div class="wrap">
-  <div class="sec-head center"><div class="eyebrow">Inside the app</div><h2>A 360° view of the hotel, one tap from the home screen.</h2><p>Installed from a link in under a minute. Sign in with your name and a four-digit PIN, in light or dark mode.</p></div>
-  <div class="gallery">
-    <figure><img src="img/host/host-biz.jpg" alt="Host home screen" loading="lazy"><figcaption><b>Biz</b>Month to date against forecast, last night's occupancy, ADR, RevPAR, covers and spa visits, from the PMS feed.</figcaption></figure>
-    <figure><img src="img/host/host-gm-summary.jpg" alt="GM summary screen" loading="lazy"><figcaption><b>GM summary</b>The five-minute morning review: going well, needs attention, opportunities and today's actions.</figcaption></figure>
-    <figure><img src="img/host/host-forecast.jpg" alt="Forecast screen" loading="lazy"><figcaption><b>Forecast and pace</b>On the books plus pick up by night, room type and channel, so soft dates show early.</figcaption></figure>
-    <figure><img src="img/host/host-comp-set.jpg" alt="Comp set screen" loading="lazy"><figcaption><b>Comp set</b>Rivals' rates against yours, with Host's suggestion and an approve button.</figcaption></figure>
-    <figure><img src="img/host/host-ask.jpg" alt="Ask Host screen" loading="lazy"><figcaption><b>Ask Host</b>Any question about the hotel, by voice or text, answered from live data.</figcaption></figure>
-    <figure><img src="img/host/host-create.jpg" alt="Create screen" loading="lazy"><figcaption><b>Create</b>Social posts, stories, flyers, menus and newsletters in your house style, ready to download.</figcaption></figure>
-    <figure><img src="img/host/host-morning-alert.jpg" alt="Morning alerts on a phone lock screen" loading="lazy"><figcaption><b>Morning alerts</b>Last night's result and today's three priorities on your lock screen before you get to work.</figcaption></figure>
-    <div class="note-cell"><h3>Every department, one app.</h3><p>The same app holds the rota, attendance, maintenance, housekeeping, front desk, events, spa and the P&amp;L. Each person sees only what their role allows.</p><a href="contact.html" class="btn-primary" style="margin-top:18px;align-self:flex-start">Book a demo</a></div>
+<section>
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">Inside the app</div><h2 class="h2">A 360° view of the hotel, <em class="s">one tap away.</em></h2><p class="lead">Installed from a link in under a minute. Sign in with your name and a four-digit PIN, in light or dark mode.</p></div>
+    <div class="sp" data-scrollphone>
+      <div class="sp-items">
+        <div class="sp-item on"><span class="num">BIZ</span><h3>The hotel's trading, before your first coffee.</h3><p>Month to date against forecast, and last night's occupancy, ADR, RevPAR, covers and spa visits, straight from the PMS feed.</p><img class="m-shot phone" style="display:none" src="img/host/host-biz.jpg" alt="Host Biz screen" loading="lazy"></div>
+        <div class="sp-item"><span class="num">GM SUMMARY</span><h3>The five-minute morning review.</h3><p>What's going well, what needs attention, the opportunities and today's actions, each with an owner.</p><img class="m-shot phone" style="display:none" src="img/host/host-gm-summary.jpg" alt="GM summary screen" loading="lazy"></div>
+        <div class="sp-item"><span class="num">FORECAST &amp; PACE</span><h3>Soft dates show up early.</h3><p>On the books plus pick up by night, room type and channel, so you act while there's still time.</p><img class="m-shot phone" style="display:none" src="img/host/host-forecast.jpg" alt="Forecast screen" loading="lazy"></div>
+        <div class="sp-item"><span class="num">COMP SET</span><h3>Rivals' rates against yours.</h3><p>Host's suggestion with its reasons, and an approve button. A person decides every rate change.</p><img class="m-shot phone" style="display:none" src="img/host/host-comp-set.jpg" alt="Comp set screen" loading="lazy"></div>
+        <div class="sp-item"><span class="num">CREATE</span><h3>Marketing on demand.</h3><p>Social posts, stories, flyers, menus and newsletters in your house style, with photos from your own library, ready to download.</p><img class="m-shot phone" style="display:none" src="img/host/host-create.jpg" alt="Create screen" loading="lazy"></div>
+        <div class="sp-item"><span class="num">MORNING ALERTS</span><h3>The hotel reports to you.</h3><p>Last night's result and today's three priorities arrive on your lock screen at the start of the day.</p><img class="m-shot phone" style="display:none" src="img/host/host-morning-alert.jpg" alt="Morning alerts on a lock screen" loading="lazy"></div>
+      </div>
+      <div><div class="sp-stick"><div class="phone">
+        <div class="sp-shot on"><img src="img/host/host-biz.jpg" alt="" loading="lazy"></div>
+        <div class="sp-shot"><img src="img/host/host-gm-summary.jpg" alt="" loading="lazy"></div>
+        <div class="sp-shot"><img src="img/host/host-forecast.jpg" alt="" loading="lazy"></div>
+        <div class="sp-shot"><img src="img/host/host-comp-set.jpg" alt="" loading="lazy"></div>
+        <div class="sp-shot"><img src="img/host/host-create.jpg" alt="" loading="lazy"></div>
+        <div class="sp-shot"><img src="img/host/host-morning-alert.jpg" alt="" loading="lazy"></div>
+      </div></div></div>
+    </div>
+    <p class="tiny" style="text-align:center;margin-top:30px">Screens shown with sample data.</p>
   </div>
-  <p class="sample">Screens shown with sample data.</p>
-</div></section>
+</section>
 
-<!-- EVERYTHING IN HOST -->
-<section class="wash"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Everything in Host</div><h2>Every function a GM needs, in the palm of the hand.</h2><p>Host draws on the HOSPRO platform and your existing systems, so every section is live, not a spreadsheet someone updated last week.</p></div>
-
-  <div class="fn-group"><h3>Trading &amp; revenue <span>how the hotel is performing</span></h3><div class="fns">
-    <div class="fn"><i style="background:#14233b"></i><div><b>Biz</b><span>Trading today, month to date and last night at a glance.</span></div></div>
-    <div class="fn"><i style="background:#6b4e8f"></i><div><b>Facts and figures</b><span>Occupancy, ADR, RevPAR and revenue for any period.</span></div></div>
-    <div class="fn"><i style="background:#a8844f"></i><div><b>Performance</b><span>Targets, F&amp;B, payroll, events, the year and alerts.</span></div></div>
-    <div class="fn"><i style="background:#245a47"></i><div><b>Pace and pick up</b><span>Rooms gained since yesterday, by channel.</span></div></div>
-    <div class="fn"><i style="background:#245a47"></i><div><b>Forecast</b><span>On the books plus pick up, by room type.</span></div></div>
-    <div class="fn"><i style="background:#159187"></i><div><b>Comp set</b><span>Rivals' rates against ours, with suggested moves.</span></div></div>
-  </div></div>
-
-  <div class="fn-group"><h3>Commercial <span>sales, events and marketing</span></h3><div class="fns">
-    <div class="fn"><i style="background:#2c5d93"></i><div><b>Sales pipeline</b><span>Functions and group blocks from the PMS.</span></div></div>
-    <div class="fn"><i style="background:#2c5d93"></i><div><b>Conference &amp; events</b><span>Functions booked and held, live from the PMS.</span></div></div>
-    <div class="fn"><i style="background:#2c5d93"></i><div><b>Events and venue</b><span>Function rooms, capacities and venue tools.</span></div></div>
-    <div class="fn"><i style="background:#9C4F63"></i><div><b>Social</b><span>Facebook and Instagram posts and reach.</span></div></div>
-    <div class="fn"><i style="background:#9C4F63"></i><div><b>Create</b><span>Brochures, flyers, posts and menus made by Host.</span></div></div>
-    <div class="fn"><i style="background:#a8844f"></i><div><b>Brand</b><span>Logos, guidelines, menus and the photo library.</span></div></div>
-  </div></div>
-
-  <div class="fn-group"><h3>Operations <span>the floor, today</span></h3><div class="fns">
-    <div class="fn"><i style="background:#8e2a30"></i><div><b>Food and beverage</b><span>Tills, food, covers and discounts.</span></div></div>
-    <div class="fn"><i style="background:#245a47"></i><div><b>Spa</b><span>Members, visits, classes and income.</span></div></div>
-    <div class="fn"><i style="background:#4f586b"></i><div><b>Front desk</b><span>Shifts, notes, parcels and keys.</span></div></div>
-    <div class="fn"><i style="background:#c98a1e"></i><div><b>Maintenance</b><span>Open jobs, and raise a job from the app.</span></div></div>
-    <div class="fn"><i style="background:#6b3d6b"></i><div><b>Housekeeping</b><span>Rooms, priorities and guest requests.</span></div></div>
-    <div class="fn"><i style="background:#B3261E"></i><div><b>Fire safety</b><span>Compliance status from HosFIRE.</span></div></div>
-  </div></div>
-
-  <div class="fn-group"><h3>People &amp; finance <span>cost, control and reporting</span></h3><div class="fns">
-    <div class="fn"><i style="background:#a8844f"></i><div><b>Rota and staff costs</b><span>Who's on and what it costs.</span></div></div>
-    <div class="fn"><i style="background:#159187"></i><div><b>Attendance and lates</b><span>Clock-ins and lates against the rota.</span></div></div>
-    <div class="fn"><i style="background:#4f586b"></i><div><b>Staff directory</b><span>Everyone, who's on now, call or text.</span></div></div>
-    <div class="fn"><i style="background:#14233b"></i><div><b>Finance</b><span>P&amp;L, costs and cash, month by month.</span></div></div>
-    <div class="fn"><i style="background:#14233b"></i><div><b>GM summary</b><span>The five-minute morning review.</span></div></div>
-    <div class="fn"><i style="background:#6b4e8f"></i><div><b>Visualise and report</b><span>Line, bar and pie charts, built into a report to share.</span></div></div>
-  </div></div>
-</div></section>
-
-<!-- WHO IT'S FOR -->
-<section class="band"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Built for the people who answer for the hotel</div><h2>One app, three ways to run a hotel well.</h2><p>Host shows each person the view their role needs, from the same live data, so the GM, the owner and the board are always looking at the same numbers.</p></div>
-  <div class="who-grid">
-    <div class="who-card"><div class="k">For the general manager</div><h3>Run the hotel from anywhere.</h3><p>Start the day knowing what happened last night and what needs you today, without waiting for a single report.</p>
-      <ul><li>Morning alerts and the five-minute GM summary</li><li>Every department on one screen</li><li>Rate, spend and rota decisions approved in one tap</li><li>Quotes, promotions and posts made by asking</li></ul></div>
-    <div class="who-card"><div class="k">For owners</div><h3>See the hotel as it trades.</h3><p>A live view of the business you own, not a monthly pack that arrives weeks after the month has closed.</p>
-      <ul><li>Revenue, occupancy, ADR and RevPAR daily</li><li>P&amp;L, costs and cash, month by month</li><li>Payroll and F&amp;B against target</li><li>Ask Host anything, at any hour</li></ul></div>
-    <div class="who-card"><div class="k">For investors &amp; boards</div><h3>Evidence, not anecdote.</h3><p>Performance, pace and position against the market in one place, ready to share.</p>
-      <ul><li>Forecast and pace against budget</li><li>Comp set rates and Google ratings</li><li>Charts and reports built in the app</li><li>Consistent figures across every property</li></ul></div>
+<section class="white">
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">Everything in Host</div><h2 class="h2">Every function a GM needs, <em class="s">in one hand.</em></h2></div>
+    <div class="g4">
+      <div data-r><span class="num">TRADING &amp; REVENUE</span><ul class="ticks"><li>Biz: today, month and last night</li><li>Facts and figures: occupancy, ADR, RevPAR</li><li>Performance against targets</li><li>Pace and pick up by channel</li><li>Forecast by room type</li><li>Comp set and suggested moves</li></ul></div>
+      <div data-r="2"><span class="num">COMMERCIAL</span><ul class="ticks"><li>Sales pipeline and group blocks</li><li>Conference and events</li><li>Function rooms and venue tools</li><li>Facebook and Instagram reach</li><li>Create: posts, flyers, menus</li><li>Brand library and photos</li></ul></div>
+      <div data-r="3"><span class="num">OPERATIONS</span><ul class="ticks"><li>Food and beverage: tills, covers, discounts</li><li>Spa: members, visits, classes, income</li><li>Front desk: shifts, notes, parcels, keys</li><li>Maintenance: open jobs, raise a job</li><li>Housekeeping: rooms and requests</li><li>Fire safety status</li></ul></div>
+      <div data-r="4"><span class="num">PEOPLE &amp; FINANCE</span><ul class="ticks"><li>Rota and staff costs</li><li>Attendance and lates</li><li>Staff directory: call or text</li><li>Finance: P&amp;L, costs and cash</li><li>GM summary</li><li>Charts and reports to share</li></ul></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<!-- KEY BENEFITS -->
-<section><div class="wrap">
-  <div class="sec-head center"><div class="eyebrow">Key benefits</div><h2>Why GMs and owners keep Host on the home screen.</h2></div>
-  <div class="ben-grid">
-    <div class="ben"><div class="n">01</div><h3>A 360° view in one app</h3><p>Rooms, F&amp;B, spa, events, people, costs and compliance together, instead of a dozen logins and spreadsheets.</p></div>
-    <div class="ben"><div class="n">02</div><h3>Answers in seconds</h3><p>Ask Host replaces the morning hunt through systems. Ask a question and get the number, the reason and the next step.</p></div>
-    <div class="ben"><div class="n">03</div><h3>Problems before they cost money</h3><p>Soft dates, payroll drift, urgent faults and overdue enquiries surface each morning, while there's still time to act.</p></div>
-    <div class="ben"><div class="n">04</div><h3>More revenue, more direct</h3><p>Pace, comp set and local events turn into rate moves and promotions, with a person approving every change.</p></div>
-    <div class="ben"><div class="n">05</div><h3>Marketing on demand</h3><p>Posts, stories, flyers, menus and newsletters in the hotel's own style, without waiting for an agency.</p></div>
-    <div class="ben"><div class="n">06</div><h3>Secure and role-based</h3><p>Name and PIN sign-in, and each person sees only what their role allows. Directors' figures stay with directors.</p></div>
+<section class="dark grain">
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">Built for the people who answer for the hotel</div><h2 class="h2">One app. <em class="s">Three ways to use it.</em></h2><p class="lead">Each person sees the view their role allows, from the same live data, so the GM, the owner and the board always look at the same numbers.</p></div>
+    <div class="g3">
+      <div class="card" data-r><span class="num">GENERAL MANAGERS</span><h3 style="margin-top:12px">Run the hotel from anywhere.</h3><ul class="ticks" style="color:#d3dee2"><li>Morning alerts and the five-minute summary</li><li>Every department on one screen</li><li>Rate, spend and rota decisions in one tap</li><li>Quotes, promotions and posts made by asking</li></ul></div>
+      <div class="card" data-r="2"><span class="num">OWNERS</span><h3 style="margin-top:12px">See the hotel as it trades.</h3><ul class="ticks" style="color:#d3dee2"><li>Revenue, occupancy, ADR and RevPAR daily</li><li>P&amp;L, costs and cash month by month</li><li>Payroll and F&amp;B against target</li><li>Ask Host anything, at any hour</li></ul></div>
+      <div class="card" data-r="3"><span class="num">INVESTORS &amp; BOARDS</span><h3 style="margin-top:12px">Evidence, not anecdote.</h3><ul class="ticks" style="color:#d3dee2"><li>Forecast and pace against budget</li><li>Comp set rates and Google ratings</li><li>Charts and reports built in the app</li><li>Consistent figures across every property</li></ul></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<!-- MORNING ALERTS -->
-<section class="band"><div class="wrap alert-grid">
-  <div><div class="sec-head" style="margin-bottom:0"><div class="eyebrow">Morning alerts</div><h2>The hotel reports to you before you ask.</h2><p>Turn on morning alerts and Host sends last night's result and today's priorities to your phone at the start of the day: how the hotel traded, what needs attention and what to approve. Open it, ask a follow-up, and you're done before the first meeting.</p></div></div>
-  <img src="img/host/host-morning-alert.jpg" alt="Host morning alerts on a phone lock screen" loading="lazy">
-</div></section>
-
-<!-- CONNECTS -->
-<section><div class="wrap">
-  <div class="sec-head center"><div class="eyebrow">Connected to what you already run</div><h2>Host reads your systems so you don't have to.</h2><p>No re-keying and no new data entry for the team. Host pulls from the hotel's existing systems and the HOSPRO platform modules, so every answer comes from the same live source.</p></div>
-  <div class="src">
-    <span>Your PMS<small>rooms, rates, functions</small></span><span>Xero<small>P&amp;L, costs, cash</small></span><span>Spa &amp; leisure system<small>members, visits, classes</small></span><span>Facebook &amp; Instagram<small>posts and reach</small></span><span>Google<small>ratings</small></span><span>Local events &amp; weather</span><span>HOSPRO modules<small>HosFIX, HosHOUSE, HosDESK, HosFIRE, HosTIME</small></span>
+<section>
+  <div class="wrap">
+    <div class="head c" data-r><div class="eyebrow">Key benefits</div><h2 class="h2">Why GMs keep Host <em class="s">on the home screen.</em></h2></div>
+    <div class="g3">
+      <div class="card" data-r><span class="num">01</span><h3 style="margin-top:10px">A 360° view in one app</h3><p>Rooms, F&amp;B, spa, events, people, costs and compliance together, instead of a dozen logins and spreadsheets.</p></div>
+      <div class="card" data-r="2"><span class="num">02</span><h3 style="margin-top:10px">Answers in seconds</h3><p>Ask a question and get the number, the reason and the next step. No more morning hunt through systems.</p></div>
+      <div class="card" data-r="3"><span class="num">03</span><h3 style="margin-top:10px">Problems before they cost money</h3><p>Soft dates, payroll drift, urgent faults and overdue enquiries surface each morning, while there's time to act.</p></div>
+      <div class="card" data-r><span class="num">04</span><h3 style="margin-top:10px">More revenue, more direct</h3><p>Pace, comp set and local events turn into rate moves and promotions, with a person approving every change.</p></div>
+      <div class="card" data-r="2"><span class="num">05</span><h3 style="margin-top:10px">Marketing on demand</h3><p>Posts, flyers, menus and newsletters in the hotel's own style, without waiting for an agency.</p></div>
+      <div class="card" data-r="3"><span class="num">06</span><h3 style="margin-top:10px">Secure and role-based</h3><p>Name and PIN sign-in, and each person sees only what their role allows. Directors' figures stay with directors.</p></div>
+    </div>
   </div>
-  <p style="text-align:center;margin-top:26px"><a href="integrations.html" class="btn-ghost">See integrations →</a></p>
-</div></section>
+</section>
 
-<section class="final"><div class="wrap"><h2>Put the whole hotel in your pocket.</h2><p>We'll set Host up on your hotel with your systems and your numbers, so you can ask it your own questions.</p><a href="contact.html" class="btn-primary">Speak to HOSPRO</a></div></section>
-
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div class="foot-brand"><img src="logo-white.svg" alt="HOSPRO"><p>360° hotel management, consultancy and technology. Designed by people who own and run hotels.</p></div>
-    <div class="foot-col"><h5>What we do</h5><a href="services.html">Management services</a><a href="consultancy.html">Consultancy</a><a href="training.html">Training</a><a href="platform.html">Platform &amp; modules</a><a href="host.html">Host: the GM app</a><a href="solutions.html">Solutions</a><a href="integrations.html">Integrations</a></div>
-    <div class="foot-col"><h5>Platform</h5><a href="modules/hoshouse.html">HosHOUSE</a><a href="modules/hosfix.html">HosFIX</a><a href="modules/hosdesk.html">HosDESK</a><a href="modules/hosfire.html">HosFIRE</a><a href="modules/hostime.html">HosTIME &amp; HosME</a><a href="modules/hosfb.html">HosF&amp;B</a><a href="modules/hosrev.html">HosREV</a><a href="modules/hosevents.html">HosEVENTS</a></div>
-    <div class="foot-col"><h5>Company</h5><a href="customers.html">Clients</a><a href="case-study-brandon-hall.html">Client story: Brandon Hall</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="mailto:hello@hospro.co.uk">hello@hospro.co.uk</a></div>
+<section class="final dark grain">
+  <div class="ring" style="width:620px;height:620px"></div><div class="ring" style="width:980px;height:980px"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="h2" data-r>Put the whole hotel <em class="s">in your pocket.</em></h2>
+    <p class="lead" data-r="2">We'll set Host up with your systems and your numbers, so you can ask it your own questions.</p>
+    <div class="ctas" data-r="3"><a href="contact.html" class="btn btn-p">Book a Host demo <span class="ar">→</span></a><a href="intelligence.html" class="btn btn-g">How our AI works</a></div>
   </div>
-  <div class="foot-bottom"><div>HOSPRO · 17 Hanover Square, London W1S 1BN</div><div>© 2026 HOSPRO. All rights reserved.</div></div>
+</section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="top">
+    <div><img src="logo-white.svg" alt="HOSPRO"><p>360° hotel management, consultancy and technology. Designed by people who own and run hotels.</p>
+      <p style="margin-top:18px"><a class="link" href="contact.html">Speak to HOSPRO <span>→</span></a></p></div>
+    <div class="col"><h5>What we do</h5><a href="what-we-do.html#manage">Managed services</a><a href="what-we-do.html#advise">Consultancy</a><a href="what-we-do.html#develop">Training</a><a href="social-housing.html">Social housing</a></div>
+    <div class="col"><h5>Technology</h5><a href="platform.html">The platform</a><a href="host.html">Host: the GM app</a><a href="intelligence.html">HOSPRO Intelligence</a><a href="platform.html#integrations">Integrations</a></div>
+    <div class="col"><h5>Company</h5><a href="results.html">Results &amp; clients</a><a href="results.html#brandon-hall">Client story: Brandon Hall</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="mailto:hello@hospro.co.uk">hello@hospro.co.uk</a></div>
+  </div>
+  <div class="bot"><div>HOSPRO · 17 Hanover Square, London W1S 1BN</div><div>© 2026 HOSPRO. All rights reserved.</div></div>
 </div></footer>
+<script src="site.js?v=2" defer></script>
 </body></html>

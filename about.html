@@ -2,72 +2,99 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About HOSPRO — Hoteliers Helping Hoteliers</title>
-<meta name="description" content="HOSPRO is a 360° hotel management and consultancy business founded by hoteliers — combining hands-on operating experience with our own hotel platform and AI solutions.">
-<meta property="og:title" content="About HOSPRO — Hoteliers Helping Hoteliers">
-<meta property="og:description" content="HOSPRO is a 360° hotel management and consultancy business founded by hoteliers — combining hands-on operating experience with our own hotel platform and AI solutions.">
-<meta property="og:site_name" content="HOSPRO">
+<title>About HOSPRO — designed by people who own and run hotels</title>
+<meta name="description" content="HOSPRO comes from years spent running hotels, hospitality and travel businesses. A 360° hotel management and consultancy business, backed by our own hotel platform, AI and training, and measured on results.">
+<meta property="og:title" content="About HOSPRO — designed by people who own and run hotels"><meta property="og:description" content="HOSPRO comes from years spent running hotels, hospitality and travel businesses. A 360° hotel management and consultancy business, backed by our own hotel platform, AI and training, and measured on results."><meta property="og:type" content="website"><meta property="og:site_name" content="HOSPRO"><meta property="og:image" content="https://hospro.co.uk/hotel-lounge.jpg">
+<meta name="theme-color" content="#0f1d27">
+<link rel="canonical" href="https://hospro.co.uk/about.html">
+<link rel="icon" href="mark-colour.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-<style>
-.about-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:50px 0}
-.about-hero img{border-radius:18px;box-shadow:0 24px 60px rgba(20,35,47,.18);width:100%;height:440px;object-fit:cover}
-.about-hero h1{font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1.1;color:var(--navy)}
-.about-hero p{font-size:18px;color:var(--slate);margin-top:18px}
-.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.val{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
-.val .n{font-family:'Manrope';font-size:40px;font-weight:800;color:var(--teal);letter-spacing:-1px}
-.val h4{font-size:19px;font-weight:800;color:var(--navy);margin:8px 0}
-.val p{color:var(--slate);font-size:15px}
-.band{background:var(--navy);color:#fff}
-.band .sec-head h2{color:#fff}.band .sec-head p{color:#a8bcc4}.band .eyebrow{color:var(--teal)}
-.exp{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.exp .e{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:26px}
-.exp .e h4{font-size:18px;margin-bottom:8px}.exp .e p{color:#a8bcc4;font-size:15px}
-@media(max-width:920px){.about-hero{grid-template-columns:1fr;gap:30px}.vals,.exp{grid-template-columns:1fr}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a href="index.html" class="logo"><img src="logo-full.svg" alt="HOSPRO"></a>
-  <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
-  <div class="nav-links" id="navlinks"><a href="services.html">Services</a><a href="consultancy.html">Consultancy</a><a href="training.html">Training</a><a href="platform.html">Platform &amp; modules</a><a href="host.html">Host</a><a href="solutions.html">Solutions</a><a href="social-housing.html">Social Housing</a><a href="integrations.html">Integrations</a><a href="customers.html">Clients</a><a href="about.html" class="on">About</a><a href="contact.html" class="nav-cta">Speak to HOSPRO</a></div>
-</nav></div></header>
-
-<div class="wrap"><div class="about-hero">
-  <div><div class="eyebrow" style="color:var(--teal-dk);font-weight:700;font-size:15px;margin-bottom:12px">The professional experts in hospitality</div><h1>Built by people who have run hotels.</h1><p>HOSPRO comes from years spent running hotels, hospitality and travel businesses. We've sat on both sides of the desk: taken the enquiries, managed the teams, negotiated with suppliers, reported to owners and watched margin disappear to commission.</p><p>So we built the partner we always wanted — a 360° hotel management and consultancy business that looks after the whole hotel, backed by our own hotel platform, AI solutions and training, and measured on results.</p></div>
-  <img src="hotel-exterior.jpg" alt="Hotel exterior" loading="lazy">
-</div></div>
-
-<section><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">What we believe</div><h2>Technology should help hotels do what they do best.</h2></div>
-  <div class="vals">
-    <div class="val"><div class="n">01</div><h4>Hospitality first</h4><p>Every recommendation must work in a real hotel, for a real team, on a busy Saturday night.</p></div>
-    <div class="val"><div class="n">02</div><h4>Direct over commission</h4><p>Every guest won directly is margin kept. We build tools that shift business away from OTAs.</p></div>
-    <div class="val"><div class="n">03</div><h4>Clarity at a glance</h4><p>One place, one login, one honest picture of where the commercial numbers stand.</p></div>
+<a href="#main" class="skip" style="position:absolute;left:-999px">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a href="index.html" class="logo" aria-label="HOSPRO home"><img class="lc" src="logo-full.svg" alt="HOSPRO"><img class="lw" src="logo-white.svg" alt="HOSPRO"></a>
+  <nav class="nav" aria-label="Main"><a href="what-we-do.html">What we do</a><a href="platform.html">Platform</a><a href="host.html">Host</a><a href="intelligence.html">Intelligence</a><a href="results.html">Results</a><a href="social-housing.html">Social housing</a><a href="about.html" class="on" aria-current="page">About</a><a href="contact.html" class="btn btn-p">Speak to HOSPRO</a></nav>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="page-hero dark grain">
+  <div class="wrap">
+    <div class="crumb" data-r><a href="index.html">Home</a> / About</div>
+    <h1 class="h1" data-r="2">Built by people who <em class="s">have run hotels.</em></h1>
+    <p class="lead" data-r="3">We've sat on both sides of the desk: taken the enquiries, managed the teams, negotiated with suppliers, reported to owners and watched margin disappear to commission. So we built the partner we always wanted.</p>
   </div>
-</div></section>
+</section>
 
-<section class="band"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Our experience</div><h2>Years in hotels, hospitality and travel.</h2><p>We know the reality of running a venue — because we've done it.</p></div>
-  <div class="exp">
-    <div class="e"><h4>Commercial &amp; sales</h4><p>Building pipelines, converting enquiries and negotiating corporate rates across independent and group hotels.</p></div>
-    <div class="e"><h4>Events &amp; operations</h4><p>Running weddings, conferences and events end to end — from first enquiry to the thank-you afterwards.</p></div>
-    <div class="e"><h4>Travel &amp; distribution</h4><p>Deep experience in how hotels are sold, distributed and booked — and where the margin leaks.</p></div>
-    <div class="e"><h4>Technology builds</h4><p>Designing and shipping practical software that real teams adopt, not shelf-ware that gathers dust.</p></div>
+<section>
+  <div class="wrap split">
+    <div data-r>
+      <div class="eyebrow">Our story</div>
+      <h2 class="h2">A partner for the <em class="s">whole hotel.</em></h2>
+      <p class="lead">HOSPRO is a 360° hotel management and consultancy business that looks after the whole property, backed by our own hotel platform, AI and training, and measured on results.</p>
+      <p class="lead">The platform wasn't designed in a workshop. It was built week by week inside a working 120-bedroom country house hotel, by the people running it. The same team manages that hotel's commercial plan, its P&amp;L, its fire audit preparation and its brand, so the software is shaped by owning the outcome, not by selling licences.</p>
+    </div>
+    <div class="photo" style="aspect-ratio:4/5" data-r="2"><img src="hotel-lounge.jpg" alt="Hotel lounge" loading="lazy"></div>
   </div>
-</div></section>
+</section>
 
-<section class="final"><div class="wrap"><h2>Let's talk about your hotel.</h2><p>Whether you run one venue or a group, we'd love to show you what HOSPRO could do.</p><a href="contact.html" class="btn-primary">Speak to HOSPRO</a></div></section>
-
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div class="foot-brand"><img src="logo-white.svg" alt="HOSPRO"><p>360° hotel management, consultancy and technology. The professional experts in hospitality.</p></div>
-    <div class="foot-col"><h5>What we do</h5><a href="services.html">Management services</a><a href="consultancy.html">Consultancy</a><a href="training.html">Training</a><a href="platform.html">Platform &amp; modules</a><a href="host.html">Host: the GM app</a><a href="solutions.html">Solutions</a><a href="integrations.html">Integrations</a></div>
-    <div class="foot-col"><h5>Company</h5><a href="customers.html">Clients</a><a href="case-study-brandon-hall.html">Client story: Brandon Hall</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html">Speak to HOSPRO</a></div>
-    <div class="foot-col"><h5>Get in touch</h5><a href="mailto:hello@hospro.co.uk">hello@hospro.co.uk</a><a href="#">17 Hanover Square<br>London W1S 1BN</a></div>
+<section class="white">
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">What we believe</div><h2 class="h2">Technology should help hotels <em class="s">do what they do best.</em></h2></div>
+    <div class="g3">
+      <div class="card" data-r><span class="num">01</span><h3 style="margin-top:10px">Hospitality first</h3><p>Every recommendation must work in a real hotel, for a real team, on a busy Saturday night.</p></div>
+      <div class="card" data-r="2"><span class="num">02</span><h3 style="margin-top:10px">Direct over commission</h3><p>Every guest won directly is margin kept. We build tools that shift business away from the OTAs.</p></div>
+      <div class="card" data-r="3"><span class="num">03</span><h3 style="margin-top:10px">Clarity at a glance</h3><p>One place, one login and one honest picture of where the numbers stand.</p></div>
+    </div>
   </div>
-  <div class="foot-bottom"><div>HOSPRO · 17 Hanover Square, London W1S 1BN</div><div>© 2026 HOSPRO. All rights reserved.</div></div>
+</section>
+
+<section class="dark grain">
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">How we build</div><h2 class="h2">Six common-sense rules, <em class="s">paid for on the floor.</em></h2><p class="lead">If a feature takes more taps than WhatsApp, it loses, so it's redesigned until it wins.</p></div>
+    <div class="g3 pr">
+      <div class="card" data-r><h3>The phone is the terminal</h3><p>No training room. Name and PIN, big buttons, photo first. Works one-handed on hotel Wi-Fi.</p></div>
+      <div class="card" data-r="2"><h3>Report once, flows everywhere</h3><p>A fault typed by a housekeeper becomes a job, a room flag, a manager alert and a KPI.</p></div>
+      <div class="card" data-r="3"><h3>Proof, not promises</h3><p>Every clean, fix and check carries a photo, a name, a time and, where it matters, a cost.</p></div>
+      <div class="card" data-r><h3>Role decides the screen</h3><p>A fixer sees their jobs. A manager sees the hotel. Nobody sees admin they don't need.</p></div>
+      <div class="card" data-r="2"><h3>Approvals where money moves</h3><p>Jobs over a threshold pause for a manager. Rates are recommended, then approved.</p></div>
+      <div class="card" data-r="3"><h3>Add, never break</h3><p>New modules sit beside what already works, and old tools stay as fallbacks until the new ones are proven.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">Our experience</div><h2 class="h2">Years in hotels, <em class="s">hospitality and travel.</em></h2></div>
+    <div class="g4">
+      <div data-r><span class="num">COMMERCIAL &amp; SALES</span><p class="muted" style="margin-top:10px">Building pipelines, converting enquiries and negotiating corporate rates across independent and group hotels.</p></div>
+      <div data-r="2"><span class="num">EVENTS &amp; OPERATIONS</span><p class="muted" style="margin-top:10px">Weddings, conferences and events run end to end, from first enquiry to the thank-you afterwards.</p></div>
+      <div data-r="3"><span class="num">TRAVEL &amp; DISTRIBUTION</span><p class="muted" style="margin-top:10px">How hotels are sold, distributed and booked, and where the margin leaks.</p></div>
+      <div data-r="4"><span class="num">TECHNOLOGY</span><p class="muted" style="margin-top:10px">Practical software that real teams adopt, rather than shelf-ware that gathers dust.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final dark grain">
+  <div class="ring" style="width:620px;height:620px"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="h2" data-r>One venue or a group. <em class="s">Let's talk.</em></h2>
+    <p class="lead" data-r="2">We'd love to show you what HOSPRO could do for your hotel.</p>
+    <div class="ctas" data-r="3"><a href="contact.html" class="btn btn-p">Speak to HOSPRO <span class="ar">→</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="top">
+    <div><img src="logo-white.svg" alt="HOSPRO"><p>360° hotel management, consultancy and technology. Designed by people who own and run hotels.</p>
+      <p style="margin-top:18px"><a class="link" href="contact.html">Speak to HOSPRO <span>→</span></a></p></div>
+    <div class="col"><h5>What we do</h5><a href="what-we-do.html#manage">Managed services</a><a href="what-we-do.html#advise">Consultancy</a><a href="what-we-do.html#develop">Training</a><a href="social-housing.html">Social housing</a></div>
+    <div class="col"><h5>Technology</h5><a href="platform.html">The platform</a><a href="host.html">Host: the GM app</a><a href="intelligence.html">HOSPRO Intelligence</a><a href="platform.html#integrations">Integrations</a></div>
+    <div class="col"><h5>Company</h5><a href="results.html">Results &amp; clients</a><a href="results.html#brandon-hall">Client story: Brandon Hall</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="mailto:hello@hospro.co.uk">hello@hospro.co.uk</a></div>
+  </div>
+  <div class="bot"><div>HOSPRO · 17 Hanover Square, London W1S 1BN</div><div>© 2026 HOSPRO. All rights reserved.</div></div>
 </div></footer>
+<script src="site.js?v=2" defer></script>
 </body></html>

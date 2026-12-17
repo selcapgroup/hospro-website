@@ -2,122 +2,153 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hotel Platform — every module — HOSPRO</title>
-<meta name="description" content="The HOSPRO platform: housekeeping, maintenance, reception, compliance, time and attendance, F&amp;B, revenue, events, marketing and cost dashboards — one login, one database, designed by people who own and run hotels.">
-<meta property="og:title" content="Hotel Platform — every module — HOSPRO"><meta property="og:description" content="The HOSPRO platform: housekeeping, maintenance, reception, compliance, time and attendance, F&amp;B, revenue, events, marketing and cost dashboards — one login, one database, designed by people who own and run hotels."><meta property="og:site_name" content="HOSPRO">
+<title>The HOSPRO platform — one login, every department, the whole hotel</title>
+<meta name="description" content="HOSPRO's hotel platform: housekeeping, maintenance, reception, compliance, time and attendance, F&B, revenue, events, marketing and cost dashboards in one app and one database. Works with your PMS and Xero.">
+<meta property="og:title" content="The HOSPRO platform — one login, every department, the whole hotel"><meta property="og:description" content="HOSPRO's hotel platform: housekeeping, maintenance, reception, compliance, time and attendance, F&B, revenue, events, marketing and cost dashboards in one app and one database. Works with your PMS and Xero."><meta property="og:type" content="website"><meta property="og:site_name" content="HOSPRO"><meta property="og:image" content="https://hospro.co.uk/img/host/host-biz.jpg">
+<meta name="theme-color" content="#0f1d27">
+<link rel="canonical" href="https://hospro.co.uk/platform.html">
 <link rel="icon" href="mark-colour.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="shared.css">
-<style>
-.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.mod{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;transition:.18s;position:relative}
-.mod:hover{border-color:var(--teal);box-shadow:0 14px 40px rgba(20,35,47,.08);transform:translateY(-2px)}
-.mod .sw{width:40px;height:6px;border-radius:3px;margin-bottom:6px}
-.mod h3{font-size:19px;font-weight:800;color:var(--navy)}
-.mod h3 small{display:block;font-size:12.5px;font-weight:600;color:var(--slate);margin-top:2px}
-.mod p{font-size:14.5px;color:var(--slate)}
-.mod .more{margin-top:auto;font-weight:700;color:var(--teal-dk);font-size:14px}
-.mod .st{position:absolute;top:18px;right:18px;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--wash);color:var(--teal-dk)}
-.mod .st.soon{background:#fdf0e4;color:#b85c0c}
-.group-h{display:flex;align-items:center;gap:12px;margin:46px 0 18px}
-.group-h h3{font-size:22px;font-weight:800;color:var(--navy)}
-.group-h span{font-size:14px;color:var(--slate)}
-.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.kv .card h3{font-size:17px}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
-.flow .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;position:relative}
-.flow .step b{display:block;font-size:15px;color:var(--navy);margin-bottom:6px}
-.flow .step span{font-size:13.5px;color:var(--slate)}
-.flow .step::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--teal);font-weight:800;font-size:18px}
-.flow .step:last-child::after{content:""}
-.hd{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.hd img{border-radius:16px;box-shadow:0 20px 50px rgba(20,35,47,.14);width:100%;object-fit:cover}
-.crumb{font-size:13.5px;color:var(--slate);margin-bottom:12px}
-.crumb a{color:var(--teal-dk);font-weight:600}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.quote{border-left:4px solid var(--teal);padding:14px 20px;background:var(--wash);border-radius:0 12px 12px 0;font-size:17px;color:var(--navy);font-style:italic}
-.badge-row{display:flex;flex-wrap:wrap;gap:8px}
-.badge-row span{font-size:12.5px;font-weight:700;background:var(--wash);color:var(--teal-dk);padding:5px 11px;border-radius:20px}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.shots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.shots img{width:100%;height:230px;object-fit:cover;object-position:top}
-.shots figcaption{padding:10px 14px;font-size:13.5px;color:var(--slate)}
-@media(max-width:1000px){.mod-grid,.kv{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.flow .step::after{content:""}}
-@media(max-width:700px){.mod-grid,.kv,.hd,.two-col,.shots{grid-template-columns:1fr}}
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=2">
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a href="index.html" class="logo"><img src="logo-full.svg" alt="HOSPRO"></a>
-  <button class="menu-toggle" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
-  <div class="nav-links" id="navlinks"><a href="services.html">Services</a><a href="consultancy.html">Consultancy</a><a href="training.html">Training</a><a href="platform.html" class="on">Platform</a><a href="host.html">Host</a><a href="solutions.html">Solutions</a><a href="social-housing.html">Social Housing</a><a href="integrations.html">Integrations</a><a href="customers.html">Clients</a><a href="about.html">About</a><a href="contact.html" class="nav-cta">Speak to HOSPRO</a></div>
-</nav></div></header>
-
-<section class="page-hero"><div class="wrap">
-  <div class="eyebrow">The platform</div>
-  <h1>One login. Every department. The whole hotel.</h1>
-  <p>HOSPRO replaces WhatsApp, printouts, clipboards and a dozen disconnected systems with one connected operating layer that every department uses on their phone — and gives the general manager one live picture of the property. Designed by people who own and run hotels, proven in ours.</p>
-  <div class="badge-row" style="margin-top:22px"><span>Operations</span><span>Compliance</span><span>People</span><span>F&amp;B</span><span>Revenue</span><span>Events</span><span>Marketing</span><span>Accounts</span><span>Mobile</span></div>
-</div></section>
-
-<section style="padding-top:10px"><div class="wrap">
-  <div class="stats" style="margin-bottom:10px">
-    <div class="stat"><div class="n">12</div><div class="l">modules on one database</div></div>
-    <div class="stat"><div class="n">1</div><div class="l">login per person — role decides the screen</div></div>
-    <div class="stat"><div class="n">0</div><div class="l">WhatsApp groups needed to run maintenance</div></div>
-    <div class="stat"><div class="n">1 day</div><div class="l">to set up a new property</div></div>
-  </div>
-  <div class="group-h"><h3>Operations</h3><span>the floor, every day</span></div><div class="mod-grid"><a class="mod" href="modules/hoshouse.html"><span class="st">LIVE</span><div class="sw" style="background:#2E6B5E"></div><h3>🛏️ HosHOUSE<small>Housekeeping</small></h3><p>Every room, every day — allocated in seconds, cleaned to a photo standard, visible live to the manager.</p><span class="more">Explore HosHOUSE →</span></a><a class="mod" href="modules/hosfix.html"><span class="st">LIVE</span><div class="sw" style="background:#EA7A1E"></div><h3>🔧 HosFIX<small>Maintenance</small></h3><p>Faults reported once, from anywhere, and fixed with proof — no WhatsApp, no lost jobs, every job costed.</p><span class="more">Explore HosFIX →</span></a><a class="mod" href="modules/hosdesk.html"><span class="st">LIVE</span><div class="sw" style="background:#2f6d8f"></div><h3>🛎️ HosDESK<small>Reception & front office</small></h3><p>The reception wall board: guest requests, deliveries, incidents, fire tests and room status — tracked, not remembered.</p><span class="more">Explore HosDESK →</span></a><a class="mod" href="modules/hosfire.html"><span class="st">LIVE</span><div class="sw" style="background:#B3261E"></div><h3>🧯 HosFIRE<small>Fire, kitchen & housekeeping compliance</small></h3><p>One compliance register for the whole hotel: fire safety, kitchen food safety and housekeeping COSHH — with the inspector pack always ready.</p><span class="more">Explore HosFIRE →</span></a></div><div class="group-h"><h3>People</h3><span>rota, attendance, payroll</span></div><div class="mod-grid"><a class="mod" href="modules/hostime.html"><span class="st">LIVE</span><div class="sw" style="background:#2B726A"></div><h3>⏱️ HosTIME & HosME<small>Time, attendance & the staff app</small></h3><p>Rotas approved, hours clocked on the staff's own phones, payroll reconciled — and every member of staff gets their own app.</p><span class="more">Explore HosTIME & HosME →</span></a><a class="mod" href="modules/hospeople.html"><span class="st">LIVE</span><div class="sw" style="background:#2B726A"></div><h3>👥 HosPEOPLE<small>Staff, rota & payroll (directors)</small></h3><p>The directors' view of the team: staff profiles, rota, leave, attendance and payroll behind a separate password.</p><span class="more">Explore HosPEOPLE →</span></a></div><div class="group-h"><h3>Revenue & profit</h3><span>rates, F&B, events, marketing, accounts</span></div><div class="mod-grid"><a class="mod" href="modules/hosfb.html"><span class="st soon">IN BUILD</span><div class="sw" style="background:#6b4e8f"></div><h3>🍽️ HosF&B<small>Kitchen, bar & restaurant P&L</small></h3><p>From the chef's costing sheet to the waiter's order pad to the Xero invoice — food and beverage as one P&L.</p><span class="more">Explore HosF&B →</span></a><a class="mod" href="modules/hosrev.html"><span class="st soon">IN BUILD</span><div class="sw" style="background:#0f766e"></div><h3>📈 HosREV<small>Revenue management</small></h3><p>A recommended rate per room type per night — from pick-up, competitor rates within 20 miles and local events — approved by you with one tap.</p><span class="more">Explore HosREV →</span></a><a class="mod" href="modules/hosevents.html"><span class="st">LIVE</span><div class="sw" style="background:#8a6d3b"></div><h3>🎯 HosEVENTS<small>Sales, enquiries & venues (HosSALES · HosVENUE)</small></h3><p>Every meeting, wedding and event enquiry from first contact to signed agreement — with your venues, packages and corporate accounts built in.</p><span class="more">Explore HosEVENTS →</span></a><a class="mod" href="modules/hosmarketing.html"><span class="st">LIVE</span><div class="sw" style="background:#9C4F63"></div><h3>📣 HosMARKETING<small>Guest database, newsletters & brand</small></h3><p>Turn the guests already in your building into a marketing database you own — starting with the Wi-Fi.</p><span class="more">Explore HosMARKETING →</span></a><a class="mod" href="modules/hoscosts.html"><span class="st">LIVE</span><div class="sw" style="background:#1d3240"></div><h3>💷 Costs & P&L dashboards<small>Management accounts & departmental costs</small></h3><p>Your management accounts and your Xero spend, side by side, by department — so "food cost feels high" becomes a list of invoices to query.</p><span class="more">Explore Costs & P&L dashboards →</span></a></div><div class="group-h"><h3>Platform</h3><span>how it all reaches the team</span></div><div class="mod-grid"><a class="mod" href="modules/hosmobile.html"><span class="st">LIVE</span><div class="sw" style="background:#14232f"></div><h3>📱 HosPRO Mobile<small>One app for every department</small></h3><p>One installable app. Pick your department, your name and your PIN — and see only what you need.</p><span class="more">Explore HosPRO Mobile →</span></a></div>
-</div></section>
-
-<section style="padding:0 0 10px"><div class="wrap"><a href="host.html" style="display:flex;align-items:center;gap:22px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 28px;flex-wrap:wrap"><img src="host-icon.svg" alt="" style="width:54px;height:54px;border-radius:13px"><div style="flex:1;min-width:240px"><b style="font-size:20px">Host: the GM app, with AI you simply ask</b><div style="color:#a8bcc4;font-size:15px;margin-top:3px">Every module above, plus trading, forecast, comp set and the P&amp;L, in one app for the GM, owners and investors.</div></div><span class="btn-primary">Discover Host →</span></a></div></section>
-<section class="wash"><div class="wrap">
-  <div class="sec-head center"><div class="eyebrow">How it connects</div><h2>Report once. It flows everywhere.</h2><p>The value is in the hand-offs. A housekeeper taps "report a fault" on a room and the rest happens without a message being sent.</p></div>
-  <div class="flow">
-    <div class="step"><b>1 · Housekeeper reports</b><span>Photo, note, priority — from the room, in HosHOUSE.</span></div>
-    <div class="step"><b>2 · Job created &amp; assigned</b><span>HosFIX job to your default fixers; push sent; room flagged.</span></div>
-    <div class="step"><b>3 · Fixer works it</b><span>Timer, before/after photos, parts, receipt. Over your threshold? Manager approves in one tap.</span></div>
-    <div class="step"><b>4 · Room updates</b><span>"✓ Completed by maintenance" shows on the room; reception sees it sellable.</span></div>
-    <div class="step"><b>5 · KPIs &amp; report</b><span>Response and fix time, cost, repeat faults — on the overview and the daily PDF.</span></div>
-  </div>
-  <p style="text-align:center;color:var(--slate);margin-top:22px;font-size:15px">The same pattern runs a failed fire test, a fridge out of range, a guest request, a booked event and a rate change.</p>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Management overview</div><h2>The whole picture, on one screen.</h2><p>Managers open the app to today: occupancy, arrivals, rooms cleaned vs planned, faults raised vs fixed, open approvals, overdue enquiries, who is on site. Owners get a one-page Daily Operations Report every night — compiled by nobody.</p></div>
-  <div class="grid-2" style="align-items:stretch">
-    <div class="chart"><h4>Today at a glance</h4><p class="cap">What the general manager sees at 10:30</p>
-      <div class="bar-row"><div class="lbl">Rooms serviced</div><div class="bar-track"><div class="bar-fill teal" style="width:37%">31 / 84</div></div></div>
-      <div class="bar-row"><div class="lbl">Faults fixed</div><div class="bar-track"><div class="bar-fill navy" style="width:55%">6 / 11</div></div></div>
-      <div class="bar-row"><div class="lbl">On site now</div><div class="bar-track"><div class="bar-fill teal" style="width:81%">22 staff</div></div></div>
-      <div class="bar-row"><div class="lbl">Approvals</div><div class="bar-track"><div class="bar-fill grey" style="width:20%">1 waiting</div></div></div>
-    </div>
-    <div class="chart"><h4>Needs attention</h4><p class="cap">Generated from the modules, not typed</p>
-      <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px">
-        <li>🔴 Room 151 heating — urgent, sold tonight</li><li>🟠 Fridge 3 out of range twice this week</li><li>🟠 £68 maintenance spend awaiting approval</li><li>🟡 3 event enquiries overdue for follow-up</li><li>🟡 Weekly fire test due today — marshal on shift</li><li>🟢 Inspector pack up to date</li>
-      </ul>
+<a href="#main" class="skip" style="position:absolute;left:-999px">Skip to content</a>
+<header class="hdr"><div class="wrap">
+  <a href="index.html" class="logo" aria-label="HOSPRO home"><img class="lc" src="logo-full.svg" alt="HOSPRO"><img class="lw" src="logo-white.svg" alt="HOSPRO"></a>
+  <nav class="nav" aria-label="Main"><a href="what-we-do.html">What we do</a><a href="platform.html" class="on" aria-current="page">Platform</a><a href="host.html">Host</a><a href="intelligence.html">Intelligence</a><a href="results.html">Results</a><a href="social-housing.html">Social housing</a><a href="about.html">About</a><a href="contact.html" class="btn btn-p">Speak to HOSPRO</a></nav>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="page-hero dark grain">
+  <div class="wrap">
+    <div class="crumb" data-r><a href="index.html">Home</a> / Platform</div>
+    <h1 class="h1" data-r="2">One login. Every department. <em class="s">The whole hotel.</em></h1>
+    <p class="lead" data-r="3">HOSPRO replaces WhatsApp groups, printouts, clipboards and a dozen disconnected systems with one operating layer that every department uses on their phone, and gives the general manager one live picture of the property. Designed by people who own and run hotels, proven in ours.</p>
+    <div class="stats" style="margin-top:60px" data-r="4">
+      <div class="stat"><b data-count="12">0</b><span>modules on one database</span></div>
+      <div class="stat"><b>1</b><span>login per person; the role decides the screen</span></div>
+      <div class="stat"><b>0</b><span>WhatsApp groups needed to run maintenance</span></div>
+      <div class="stat"><b>1 <small>day</small></b><span>to set up a new property</span></div>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="band"><div class="wrap">
-  <div class="sec-head"><div class="eyebrow">Designed by people who own and run hotels</div><h2>Built on a Tuesday morning, not in a workshop.</h2><p>Every feature exists because a housekeeper, a fixer, a receptionist or a chef needed it that day. If it takes more taps than WhatsApp it loses, so it gets redesigned until it wins. Data is captured as a by-product of the work — a completion photo, a clock-in — never as a separate task.</p></div>
-  <div class="grid-3">
-    <div class="card"><div class="ic">📱</div><h3>The phone is the terminal</h3><p>Name and PIN, big buttons, photo first. Installed from a link in under a minute.</p></div>
-    <div class="card"><div class="ic">📸</div><h3>Proof, not promises</h3><p>Every clean, fix and check carries a photo, a name, a time and, where it matters, a cost.</p></div>
-    <div class="card"><div class="ic">✅</div><h3>Approvals where money moves</h3><p>Spend over a threshold and rate changes pause for a person. Common sense first, technology second.</p></div>
+<nav class="subnav" aria-label="On this page"><div class="wrap"><a href="#modules">Modules</a><a href="#flow">How it connects</a><a href="#overview">Manager's view</a><a href="#integrations">Integrations</a></div></nav>
+
+<section id="modules">
+  <div class="wrap" data-modules>
+    <div class="head" data-r><div class="eyebrow">Twelve modules</div><h2 class="h2">Pick a department. <em class="s">See what it does.</em></h2><p class="lead">Tap any module for what it does today, who uses it and what's coming next.</p></div>
+    <div class="mtabs" role="tablist"><button class="mtab on" data-g="all" type="button">All modules</button><button class="mtab" data-g="ops" type="button">Operations</button><button class="mtab" data-g="people" type="button">People</button><button class="mtab" data-g="rev" type="button">Revenue &amp; profit</button><button class="mtab" data-g="plat" type="button">Platform</button></div>
+    <div class="mods"><article class="mod" id="hoshouse" data-g="ops" style="--c:#2E6B5E" tabindex="0" role="button" aria-label="HosHOUSE details" data-r="1"><div class="top"><span class="grp">Operations</span><span class="pill">LIVE</span></div><h3>HosHOUSE<small>Housekeeping</small></h3><p>Every room, every day: allocated in seconds, cleaned to a photo standard, visible live to the manager.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Operations</span> <span class="pill">LIVE</span><h3>HosHOUSE</h3><p class="sub">Every room, every day: allocated in seconds, cleaned to a photo standard, visible live to the manager.</p><p class="who"><b>Who uses it:</b> Housekeeping lead · housekeepers · reception · general manager</p><h4>What it does today</h4><ul class="ticks"><li>Reception sets the day's rooms from the arrivals list; the lead allocates by skill, rating and floor in one tap</li><li>Housekeepers work each room on their phone: start, photo checklist, completion photos, sign-off</li><li>Do-not-disturb and refused rooms logged with a door photo; lost property with a photo</li><li>Report a fault from the room and it becomes a maintenance job without a message being sent</li><li>Live Today board: rooms done, in progress and blocked; room times measured, not guessed</li><li>Room-check history, floor plans and a branded housekeeping report (PDF)</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>AI-suggested daily allocation from skills, timings and arrivals</li><li>Voice notes transcribed into the room record</li></ul></div></article>
+<article class="mod" id="hosfix" data-g="ops" style="--c:#EA7A1E" tabindex="0" role="button" aria-label="HosFIX details" data-r="2"><div class="top"><span class="grp">Operations</span><span class="pill">LIVE</span></div><h3>HosFIX<small>Maintenance</small></h3><p>Faults reported once, from anywhere, and fixed with proof: no WhatsApp, no lost jobs, every job costed.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Operations</span> <span class="pill">LIVE</span><h3>HosFIX</h3><p class="sub">Faults reported once, from anywhere, and fixed with proof: no WhatsApp, no lost jobs, every job costed.</p><p class="who"><b>Who uses it:</b> Maintenance manager · fixers · everyone who reports a fault</p><h4>What it does today</h4><ul class="ticks"><li>Intake from housekeeping, reception, kitchen and a public fault-report link; failed fire tests and out-of-range fridges raise jobs automatically</li><li>Jobs default to your fixers and the manager can redeploy them; three levels of access</li><li>Fixers run each job with a timer, before and after photos, materials and receipts</li><li>Spend over your threshold pauses for one-tap manager approval, with an audit trail</li><li>On completion the room shows "Completed by maintenance" in housekeeping</li><li>Push notifications, a maintenance report (PDF) and KPIs: first response, fix time, cost per job, repeat faults</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>AI triage from the photo: type, priority, fixer and likely parts</li><li>Predictive maintenance per asset and room; contractor-versus-in-house advice</li></ul></div></article>
+<article class="mod" id="hosdesk" data-g="ops" style="--c:#2f6d8f" tabindex="0" role="button" aria-label="HosDESK details" data-r="3"><div class="top"><span class="grp">Operations</span><span class="pill">LIVE</span></div><h3>HosDESK<small>Reception &amp; front office</small></h3><p>The reception wall board: guest requests, deliveries, incidents, fire tests and room status, tracked rather than remembered.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Operations</span> <span class="pill">LIVE</span><h3>HosDESK</h3><p class="sub">The reception wall board: guest requests, deliveries, incidents, fire tests and room status, tracked rather than remembered.</p><p class="who"><b>Who uses it:</b> Reception · duty manager · night porter</p><h4>What it does today</h4><ul class="ticks"><li>Guest requests logged and routed to housekeeping or maintenance, from to-do to done</li><li>Deliveries: supplier, goods, who for and where left, time-stamped</li><li>Incidents, fire alarm tests and drills recorded with name and result</li><li>Housekeeping issues flag today's room as urgent; room status shows what is sellable</li><li>Shift handover, staff directory and bedroom TV audit</li><li>Board mode with clock, weather and quick links</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>Guest concierge by message or voice, routed into the same requests</li><li>Pre-arrival messages and room-ready confirmation</li></ul></div></article>
+<article class="mod" id="hosfire" data-g="ops" style="--c:#B3261E" tabindex="0" role="button" aria-label="HosFIRE details" data-r="1"><div class="top"><span class="grp">Operations</span><span class="pill">LIVE</span></div><h3>HosFIRE<small>Fire, kitchen &amp; housekeeping compliance</small></h3><p>One compliance register for the whole hotel, with the inspector pack always ready.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Operations</span> <span class="pill">LIVE</span><h3>HosFIRE</h3><p class="sub">One compliance register for the whole hotel, with the inspector pack always ready.</p><p class="who"><b>Who uses it:</b> Fire marshals · head chef · housekeeping lead · general manager · inspectors</p><h4>What it does today</h4><ul class="ticks"><li>Weekly alarm tests, drills and activations with call-point and result; marshals, training matrix, policies and actions</li><li>HosFIRE Mobile for the marshal on site: progress, notes, photos and documents</li><li>The head chef's daily forms digitised word for word: checks, temperatures, cleaning and wastage, with corrective actions when readings are out of limits</li><li>Housekeeping COSHH, hygiene and room-standards course with certificate and 12-month renewal</li><li>Online courses with certificates and a register of who is current</li><li>Create-only records, manager sign-off and an inspector PDF pack</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>AI compliance guardian: watches readings and renewal dates, drafts corrective actions and assembles the pack</li></ul></div></article>
+<article class="mod" id="hostime" data-g="people" style="--c:#2B726A" tabindex="0" role="button" aria-label="HosTIME &amp; HosME details" data-r="2"><div class="top"><span class="grp">People</span><span class="pill">LIVE</span></div><h3>HosTIME &amp; HosME<small>Time, attendance &amp; the staff app</small></h3><p>Rotas approved, hours clocked on the staff's own phones, payroll reconciled, and every member of staff with their own app.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">People</span> <span class="pill">LIVE</span><h3>HosTIME &amp; HosME</h3><p class="sub">Rotas approved, hours clocked on the staff's own phones, payroll reconciled, and every member of staff with their own app.</p><p class="who"><b>Who uses it:</b> Heads of department · every member of staff · payroll · directors</p><h4>What it does today</h4><ul class="ticks"><li>QR clock-in by department: a poster on the wall and name and PIN on the phone, with no hardware</li><li>Live attendance board: rota against actual, lateness, hours and who is on site now</li><li>Heads of department draft rotas; the approver sees coverage by day with warnings where short</li><li>HosME: each member of staff sees their profile and holiday balance and requests leave</li><li>Payroll by period with rota and clocked hours side by side, flagged where they differ</li><li>Clocked hours feed the F&amp;B daily P&amp;L and the cost dashboards</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>Shifts and swaps in HosME; pay on actual clocked hours</li><li>AI rota suggestions from the occupancy and covers forecast</li></ul></div></article>
+<article class="mod" id="hospeople" data-g="people" style="--c:#2B726A" tabindex="0" role="button" aria-label="HosPEOPLE details" data-r="3"><div class="top"><span class="grp">People</span><span class="pill">LIVE</span></div><h3>HosPEOPLE<small>Staff, rota &amp; payroll for directors</small></h3><p>The directors' view of the team, behind a separate password.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">People</span> <span class="pill">LIVE</span><h3>HosPEOPLE</h3><p class="sub">The directors' view of the team, behind a separate password.</p><p class="who"><b>Who uses it:</b> Owners and directors · general manager · payroll</p><h4>What it does today</h4><ul class="ticks"><li>Staff directory and profiles, with HR data behind an extra payroll password</li><li>Rota, forecast and leave management; attendance from HosTIME</li><li>Payroll and clock-in reconciliation, with exports for the accountant</li><li>Access limited to named directors</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>Labour against occupancy and covers by hour; agency and overtime against budget</li></ul></div></article>
+<article class="mod" id="hosfb" data-g="rev" style="--c:#6b4e8f" tabindex="0" role="button" aria-label="HosF&amp;B details" data-r="1"><div class="top"><span class="grp">Revenue & profit</span><span class="pill soon">IN BUILD</span></div><h3>HosF&amp;B<small>Kitchen, bar &amp; restaurant P&amp;L</small></h3><p>From the chef's costing sheet to the waiter's order pad to the Xero invoice: food and beverage as one P&amp;L.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Revenue & profit</span> <span class="pill soon">IN BUILD</span><h3>HosF&amp;B</h3><p class="sub">From the chef's costing sheet to the waiter's order pad to the Xero invoice: food and beverage as one P&amp;L.</p><p class="who"><b>Who uses it:</b> Head chef · restaurant and bar teams · finance · directors</p><h4>What it does today</h4><ul class="ticks"><li>Ingredients and dishes costed per portion, with allergens</li><li>Menus with GP % per dish and profit per cover; event costing</li><li>Table booking with guest pre-order, a waiter's order pad on a tablet and a kitchen ticket screen</li><li>Till import for sales; daily P&amp;L of sales minus food cost minus labour from the rota</li><li>Bar stock take on a phone, with variance valued at cost; supplier orders</li><li>Invoices read to update ingredient prices</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>Live Xero link and month-end stock counts into the accounts</li><li>Scan a product label for ingredients and allergens</li><li>AI menu engineering, prep forecasts and invoice reading at scale</li></ul></div></article>
+<article class="mod" id="hosrev" data-g="rev" style="--c:#0f766e" tabindex="0" role="button" aria-label="HosREV details" data-r="2"><div class="top"><span class="grp">Revenue & profit</span><span class="pill soon">IN BUILD</span></div><h3>HosREV<small>Revenue management</small></h3><p>A recommended rate per room type per night, from pick-up, competitor rates within 20 miles and local events, approved with one tap.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Revenue & profit</span> <span class="pill soon">IN BUILD</span><h3>HosREV</h3><p class="sub">A recommended rate per room type per night, from pick-up, competitor rates within 20 miles and local events, approved with one tap.</p><p class="who"><b>Who uses it:</b> Revenue lead · general manager · owners</p><h4>What it does today</h4><ul class="ticks"><li>Demand score per night, position against the comp set, event uplift and room-type ladder</li><li>Guard-rails set by the hotel: floor, ceiling and maximum move per day</li><li>Recommend, then approve, adjust or skip, all logged; ADR and RevPAR tracked against plan</li><li>Knows what no stand-alone RMS knows: rooms out of order, group holds and events in the building</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>Live rate-shopper and PMS feeds; channel push for approved rates</li><li>Forecasting with plain-English explanations; autopilot inside guard-rails</li></ul></div></article>
+<article class="mod" id="hosevents" data-g="rev" style="--c:#8a6d3b" tabindex="0" role="button" aria-label="HosEVENTS details" data-r="3"><div class="top"><span class="grp">Revenue & profit</span><span class="pill">LIVE</span></div><h3>HosEVENTS<small>Sales, enquiries &amp; venues</small></h3><p>Every meeting, wedding and event enquiry from first contact to signed agreement, with venues, packages and corporate accounts built in.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Revenue & profit</span> <span class="pill">LIVE</span><h3>HosEVENTS</h3><p class="sub">Every meeting, wedding and event enquiry from first contact to signed agreement, with venues, packages and corporate accounts built in.</p><p class="who"><b>Who uses it:</b> Sales and events team · general manager · revenue</p><h4>What it does today</h4><ul class="ticks"><li>Pipeline by stage with owners, values, dates and follow-ups; conversion by event type</li><li>Every function room measured and mapped, with capacities per layout and its technology</li><li>Quote builder, branded proposals and to-scale seating plans</li><li>Corporate database, direct-booking targets and a supplier database</li><li>A website events configurator feeds enquiries straight in</li><li>Booked events flow to the kitchen, rooms and maintenance</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>AI enquiry agent: availability checked and a quote drafted in minutes, approved by a person</li><li>Lead scoring and automatic chasing of overdue follow-ups</li></ul></div></article>
+<article class="mod" id="hosmarketing" data-g="rev" style="--c:#9C4F63" tabindex="0" role="button" aria-label="HosMARKETING details" data-r="1"><div class="top"><span class="grp">Revenue & profit</span><span class="pill">LIVE</span></div><h3>HosMARKETING<small>Guest database, newsletters &amp; brand</small></h3><p>Turn the guests already in your building into a marketing database you own, starting with the Wi-Fi.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Revenue & profit</span> <span class="pill">LIVE</span><h3>HosMARKETING</h3><p class="sub">Turn the guests already in your building into a marketing database you own, starting with the Wi-Fi.</p><p class="who"><b>Who uses it:</b> Marketing · sales · general manager</p><h4>What it does today</h4><ul class="ticks"><li>A branded guest Wi-Fi welcome page with consent</li><li>Guest database with filters, growth charts and a map of where guests come from</li><li>Edit, unsubscribe or delete a guest in one click; export to CSV or Excel</li><li>Newsletter templates in the hotel's brand, plus brochures, menus and a brand library</li><li>Around 80 guest records a day at Brandon Hall from day one</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>AI segments and campaigns in the hotel's voice, timed to when each segment books</li></ul></div></article>
+<article class="mod" id="hoscosts" data-g="rev" style="--c:#1d3240" tabindex="0" role="button" aria-label="Costs &amp; P&amp;L details" data-r="2"><div class="top"><span class="grp">Revenue & profit</span><span class="pill">LIVE</span></div><h3>Costs &amp; P&amp;L<small>Management accounts &amp; departmental costs</small></h3><p>Management accounts and Xero spend side by side, by department, so "food cost feels high" becomes a list of invoices to query.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Revenue & profit</span> <span class="pill">LIVE</span><h3>Costs &amp; P&amp;L</h3><p class="sub">Management accounts and Xero spend side by side, by department, so "food cost feels high" becomes a list of invoices to query.</p><p class="who"><b>Who uses it:</b> Owners and directors · finance · general manager</p><h4>What it does today</h4><ul class="ticks"><li>Monthly management-accounts P&amp;L with department detail and a 12-month forecast</li><li>Departmental cost dashboard from Xero: suppliers, kegs, linen and supplies</li><li>Profitability by department, labour and KPIs such as spend per occupied room</li><li>Purchased against consumed, price anomalies, duplicates and missing invoices</li><li>Directors-only access</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>Hours from HosTIME and covers from HosF&amp;B; supplier price lists for like-for-like comparison</li><li>AI anomaly detection across every supplier</li></ul></div></article>
+<article class="mod" id="hosmobile" data-g="plat" style="--c:#14232f" tabindex="0" role="button" aria-label="HosPRO Mobile details" data-r="3"><div class="top"><span class="grp">Platform</span><span class="pill">LIVE</span></div><h3>HosPRO Mobile<small>One app for every department</small></h3><p>One installable app. Pick your department, your name and your PIN, and see only what you need.</p><span class="more-l">See what it does →</span><div class="mod-more"><span class="grp">Platform</span> <span class="pill">LIVE</span><h3>HosPRO Mobile</h3><p class="sub">One installable app. Pick your department, your name and your PIN, and see only what you need.</p><p class="who"><b>Who uses it:</b> Everyone in the hotel</p><h4>What it does today</h4><ul class="ticks"><li>Installs from a link: no app store and no device management</li><li>Housekeeping, maintenance, reception, F&amp;B, sales, fire, compliance and rota as views in one app</li><li>Managers land on a hotel overview: today, seven-day trends, a needs-attention list and Rooms 360°</li><li>A one-page Daily Operations Report for owners</li><li>Push notifications and personal links for each department and person</li></ul><h4>What's coming</h4><ul class="ticks soonl"><li>AI morning brief for the GM, now live in Host</li><li>Voice capture on the floor</li></ul></div></article></div>
+    <a href="host.html" class="card" style="display:flex;gap:24px;align-items:center;margin-top:24px;background:var(--navy);color:#fff;flex-wrap:wrap" data-r>
+      <img src="host-icon.svg" alt="" style="width:56px;height:56px;border-radius:14px">
+      <div style="flex:1;min-width:240px"><h3 style="color:#fff;margin-bottom:4px">Host: every module above, in the GM's pocket</h3><p style="color:var(--mist)">Trading, forecast, comp set and the P&amp;L, with an AI you simply ask. Built for general managers, owners and investors.</p></div>
+      <span class="btn btn-p">Discover Host <span class="ar">→</span></span>
+    </a>
   </div>
-</div></section>
-<section class="final"><div class="wrap"><h2>See it working on your hotel.</h2><p>We set HOSPRO up with your rooms, teams and numbers — usually in a day — so you see the difference, not just hear about it.</p><a href="contact.html" class="btn-primary">Speak to HOSPRO</a></div></section>
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div class="foot-brand"><img src="logo-white.svg" alt="HOSPRO"><p>360° hotel management, consultancy and technology. Designed by people who own and run hotels.</p></div>
-    <div class="foot-col"><h5>What we do</h5><a href="services.html">Management services</a><a href="consultancy.html">Consultancy</a><a href="training.html">Training</a><a href="platform.html">Platform &amp; modules</a><a href="host.html">Host: the GM app</a><a href="solutions.html">Solutions</a><a href="integrations.html">Integrations</a></div>
-    <div class="foot-col"><h5>Platform</h5><a href="modules/hoshouse.html">HosHOUSE</a><a href="modules/hosfix.html">HosFIX</a><a href="modules/hosdesk.html">HosDESK</a><a href="modules/hosfire.html">HosFIRE</a><a href="modules/hostime.html">HosTIME &amp; HosME</a><a href="modules/hosfb.html">HosF&amp;B</a><a href="modules/hosrev.html">HosREV</a><a href="modules/hosevents.html">HosEVENTS</a></div>
-    <div class="foot-col"><h5>Company</h5><a href="customers.html">Clients</a><a href="case-study-brandon-hall.html">Client story: Brandon Hall</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="mailto:hello@hospro.co.uk">hello@hospro.co.uk</a></div>
+  <div id="mpanel" role="dialog" aria-modal="true" aria-label="Module details"><div class="mp-bg"></div><div class="mp"><button class="mp-close" type="button" aria-label="Close">✕</button><div class="mp-body"></div></div></div>
+</section>
+
+<section id="flow" class="white">
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">How it connects</div><h2 class="h2">One tap. <em class="s">Eleven things happen.</em></h2><p class="lead">The value is in the hand-offs. Follow a single leaking tap in Room 61 from the housekeeper's phone to the owner's report.</p></div>
+    <div class="flow" data-flow data-r>
+      <div class="fl-lanes">
+        <div class="fl-track"><i></i></div>
+        <div class="fl-step" data-say="The housekeeper taps <b>Report a fault</b> in Room 61, with a photo, a note and a priority."><span class="dot">1</span><b>Report a fault</b><small>Housekeeper</small></div>
+        <div class="fl-step" data-say="A maintenance job is created against Room 61, with the photo attached."><span class="dot">2</span><b>Job created</b><small>System</small></div>
+        <div class="fl-step" data-say="It goes to the default fixers and a push notification is sent."><span class="dot">3</span><b>Auto-assigned</b><small>System</small></div>
+        <div class="fl-step" data-say="Room 61 is flagged for maintenance on the housekeeping board."><span class="dot">4</span><b>Room flagged</b><small>System</small></div>
+        <div class="fl-step" data-say="The fixer accepts: the timer starts and a before photo is taken."><span class="dot">5</span><b>Fixer accepts</b><small>Fixer</small></div>
+        <div class="fl-step" data-say="Parts cost £68, with a receipt photo. That's over the £50 threshold."><span class="dot">6</span><b>Parts £68</b><small>Fixer</small></div>
+        <div class="fl-step" data-say="The manager approves the spend in one tap, with an audit trail."><span class="dot">7</span><b>Approve spend</b><small>Manager</small></div>
+        <div class="fl-step" data-say="The fixer completes the job: after photo, notes, 42 minutes."><span class="dot">8</span><b>Complete</b><small>Fixer</small></div>
+        <div class="fl-step" data-say="&quot;Completed by maintenance&quot; shows on the room in housekeeping."><span class="dot">9</span><b>Room updated</b><small>Housekeeping</small></div>
+        <div class="fl-step" data-say="Reception's board shows Room 61 as sellable again."><span class="dot">10</span><b>Sellable</b><small>Reception</small></div>
+        <div class="fl-step" data-say="Fix time and cost land in the KPIs, the overview and tonight's owner report. No message typed, no call made."><span class="dot">11</span><b>KPIs &amp; report</b><small>Owner</small></div>
+      </div>
+      <div class="fl-foot"><p class="fl-cap" aria-live="polite"></p><div class="fl-btns"><button class="fl-prev" type="button" aria-label="Previous step">←</button><button class="fl-play" type="button">Play</button><button class="fl-next" type="button" aria-label="Next step">→</button></div></div>
+    </div>
+    <div class="g4" style="margin-top:40px">
+      <div class="card" data-r><span class="num">ALSO AUTOMATIC</span><p style="margin-top:10px;color:var(--text);font-weight:600">A failed fire-alarm test raises an urgent maintenance job</p></div>
+      <div class="card" data-r="2"><span class="num">ALSO AUTOMATIC</span><p style="margin-top:10px;color:var(--text);font-weight:600">A fridge out of range raises a high-priority job</p></div>
+      <div class="card" data-r="3"><span class="num">ALSO AUTOMATIC</span><p style="margin-top:10px;color:var(--text);font-weight:600">A reception housekeeping issue flags today's room as urgent</p></div>
+      <div class="card" data-r="4"><span class="num">ALSO AUTOMATIC</span><p style="margin-top:10px;color:var(--text);font-weight:600">Booked events flow to the kitchen, rooms and maintenance</p></div>
+    </div>
   </div>
-  <div class="foot-bottom"><div>HOSPRO · 17 Hanover Square, London W1S 1BN</div><div>© 2026 HOSPRO. All rights reserved.</div></div>
+</section>
+
+<section id="overview" class="dark grain">
+  <div class="wrap split">
+    <div data-r>
+      <div class="eyebrow">The manager's view</div>
+      <h2 class="h2">The whole picture, <em class="s">on one screen.</em></h2>
+      <p class="lead">Managers open the app to today: occupancy, arrivals, rooms cleaned against plan, faults raised against fixed, approvals waiting, overdue enquiries and who is on site. Owners get a one-page Daily Operations Report every night, compiled by nobody.</p>
+      <ul class="ticks" style="margin-top:26px;color:#d3dee2"><li>A needs-attention list generated from the modules, not typed</li><li>Rooms 360°: everything that has ever happened to one room</li><li>Every clean, fix and check carries a photo, a name, a time and a cost</li></ul>
+    </div>
+    <div class="phone" style="max-width:320px;margin:0 auto" data-r="2"><img src="img/host/host-gm-summary.jpg" alt="Morning summary screen listing what's going well, what needs attention, opportunities and actions" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="integrations">
+  <div class="wrap">
+    <div class="head" data-r><div class="eyebrow">Integrations</div><h2 class="h2">Works with your PMS. <em class="s">Brings your data together.</em></h2><p class="lead">No rip-and-replace. Your PMS keeps the bookings; HOSPRO runs the operation around it and pulls the figures that matter into one management picture.</p></div>
+    <div style="overflow-x:auto" data-r>
+      <table class="tbl" style="min-width:640px">
+        <thead><tr><th>Connected today</th><th>What flows</th><th>Where it lands</th></tr></thead>
+        <tbody>
+          <tr><td>Guestline Rezlynx (PMS)</td><td>Occupancy, arrivals, ADR, RevPAR, revenue, booking source, function enquiries</td><td>Hotel overview · Host · HosREV · HosEVENTS</td></tr>
+          <tr><td>Xero</td><td>Supplier bills and transactions, sales invoices, payroll</td><td>Costs dashboard · HosF&amp;B · P&amp;L</td></tr>
+          <tr><td>Access EPoS (till)</td><td>Daily sales by item</td><td>HosF&amp;B daily P&amp;L</td></tr>
+          <tr><td>UniFi guest Wi-Fi</td><td>Welcome-page sign-ups with consent</td><td>HosMARKETING guest database</td></tr>
+          <tr><td>ClubRight (spa &amp; leisure)</td><td>Members, visits, classes and income</td><td>Host · spa dashboard</td></tr>
+          <tr><td>Rate shopper</td><td>Competitor rates within 20 miles</td><td>HosREV · Host comp set</td></tr>
+          <tr><td>Mailchimp · Buffer · Meta</td><td>Newsletters, social scheduling and reach</td><td>HosMARKETING · Host</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tiny" style="margin-top:40px" data-r>Works alongside every major UK hotel PMS:</p>
+  </div>
+  <div class="marq" style="margin-top:14px" aria-label="Supported PMS platforms"><div class="track"><span>Guestline</span><span>Oracle OPERA</span><span>Mews</span><span>Cloudbeds</span><span>RMS Cloud</span><span>Little Hotelier</span><span>Protel</span><span>Clock PMS+</span><span>StayNTouch</span><span>Hotelogix</span><span>eviivo</span><span>Guestline</span><span>Oracle OPERA</span><span>Mews</span><span>Cloudbeds</span><span>RMS Cloud</span><span>Little Hotelier</span><span>Protel</span><span>Clock PMS+</span><span>StayNTouch</span><span>Hotelogix</span><span>eviivo</span></div></div>
+  <div class="wrap">
+    <div class="g3" style="margin-top:60px">
+      <div class="card" data-r><span class="num">01</span><h3 style="margin-top:10px">Connect</h3><p>We integrate with your PMS and key systems, with no disruption to how the front desk works.</p></div>
+      <div class="card" data-r="2"><span class="num">02</span><h3 style="margin-top:10px">Consolidate</h3><p>Operational, commercial and cost data flows into one database your whole team works from.</p></div>
+      <div class="card" data-r="3"><span class="num">03</span><h3 style="margin-top:10px">See</h3><p>One overview for managers, one daily report for owners, one set of numbers for everyone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final dark grain">
+  <div class="ring" style="width:620px;height:620px"></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="h2" data-r>See it working <em class="s">on your hotel.</em></h2>
+    <p class="lead" data-r="2">We set HOSPRO up with your rooms, teams and numbers, usually in a day, so you see the difference rather than hear about it.</p>
+    <div class="ctas" data-r="3"><a href="contact.html" class="btn btn-p">Book a demo <span class="ar">→</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="top">
+    <div><img src="logo-white.svg" alt="HOSPRO"><p>360° hotel management, consultancy and technology. Designed by people who own and run hotels.</p>
+      <p style="margin-top:18px"><a class="link" href="contact.html">Speak to HOSPRO <span>→</span></a></p></div>
+    <div class="col"><h5>What we do</h5><a href="what-we-do.html#manage">Managed services</a><a href="what-we-do.html#advise">Consultancy</a><a href="what-we-do.html#develop">Training</a><a href="social-housing.html">Social housing</a></div>
+    <div class="col"><h5>Technology</h5><a href="platform.html">The platform</a><a href="host.html">Host: the GM app</a><a href="intelligence.html">HOSPRO Intelligence</a><a href="platform.html#integrations">Integrations</a></div>
+    <div class="col"><h5>Company</h5><a href="results.html">Results &amp; clients</a><a href="results.html#brandon-hall">Client story: Brandon Hall</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="mailto:hello@hospro.co.uk">hello@hospro.co.uk</a></div>
+  </div>
+  <div class="bot"><div>HOSPRO · 17 Hanover Square, London W1S 1BN</div><div>© 2026 HOSPRO. All rights reserved.</div></div>
 </div></footer>
+<script src="site.js?v=2" defer></script>
 </body></html>

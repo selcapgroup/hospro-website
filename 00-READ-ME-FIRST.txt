@@ -1,0 +1,27 @@
+HOSPRO WEBSITE v2 — how to put it live (repo: selcapgroup/hospro-website)
+
+STEP 1 · DELETE THESE FROM THE TOP OF THE REPO (public copies of private JV material and old files)
+On github.com/selcapgroup/hospro-website, open each item, use the "..." menu and choose
+"Delete directory" (for folders) or "Delete file", then commit.
+  - pages/                      (folder: old public copy of the 37 JV prospectus pages)
+  - assets/                     (folder: only used by those pages)
+  - HosPRO-JV-Prospectus.pdf    (public copy of the JV prospectus; the private one stays in entity/)
+  - README-UPLOAD.txt           (belongs to entity, not the public site)
+  - img/ files EXCEPT the img/host folder: aihead.jpg, ailaptop.jpg, bell.jpg, clock.jpg, desk.jpg,
+    door.jpg, doors.jpg, hallway.jpg, hosdesk-cards.jpg, hosdesk-deliveries.jpg, hosdesk-requests.jpg,
+    hotel.jpg, loft.jpg, logo.png, reception.jpg
+  - host-icon.svg is replaced, not deleted.
+
+DO NOT TOUCH: entity/, hub/, nda/, ndasigned/, CNAME.
+
+STEP 2 · UPLOAD EVERYTHING IN THIS FOLDER TO THE TOP OF THE REPO
+https://github.com/selcapgroup/hospro-website/upload/main
+Drag all the files AND the img and modules folders into the drop box together so their paths are kept.
+This replaces the old pages. Old addresses (services.html, consultancy.html, training.html,
+solutions.html, integrations.html, customers.html, case-study-brandon-hall.html and modules/*.html)
+are kept as small pages that forward visitors to the right place in the new site.
+
+STEP 3 · OPTIONAL TIDY-UP
+shared.css is no longer used by any page and can be deleted.
+
+You can delete this text file after uploading.
