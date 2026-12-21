@@ -34,6 +34,7 @@
           data.datasets.pl12=L.slice(1).filter(Boolean).map((l)=>{const v=l.split('\t');
             return {hotel:v[0],section:v[1],account:v[2],values:String(v[3]||'').split(',').map((x)=>x===''?0:+x),months};});}
       }
+      window.esteeDB=db;window.esteeUser=user.email.replace('@'+domain,'');
       $('es-app').hidden=false;window.esteeLoad(data);
     }catch(err){
       $('es-app').hidden=true;$('es-login').hidden=false;document.body.classList.add('es-login-on');

@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Raj Kumar Group Summary · HosPRO</title>
+<title>Host for Estee Group · by HosPRO</title>
+<link rel="icon" href="estee-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <style>
 .rk{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
@@ -72,8 +75,8 @@
 .rk-tabs{gap:6px;border-bottom:0;background:var(--color-panel);padding:6px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .rk-tabs button{border:0;border-radius:8px;padding:8px 16px;color:#33383f}
 .rk-tabs button:hover{background:#eef3f9}
-.rk-tabs button[aria-selected="true"]{background:#1d3f6e;color:#fff;border-bottom:0}
-.rk h2{color:#1d3f6e}
+.rk-tabs button[aria-selected="true"]{background:#14232f;color:#fff;border-bottom:0}
+.rk h2{color:#14232f}
 .rk-tile.rk-card{border-top:4px solid #1f77d0}
 #tile-adr.rk-card{border-top-color:#f28e2b}#tile-revpar.rk-card{border-top-color:#2ca25f}#tile-trevpar.rk-card{border-top-color:#d6336c}#tile-rev.rk-card{border-top-color:#7b4fc9}
 .rk-act-tiles .rk-at{border-radius:10px;padding:14px 16px;background:#f6f8fb;border-left:5px solid #1f77d0}
@@ -96,10 +99,81 @@
 @media (max-width:1100px){.rk-mtab{font-size:11px}.rk-spark{width:80px}}
 .rk-at-good{border-left-color:#2ca25f!important}
 .rk-tiles{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.rk-board{border-left:6px solid #1d3f6e}
+.rk-board{border-left:6px solid #14232f}
 .rk-find{margin:8px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px;line-height:1.5;max-width:120ch}
-.rk-find i{color:#1d3f6e}
+.rk-find i{color:#14232f}
 .rk-r-High{background:#c0392b}.rk-r-Check{background:#f28e2b}.rk-r-Low{background:#2ca25f}
+
+/* Host for Estee Group by HosPRO: brand, side navigation and to-do list */
+:root{--es-green:#416644;--es-green-dk:#263b28;--es-green-lt:#e8f0e8;--es-grey:#575756;--es-silver:#cdcfd6;--hp-navy:#14232f;--hp-teal:#20b2a2;--hp-brass:#c9a978;
+  --font-anthropic-sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--font-anthropic-serif:'Manrope',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--color-bg:#f4f6f5}
+html,body{font-family:var(--font-anthropic-sans)}
+.rk h1{font-weight:800;font-size:26px;letter-spacing:-.01em;color:var(--hp-navy)}
+.rk h2{color:var(--hp-navy);font-weight:700;font-size:16px;letter-spacing:-.005em}
+.rk-tile .rk-big{font-weight:700;font-size:26px;letter-spacing:-.01em;color:var(--hp-navy)}
+.rk th{font-weight:700;color:#4b5560;text-transform:none}
+.rk-card{border-radius:12px;border-color:#e3e7e4;box-shadow:0 1px 2px rgba(20,35,47,.05),0 4px 14px rgba(20,35,47,.04)}
+.rk-board{border-left:6px solid var(--es-green)}
+.rk-find i{color:var(--es-green-dk)}
+.rk-lede{font-size:15px}
+#dash-root{padding:22px 26px 40px}
+/* Top bar */
+.es-bar{position:sticky;top:0;z-index:20;background:var(--hp-navy);color:#fff;border-bottom:3px solid var(--es-green);padding:0 22px;height:56px;box-sizing:border-box;font-size:13px}
+.es-bar .es-brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:15px;letter-spacing:.01em}
+.es-bar .es-brand img{height:24px;display:block}
+.es-bar .es-brand .es-sep{width:1px;height:24px;background:rgba(255,255,255,.3)}
+.es-bar .es-brand small{font-weight:500;color:#b9c6cf;font-size:12px;margin-left:4px}
+.es-bar .es-userbox{display:flex;align-items:center;gap:12px;color:#d6dee3}
+.es-bar button{color:#fff;border-color:rgba(255,255,255,.5);border-radius:8px;padding:6px 12px}
+.es-bar button:hover{background:rgba(255,255,255,.1)}
+/* Side navigation */
+.es-shell{display:grid;grid-template-columns:236px minmax(0,1fr);align-items:start}
+.es-shell>#dash-root{min-width:0;width:auto;max-width:none;margin:0;box-sizing:border-box}
+.es-side{position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;box-sizing:border-box;background:#fff;border-right:1px solid #e3e7e4;padding:18px 12px 20px;display:flex;flex-direction:column}
+.es-side-brand{padding:4px 10px 14px;border-bottom:1px solid #eef1ef;margin-bottom:6px}
+.es-side-brand img{width:104px;display:block}
+.es-side .rk-tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;background:none;box-shadow:none;padding:0;border:0;border-radius:0}
+.es-side .rk-tabs button{text-align:left;padding:9px 12px 9px 14px;border-radius:8px;color:#26343b;font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:10px}
+.es-side .rk-tabs button svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.es-side .rk-tabs button:hover{background:#f2f5f3}
+.es-side .rk-tabs button[aria-selected="true"]{background:var(--es-green-lt);color:var(--es-green-dk);box-shadow:inset 3px 0 0 var(--es-green);font-weight:700}
+.es-side .rk-tabs button[aria-selected="true"] svg{opacity:1}
+.es-navg{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:#7d8782;margin:14px 14px 4px;font-weight:800}
+.es-side-foot{margin-top:auto;padding:16px 12px 0;font-size:11px;color:#7d8782;display:flex;align-items:center;gap:8px}
+.es-side-foot img{height:15px}
+@media (max-width:900px){.es-shell{grid-template-columns:1fr}.es-side{position:sticky;top:56px;z-index:10;height:auto;border-right:0;border-bottom:1px solid #e3e7e4;padding:8px}
+  .es-side .rk-tabs{flex-direction:row;overflow-x:auto}.es-side .rk-tabs button{white-space:nowrap}.es-navg,.es-side-brand,.es-side-foot{display:none}.es-bar .es-brand small{display:none}}
+/* Management actions with the to-do list on the right */
+#actions.rk-page{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--cds-gap-lg);align-items:start}
+#actions.rk-page[hidden]{display:none}
+.rk-act-main{display:flex;flex-direction:column;gap:var(--cds-gap-lg);min-width:0}
+#todo{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;border-top:4px solid var(--es-green)}
+@media (max-width:1250px){#actions.rk-page{grid-template-columns:1fr}#todo{position:static;max-height:none}}
+.td-prog{height:6px;background:#e7ece8;border-radius:99px;margin:8px 0 12px;overflow:hidden}
+#todo-bar{height:100%;width:0;background:var(--es-green);transition:width .3s}
+.td-add div{display:flex;gap:6px;margin-top:4px}
+.td-add input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #c9ced4;border-radius:8px}
+.td-btn{font:inherit;font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid #c9ced4;background:#fff;color:#000;cursor:pointer}
+.td-btn-p{background:var(--es-green);border-color:var(--es-green);color:#fff;font-weight:700;padding:8px 14px}
+.td-btn-p:hover{background:var(--es-green-dk)}
+.td-filter{display:flex;gap:4px;margin:12px 0 10px}
+.td-filter button{font:inherit;font-size:12px;padding:4px 12px;border-radius:99px;border:1px solid #d5dad6;background:#fff;color:#000;cursor:pointer}
+.td-filter button[aria-pressed="true"]{background:var(--hp-navy);border-color:var(--hp-navy);color:#fff}
+.td-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.td-item{border:1px solid #e2e6e3;border-radius:10px;padding:10px 12px;background:#fbfcfb}
+.td-top{display:flex;gap:10px;align-items:flex-start}
+.td-top input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--es-green);flex:none;cursor:pointer}
+.td-text{font-weight:700;font-size:13px;line-height:1.4;cursor:pointer}
+.td-done{background:#f3f6f4}.td-done .td-text{text-decoration:line-through;color:#69736e}
+.td-ask{font-size:12px;color:#33383f;margin:6px 0 0 28px;line-height:1.45}
+.td-notes{margin:6px 0 0 28px;font-size:12px}
+.td-notes summary{color:var(--es-green-dk);cursor:pointer;font-weight:600}
+.td-notes textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:13px;margin:6px 0;padding:6px 8px;border:1px solid #c9ced4;border-radius:6px;resize:vertical}
+.td-meta{font-size:11px;color:#69736e;margin:6px 0 0 28px}
+.td-del{font:inherit;background:none;border:0;color:#c0392b;cursor:pointer;text-decoration:underline;padding:0}
+.td-warn{font-size:12px;color:#8a5200;background:#fff4e0;border-radius:6px;padding:6px 8px}
+.td-empty{color:#69736e;font-size:13px;padding:8px 2px}
+@media print{.es-side,.es-bar,#todo{display:none}.es-shell{display:block}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -108,8 +182,9 @@
 </head>
 <body>
 <div id="es-login" class="es-login" hidden>
-  <h1>Raj Kumar Group</h1>
-  <p class="rk-sub" style="color:var(--color-fg-muted);margin:0">Sign in with your Estee login.</p>
+  <img class="es-login-logo" src="estee-logo.png" alt="Estee Group">
+  <h1>Host for Estee Group</h1>
+  <p class="es-login-sub">Hotel performance, P&amp;L and spend across the Estee Group hotels.</p>
   <form id="es-form">
     <label for="es-user">User name or email</label>
     <input id="es-user" autocomplete="username" required>
@@ -118,13 +193,33 @@
     <button type="submit">Sign in</button>
     <div class="es-msg" id="es-msg" role="alert"></div>
   </form>
+  <div class="es-login-by"><span>by</span><img src="../logo-full.svg" alt="HosPRO"></div>
 </div>
 <div id="es-app" hidden>
-  <div class="es-bar"><span>HosPRO · Raj Kumar Group Summary · <span id="es-who"></span></span><button type="button" id="es-out">Sign out</button></div>
+  <div class="es-bar"><div class="es-brand"><img src="../logo-white.svg" alt="HosPRO"><span class="es-sep"></span><span>Host for Estee Group<small>by HosPRO</small></span></div><div class="es-userbox"><span id="es-who"></span><button type="button" id="es-out">Sign out</button></div></div>
+  <div class="es-shell">
+<aside class="es-side">
+  <div class="es-side-brand"><img src="estee-logo.png" alt="Estee Group"></div>
+  <nav class="rk-tabs" role="tablist" aria-orientation="vertical" aria-label="Sections">
+    <div class="es-navg" role="presentation">Performance</div>
+    <button type="button" role="tab" data-tab="overview" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Overview</button>
+    <button type="button" role="tab" data-tab="pl12" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>12-month P&amp;L</button>
+    <button type="button" role="tab" data-tab="pl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>P&amp;L this month</button>
+    <div class="es-navg" role="presentation">Board</div>
+    <button type="button" role="tab" data-tab="actions" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Management actions</button>
+    <button type="button" role="tab" data-tab="costs-review" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Cost review</button>
+    <div class="es-navg" role="presentation">Spend and cash</div>
+    <button type="button" role="tab" data-tab="supply" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg>Suppliers</button>
+    <button type="button" role="tab" data-tab="payables" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>Bills to pay</button>
+    <button type="button" role="tab" data-tab="fees" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6"/></svg>Management fees</button>
+    <button type="button" role="tab" data-tab="loans" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>Loans and finance</button>
+  </nav>
+  <div class="es-side-foot"><span>Powered by</span><img src="../logo-full.svg" alt="HosPRO"></div>
+</aside>
   <div id="dash-root">
 <div class="rk">
   <header id="top">
-    <h1>Raj Kumar Group Summary</h1>
+    <h1>Host for Estee Group</h1>
     <p class="rk-sub">Last updated <span data-draw="es-updated">—</span>. December 2026 to date. Hotel figures come from the daily manager reports (to business date 20 Dec) and P&amp;L from each hotel's Xero. Revenue is net of VAT.</p>
     <div class="rk-row rk-filters">
       <label class="rk-sub" for="hotel-pick">Hotel</label>
@@ -147,17 +242,7 @@
     <p class="rk-lede"><span data-draw="lede-name">—</span>: December RevPAR is <b data-draw="lede-revpar" data-source="hotel_kpis" data-field="revpar">—</b>, <span data-draw="lede-dir">—</span> on November, with occupancy at <b data-draw="lede-occ" data-source="hotel_kpis" data-field="occ_pct">—</b> and ADR at <b data-draw="lede-adr" data-source="hotel_kpis" data-field="adr">—</b>.</p>
   </header>
 
-  <nav class="rk-tabs" role="tablist" aria-label="Pages">
-    <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
-    <button type="button" role="tab" data-tab="actions" aria-selected="false">Management actions</button>
-    <button type="button" role="tab" data-tab="pl12" aria-selected="false">12-month P&amp;L</button>
-    <button type="button" role="tab" data-tab="costs-review" aria-selected="false">Cost review</button>
-    <button type="button" role="tab" data-tab="pl" aria-selected="false">P&amp;L this month</button>
-    <button type="button" role="tab" data-tab="supply" aria-selected="false">Suppliers</button>
-    <button type="button" role="tab" data-tab="fees" aria-selected="false">Management fees</button>
-    <button type="button" role="tab" data-tab="loans" aria-selected="false">Loans and finance</button>
-    <button type="button" role="tab" data-tab="payables" aria-selected="false">Bills to pay</button>
-  </nav>
+
 
   <section class="rk-page" id="overview">
   <section id="glance" class="rk-card" data-embeddable>
@@ -210,6 +295,7 @@
   </section>
 
   <section class="rk-page" id="actions" hidden>
+  <div class="rk-act-main">
   <section id="board" class="rk-card rk-board" data-embeddable>
     <h2>Board review: findings from the accounts</h2>
     <p class="rk-sub">A review of 12 months of Xero P&amp;L (December 2025 to November 2026) and every bill since 1 November, as at 21 December 2026. Figures are net of VAT. These are questions to put to the accounts team, not conclusions.</p>
@@ -258,6 +344,21 @@
       </table>
     </div>
   </section>
+  </div>
+  <aside id="todo" class="rk-card" aria-labelledby="todo-h">
+    <h2 id="todo-h">Board to-do list</h2>
+    <p class="rk-sub"><span id="todo-count">—</span> · <span id="todo-mode">—</span></p>
+    <div class="td-prog" aria-hidden="true"><div id="todo-bar"></div></div>
+    <p class="td-warn" id="todo-note" role="status" hidden></p>
+    <form id="todo-form" class="td-add">
+      <label for="todo-new" class="rk-sub">Add an action</label>
+      <div><input id="todo-new" maxlength="300" placeholder="For example: chase the Lambert VAT bills"><button type="submit" class="td-btn td-btn-p">Add</button></div>
+    </form>
+    <div id="todo-filter" class="td-filter" role="group" aria-label="Show">
+      <button type="button" data-f="open" aria-pressed="true">To do</button><button type="button" data-f="done" aria-pressed="false">Done</button><button type="button" data-f="all" aria-pressed="false">All</button>
+    </div>
+    <ul id="todo-list" class="td-list"></ul>
+  </aside>
   </section>
 
   <section class="rk-page" id="pl12" hidden>
@@ -540,6 +641,7 @@
   </details>
 </div>
 
+  </div>
   </div>
 </div>
 <script src="shim.js"></script>
@@ -1314,6 +1416,68 @@ dash.draw('cpor-rows',(tb)=>{const d=rowsOf('cpor');tb.replaceChildren();if(d===
     const vals=KEYS.map((k)=>r[k]);const hi=d3.max(vals);
     for(const k of KEYS){const td=tr.insertCell();td.textContent=F.gbp(r[k]);if(r.line!=='Sales per occupied room'&&r[k]===hi&&r.group&&hi>=r.group*1.25)td.className='rk-bad';if(k===key)td.classList.add('rk-selc');}
     tr.insertCell().textContent=F.gbp(r.group);}});
+})();
+</script>
+<script>
+/* Board to-do list on the Management actions page. Shared through Firestore (estee_todos) when signed in; kept in this browser otherwise. */
+(function(){
+  const $=(id)=>document.getElementById(id);
+  const LS='estee_todos_v1';
+  let items=[],filter='open',shared=false,ready=false;
+  const seeds=()=>[...document.querySelectorAll('#board .rk-find li')].map((li,i)=>{const b=li.querySelector('b'),a=li.querySelector('i');
+    return {id:'board-'+(i+1),text:(b?b.textContent:li.textContent).trim(),ask:a?a.textContent.replace(/^Ask:\s*/,'').trim():'',done:false,notes:'',custom:false,order:i};});
+  const who=()=>window.esteeUser||'this device';
+  const store={
+    async load(){const base=seeds();let saved={};
+      if(window.esteeDB){try{const qs=await window.esteeDB.collection('estee_todos').get();qs.forEach((d)=>{saved[d.id]=d.data();});shared=true;}
+        catch(e){shared=false;note('The shared list could not be opened, so changes are saved in this browser only. Ask HosPRO to update the Firebase rules.');}}
+      if(!shared){try{saved=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){saved={};}}
+      const out=base.map((s)=>Object.assign({},s,saved[s.id]||{}));
+      Object.keys(saved).filter((k)=>k.startsWith('own-')&&!saved[k].deleted).forEach((k)=>out.push(Object.assign({id:k,custom:true,order:1000},saved[k])));
+      return out.filter((x)=>!x.deleted);},
+    async save(it){const rec={text:it.text,ask:it.ask||'',done:!!it.done,notes:it.notes||'',custom:!!it.custom,order:it.order||0,by:who(),at:Date.now()};
+      if(it.deleted)rec.deleted=true;Object.assign(it,{by:rec.by,at:rec.at});
+      if(shared){try{await window.esteeDB.collection('estee_todos').doc(it.id).set(rec);return;}catch(e){shared=false;note('That change could not be saved to the shared list, so it is saved in this browser only.');}}
+      let all={};try{all=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}all[it.id]=rec;localStorage.setItem(LS,JSON.stringify(all));}
+  };
+  const note=(t)=>{const n=$('todo-note');n.textContent=t;n.hidden=!t;};
+  const when=(ms)=>ms?new Date(ms).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  function draw(){
+    const done=items.filter((x)=>x.done).length;
+    $('todo-count').textContent=done+' of '+items.length+' done';
+    $('todo-bar').style.width=(items.length?Math.round(done/items.length*100):0)+'%';
+    document.querySelectorAll('#todo-filter button').forEach((b)=>b.setAttribute('aria-pressed',String(b.dataset.f===filter)));
+    const list=$('todo-list');list.textContent='';
+    const rows=items.filter((x)=>filter==='all'||(filter==='done')===!!x.done).sort((a,b)=>(a.order||0)-(b.order||0)||(a.at||0)-(b.at||0));
+    if(!rows.length){const li=document.createElement('li');li.className='td-empty';li.textContent=filter==='done'?'Nothing ticked off yet.':'Everything is done.';list.append(li);return;}
+    for(const it of rows){
+      const li=document.createElement('li');li.className='td-item'+(it.done?' td-done':'');
+      const top=document.createElement('div');top.className='td-top';
+      const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!it.done;cb.id='td-'+it.id;cb.setAttribute('aria-label','Done: '+it.text);
+      cb.addEventListener('change',async()=>{it.done=cb.checked;await store.save(it);draw();});
+      const lab=document.createElement('label');lab.htmlFor=cb.id;lab.className='td-text';lab.textContent=it.text;
+      top.append(cb,lab);li.append(top);
+      if(it.ask){const a=document.createElement('div');a.className='td-ask';a.textContent='Ask: '+it.ask;li.append(a);}
+      const nb=document.createElement('details');nb.className='td-notes';if(it.notes)nb.open=false;
+      const sm=document.createElement('summary');sm.textContent=it.notes?'Notes ('+it.notes.split('\n').filter(Boolean).length+')':'Add a note';nb.append(sm);
+      const ta=document.createElement('textarea');ta.rows=3;ta.value=it.notes||'';ta.placeholder='Who is dealing with it, what was agreed…';ta.setAttribute('aria-label','Notes for '+it.text);
+      const sv=document.createElement('button');sv.type='button';sv.textContent='Save note';sv.className='td-btn';
+      sv.addEventListener('click',async()=>{it.notes=ta.value.trim();await store.save(it);draw();});
+      nb.append(ta,sv);li.append(nb);
+      const meta=document.createElement('div');meta.className='td-meta';
+      meta.textContent=it.at?(it.done?'Ticked off':'Updated')+' by '+String(it.by||'').replace(/@.*/,'')+', '+when(it.at):(it.custom?'':'From the board review');
+      if(it.custom){const del=document.createElement('button');del.type='button';del.className='td-del';del.textContent='Remove';
+        del.addEventListener('click',async()=>{if(!confirm('Remove this item?'))return;it.deleted=true;await store.save(it);items=items.filter((x)=>x!==it);draw();});meta.append(' ',del);}
+      li.append(meta);list.append(li);}
+  }
+  async function init(){if(ready)return;ready=true;
+    $('todo-mode').textContent=window.esteeDB?'Shared with everyone who signs in.':'Saved in this browser.';
+    items=await store.load();if(shared)$('todo-mode').textContent='Shared with everyone who signs in.';else $('todo-mode').textContent='Saved in this browser only.';draw();}
+  $('todo-form').addEventListener('submit',async(e)=>{e.preventDefault();const t=$('todo-new').value.trim();if(!t)return;
+    const it={id:'own-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:t,ask:'',done:false,notes:'',custom:true,order:1000};
+    items.push(it);$('todo-new').value='';filter='open';await store.save(it);draw();});
+  document.querySelectorAll('#todo-filter button').forEach((b)=>b.addEventListener('click',()=>{filter=b.dataset.f;draw();}));
+  const prev=window.esteeLoad;window.esteeLoad=function(d){const r=prev.apply(this,arguments);init();return r;};
 })();
 </script>
 <script>
