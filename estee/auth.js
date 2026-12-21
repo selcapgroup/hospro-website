@@ -34,6 +34,9 @@
           data.datasets.pl12=L.slice(1).filter(Boolean).map((l)=>{const v=l.split('\t');
             return {hotel:v[0],section:v[1],account:v[2],values:String(v[3]||'').split(',').map((x)=>x===''?0:+x),months};});}
       }
+      // Figures that must not sit in the public page: board findings, balance sheets, Brandon Hall.
+      const ex=await db.collection('estee_dashboard').doc('extras').get();
+      if(ex.exists&&window.esteeApplyExtras)window.esteeApplyExtras(ex.data(),data);
       window.esteeDB=db;window.esteeUser=user.email.replace('@'+domain,'');
       $('es-app').hidden=false;window.esteeLoad(data);
     }catch(err){
