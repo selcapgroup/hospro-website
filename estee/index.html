@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Raj Kumar Group Summary · HosPRO</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+.rk{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans)}
+.rk h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.rk h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-sm)}
+.rk-lede{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg);max-width:70ch}
+.rk-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.rk-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.rk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.rk-tile .rk-lab{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rk-tile .rk-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0;min-height:1.2em}
+.rk-chg{font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.rk-good{color:var(--color-ok)}.rk-bad{color:var(--color-bad)}.rk-flat{color:var(--color-fg-muted)}
+.rk-tw{overflow-x:auto}
+.rk table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-body)}
+.rk th,.rk td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.rk th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rk th:first-child,.rk td:first-child{text-align:left}
+.rk tr.rk-total td{font-weight:var(--cds-font-weight-medium)}
+.rk-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-sm)}
+.rk-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs)}
+.rk-legend button{background:none;border:1px solid var(--color-border-line);border-radius:999px;padding:2px 10px;font:inherit;font-size:var(--cds-font-size-caption);color:var(--color-fg);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.rk-legend button[aria-pressed="true"]{text-decoration:underline}
+.rk-legend button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.rk-sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.rk-chart{position:relative;min-height:300px}
+.rk-chart svg{display:block;width:100%}
+.rk-chart .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.rk-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk-tip div{display:flex;gap:10px;justify-content:space-between}
+.rk-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.rk-note{background:var(--color-bg);border-left:3px solid var(--color-warn);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.rk-status{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.rk-status li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--color-border-line);padding:4px 0}
+.rk-pill{font-size:var(--cds-font-size-caption);color:var(--color-warn)}
+.rk-pill.ok{color:var(--color-ok)}
+.rk details{font-size:var(--cds-font-size-body)}
+.rk details li{margin-bottom:4px}
+.rk-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.rk-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-md) 0 var(--cds-gap-xs)}
+.rk tr.rk-sel td{background:var(--color-bg);font-weight:var(--cds-font-weight-medium)}
+.rk td.rk-selc{background:var(--color-bg)}
+.rk-filters{margin-top:var(--cds-gap-md)}
+.rk-check{display:inline-flex;gap:6px;align-items:center;font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 var(--cds-gap-sm)}
+.rk-bars{min-height:150px;margin-bottom:var(--cds-gap-md)}
+.rk-bars svg{display:block;width:100%}
+.rk-bl{fill:var(--color-fg);font-size:var(--cds-font-size-caption)}
+.rk-bv{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.rk-flags{margin:var(--cds-gap-sm) 0 0;padding-left:1.2em;color:var(--color-warn);font-size:var(--cds-font-size-caption)}
+#daily-legend{margin-bottom:var(--cds-gap-sm)}
+.rk-tabs{display:flex;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);flex-wrap:wrap}
+.rk-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px;font:inherit;color:var(--color-fg-muted);cursor:pointer}
+.rk-tabs button[aria-selected="true"]{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.rk-tabs button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.rk-page{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.rk-page[hidden]{display:none}
+.rk-pc{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rk tr.rk-l-head td{font-weight:var(--cds-font-weight-medium);border-top:2px solid var(--color-border-line)}
+.rk tr.rk-l-sub td{font-weight:var(--cds-font-weight-medium)}
+.rk tr.rk-l-cos td:first-child,.rk tr.rk-l-ovh td:first-child{padding-left:22px}
+.rk-acc{margin-top:var(--cds-gap-md)}
+@media print{.rk-filters,.rk-check,.rk-tabs{display:none}.rk-page{break-before:page}.rk-page[hidden]{display:flex}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="es-login" class="es-login" hidden>
+  <h1>Raj Kumar Group</h1>
+  <p class="rk-sub" style="color:var(--color-fg-muted);margin:0">Sign in with your Estee login.</p>
+  <form id="es-form">
+    <label for="es-user">User name or email</label>
+    <input id="es-user" autocomplete="username" required>
+    <label for="es-pass">Password</label>
+    <input id="es-pass" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    <div class="es-msg" id="es-msg" role="alert"></div>
+  </form>
+</div>
+<div id="es-app" hidden>
+  <div class="es-bar"><span>HosPRO · Raj Kumar Group Summary · <span id="es-who"></span></span><button type="button" id="es-out">Sign out</button></div>
+  <div id="dash-root">
+<div class="rk">
+  <header id="top">
+    <h1>Raj Kumar Group Summary</h1>
+    <p class="rk-sub">Last updated <span data-draw="es-updated">—</span>. December 2026 to date. Hotel figures come from the daily manager reports (to business date 20 Dec) and P&amp;L from each hotel's Xero. Revenue is net of VAT.</p>
+    <div class="rk-row rk-filters">
+      <label class="rk-sub" for="hotel-pick">Hotel</label>
+      <select class="dash-select" id="hotel-pick" aria-label="Hotel">
+        <option value="All hotels">All hotels</option>
+        <option value="Holiday Inn Darlington North">Holiday Inn Darlington North</option>
+        <option value="Holiday Inn Dumfries">Holiday Inn Dumfries</option>
+        <option value="Mercure Sheffield Parkway">Mercure Sheffield Parkway</option>
+        <option value="St Helens Hotel">St Helens Hotel</option>
+      </select>
+      <label class="rk-sub" for="metric-pick">Measure</label>
+      <select class="dash-select" id="metric-pick" aria-label="Measure">
+        <option value="revpar">RevPAR</option>
+        <option value="occ_pct">Occupancy</option>
+        <option value="adr">ADR</option>
+        <option value="trevpar">TRevPAR</option>
+        <option value="total_rev">Total revenue</option>
+      </select>
+    </div>
+    <p class="rk-lede"><span data-draw="lede-name">—</span>: December RevPAR is <b data-draw="lede-revpar" data-source="hotel_kpis" data-field="revpar">—</b>, <span data-draw="lede-dir">—</span> on November, with occupancy at <b data-draw="lede-occ" data-source="hotel_kpis" data-field="occ_pct">—</b> and ADR at <b data-draw="lede-adr" data-source="hotel_kpis" data-field="adr">—</b>.</p>
+  </header>
+
+  <nav class="rk-tabs" role="tablist" aria-label="Pages">
+    <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button type="button" role="tab" data-tab="pl" aria-selected="false">P&amp;L</button>
+    <button type="button" role="tab" data-tab="supply" aria-selected="false">Suppliers</button>
+  </nav>
+
+  <section class="rk-page" id="overview">
+<section id="kpis" data-embeddable>
+    <h2 data-draw="kpi-title">—</h2>
+    <div class="rk-tiles" data-fetchpriority="high">
+      <div class="rk-card rk-tile" id="tile-occ"><div class="rk-lab">Occupancy</div><div class="rk-big dash-skeleton" data-draw="t-occ_pct" data-source="hotel_kpis" data-field="occ_pct"></div><div class="rk-chg" data-draw="c-occ_pct" data-source="hotel_kpis" data-field="occ_vs_nov">—</div><div class="rk-chg" data-draw="l-occ_pct" data-source="hotel_kpis" data-field="occ_vs_ly">—</div></div>
+      <div class="rk-card rk-tile" id="tile-adr"><div class="rk-lab">ADR (average daily rate)</div><div class="rk-big dash-skeleton" data-draw="t-adr" data-source="hotel_kpis" data-field="adr"></div><div class="rk-chg" data-draw="c-adr" data-source="hotel_kpis" data-field="adr_vs_nov">—</div><div class="rk-chg" data-draw="l-adr" data-source="hotel_kpis" data-field="adr_vs_ly">—</div></div>
+      <div class="rk-card rk-tile" id="tile-revpar"><div class="rk-lab">RevPAR (room revenue per available room)</div><div class="rk-big dash-skeleton" data-draw="t-revpar" data-source="hotel_kpis" data-field="revpar"></div><div class="rk-chg" data-draw="c-revpar" data-source="hotel_kpis" data-field="revpar_vs_nov">—</div><div class="rk-chg" data-draw="l-revpar" data-source="hotel_kpis" data-field="revpar_vs_ly">—</div></div>
+      <div class="rk-card rk-tile" id="tile-trevpar"><div class="rk-lab">TRevPAR (total revenue per available room)</div><div class="rk-big dash-skeleton" data-draw="t-trevpar" data-source="hotel_kpis" data-field="trevpar"></div><div class="rk-chg" data-draw="c-trevpar" data-source="hotel_kpis" data-field="trevpar_vs_nov">—</div><div class="rk-chg" data-draw="l-trevpar" data-source="hotel_kpis" data-field="trevpar_vs_ly">—</div></div>
+      <div class="rk-card rk-tile" id="tile-rev"><div class="rk-lab">Total revenue, 1 to 20 Dec</div><div class="rk-big dash-skeleton" data-draw="t-total_rev" data-source="hotel_kpis" data-field="total_rev"></div><div class="rk-chg">Room revenue <span data-draw="t-room_rev" data-source="hotel_kpis" data-field="room_rev">—</span></div></div>
+    </div>
+    <p class="rk-sub">Changes are against November's full-month rates, so a part month compares fairly. Last year is only in the Holiday Inn reports.</p>
+  </section>
+
+  <section id="compare" class="rk-card" data-embeddable>
+    <h2>Compare hotels, December to date</h2>
+    <div class="rk-bars" data-draw="compare-bars" data-source="hotel_kpis"></div>
+    <div class="rk-tw">
+      <table data-source="hotel_kpis" data-row-key="hotel">
+        <thead><tr><th data-field="hotel">Hotel</th><th data-field="rooms_sold">Rooms sold</th><th data-field="occ_pct">Occupancy</th><th data-field="adr">ADR</th><th data-field="revpar">RevPAR</th><th data-field="trevpar">TRevPAR</th><th data-field="room_rev">Room revenue</th><th data-field="fb_rev">Food &amp; drink</th><th data-field="total_rev">Total revenue</th><th data-field="revpar_vs_nov">RevPAR vs Nov</th><th data-field="revpar_vs_ly">RevPAR vs last year</th></tr></thead>
+        <tbody data-draw="hotel-rows"></tbody>
+      </table>
+    </div>
+    <p class="rk-sub">Food &amp; drink is split out only in the Mercure and St Helens reports (Opera). The Holiday Inn reports put it in other revenue.</p>
+  </section>
+
+  <section id="daily" class="rk-card" data-embeddable>
+    <h2>Day by day</h2>
+    <div class="rk-legend" id="daily-legend">
+      <button type="button" data-hotel="Holiday Inn Darlington North" aria-pressed="false"><span class="rk-sw" data-i="0"></span>Holiday Inn Darlington</button>
+      <button type="button" data-hotel="Holiday Inn Dumfries" aria-pressed="false"><span class="rk-sw" data-i="1"></span>Holiday Inn Dumfries</button>
+      <button type="button" data-hotel="Mercure Sheffield Parkway" aria-pressed="false"><span class="rk-sw" data-i="2"></span>Mercure Sheffield Parkway</button>
+      <button type="button" data-hotel="St Helens Hotel" aria-pressed="false"><span class="rk-sw" data-i="3"></span>St Helens Hotel</button>
+    </div>
+    <div class="rk-chart" data-draw="daily-chart" data-source="kpi_daily"></div>
+  </section>
+
+  </section>
+
+  <section class="rk-page" id="pl" hidden>
+<section id="pnl" class="rk-card" data-embeddable>
+    <h2>P&amp;L from Xero</h2>
+    <p class="rk-note">December isn't in Xero yet. Each hotel's sales are posted as one figure after the month ends, and wages are posted after payroll, so December shows only the costs posted so far. November is the last complete month.</p>
+    <h3 class="rk-h3">November 2026, the last complete month</h3>
+    <div class="rk-tw">
+      <table data-source="pnl" data-row-key="hotel">
+        <thead><tr><th data-field="hotel">Hotel</th><th data-field="nov_income">Sales (Xero)</th><th data-field="nov_reports_gap">vs reports</th><th data-field="nov_cos">Cost of sales</th><th data-field="nov_payroll">Wages and staff costs</th><th data-field="nov_other_overheads">Other overheads</th><th data-field="nov_net">Net profit</th><th data-field="nov_margin">Net margin</th><th data-field="nov_payroll_pct">Wages % of sales</th><th data-field="nov_cos_pct">Cost of sales %</th></tr></thead>
+        <tbody data-draw="pnl-nov"></tbody>
+      </table>
+    </div>
+    <h3 class="rk-h3">December 2026 to date</h3>
+    <div class="rk-tw">
+      <table data-source="pnl" data-row-key="hotel">
+        <thead><tr><th data-field="hotel">Hotel</th><th data-field="dec_reports_rev">Revenue (reports, to 20 Dec)</th><th data-field="dec_income">Sales posted in Xero</th><th data-field="dec_costs">Costs posted in Xero</th><th data-field="dec_payroll">Wages posted</th><th data-field="dec_est_net">Estimated net profit (guess)</th></tr></thead>
+        <tbody data-draw="pnl-dec"></tbody>
+      </table>
+    </div>
+    <p class="rk-sub">The estimated net profit is a guess: December's report revenue less costs at November's cost-to-sales ratio. It will be replaced by the real figure once December is posted in Xero.</p>
+    <ul class="rk-flags" data-draw="pnl-flags" data-source="pnl"></ul>
+  </section>
+
+  <section id="pl-breakdown" class="rk-card" data-embeddable>
+    <h2>Full P&amp;L by hotel</h2>
+    <div class="rk-row">
+      <label class="rk-sub" for="pl-period">Period</label>
+      <select class="dash-select" id="pl-period" aria-label="Period">
+        <option value="Nov">November 2026 (complete)</option>
+        <option value="Dec to date">December 2026 to date (part posted)</option>
+      </select>
+    </div>
+    <p class="rk-sub">Costs are grouped the same way for every hotel. The percentage under each figure is its share of that hotel's sales.</p>
+    <div class="rk-tw">
+      <table data-source="pnl_lines" data-row-key="period,line">
+        <thead><tr><th data-field="line">Line</th><th data-field="darlington">HI Darlington</th><th data-field="dumfries">HI Dumfries</th><th data-field="sheffield">Mercure Sheffield</th><th data-field="sthelens">St Helens</th><th data-field="total">All hotels</th></tr></thead>
+        <tbody data-draw="pl-lines"></tbody>
+      </table>
+    </div>
+    <details class="rk-acc">
+      <summary>Every Xero account <span data-draw="acc-scope">—</span></summary>
+      <div class="rk-tw">
+        <table data-source="pnl_accounts" data-row-key="hotel,period,section,account">
+          <thead><tr><th data-field="hotel">Hotel</th><th data-field="section">Section</th><th data-field="category">Group</th><th data-field="account">Account</th><th data-field="amount">Amount</th><th data-field="pct_of_sales">% of sales</th></tr></thead>
+          <tbody data-draw="acc-rows"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="costs" class="rk-card" data-embeddable>
+    <h2>Costs per available room, November</h2>
+    <p class="rk-sub">Each hotel's November costs from Xero, grouped by account name and divided by its available room nights, so hotels of different sizes compare fairly. Red marks the highest where it is at least half as much again as the lowest.</p>
+    <div class="rk-tw">
+      <table data-source="cost_compare" data-row-key="category">
+        <thead><tr><th data-field="category">Cost</th><th data-field="darlington">HI Darlington</th><th data-field="dumfries">HI Dumfries</th><th data-field="sheffield">Mercure Sheffield</th><th data-field="sthelens">St Helens</th><th data-field="group_avg">Group average</th><th data-field="spread">Gap, highest to lowest</th></tr></thead>
+        <tbody data-draw="cost-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  </section>
+
+  <section class="rk-page" id="supply" hidden>
+<section id="sup-hotel" class="rk-card" data-embeddable>
+    <h2 data-draw="sbh-title">—</h2>
+    <p class="rk-sub" data-draw="sbh-hint">—</p>
+    <div class="rk-tw">
+      <table data-source="supplier_hotel" data-row-key="hotel,supplier">
+        <thead><tr><th data-field="supplier">Supplier</th><th data-field="spend">Spend here</th><th data-field="bills">Bills</th><th data-field="avg_bill">Average bill</th><th data-field="share">Share of this hotel's bills</th><th data-field="other_hotels">Also billing</th><th data-field="other_spend">Spend at other hotels</th></tr></thead>
+        <tbody data-draw="sbh-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="suppliers" class="rk-card" data-embeddable>
+    <h2>Suppliers shared between hotels, bills since 1 November</h2>
+    <p class="rk-sub"><span data-draw="sup-count" data-source="suppliers">—</span> suppliers bill more than one hotel. Names are matched loosely (for example "Bidfood" and "Bidfood Ltd"), so check a match before acting on it. Amounts are net of VAT.</p>
+    <label class="rk-check"><input type="checkbox" id="sup-shared" checked> Only suppliers used by more than one hotel</label>
+    <div class="rk-tw">
+      <table data-source="suppliers" data-row-key="supplier">
+        <thead><tr><th data-field="supplier">Supplier</th><th data-field="hotels">Hotels</th><th data-field="darlington">HI Darlington</th><th data-field="dumfries">HI Dumfries</th><th data-field="sheffield">Mercure Sheffield</th><th data-field="sthelens">St Helens</th><th data-field="total">Total</th></tr></thead>
+        <tbody data-draw="sup-rows"></tbody>
+      </table>
+    </div>
+    <p class="rk-sub">Shows the 40 largest. The hotel filter shows only suppliers that bill that hotel.</p>
+  </section>
+
+  <section id="checks" class="rk-card" data-embeddable>
+    <h2>Bills to check for duplicates</h2>
+    <p class="rk-sub"><span data-draw="check-count" data-source="bill_checks">—</span> pairs of bills since 1 November look alike: the same bill number entered twice, the same amount from the same supplier within 3 days, or the same bill or amount charged at more than one hotel on the same day. Some will be genuine, such as weekly orders or a cost shared between hotels.</p>
+    <div class="rk-tw">
+      <table data-source="bill_checks" data-row-key="key">
+        <thead><tr><th data-field="check">Why it's listed</th><th data-field="supplier">Supplier</th><th data-field="hotel">Hotel</th><th data-field="bill_number">Bill</th><th data-field="bill_date">Date</th><th data-field="total">Amount</th><th data-field="other_hotel">Matching bill at</th><th data-field="other_bill_number">Bill</th><th data-field="other_bill_date">Date</th><th data-field="other_total">Amount</th><th data-field="status">Status</th></tr></thead>
+        <tbody data-draw="check-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  </section>
+
+  <details id="notes">
+    <summary>How the figures are worked out, and what is estimated</summary>
+    <ul>
+      <li>Occupancy is rooms sold divided by total rooms in the hotel. ADR is room revenue divided by rooms sold. RevPAR is room revenue divided by total rooms. TRevPAR is total revenue (rooms, food and drink, and other) divided by total rooms. Each matches the figures printed on the hotels' own reports.</li>
+      <li>Each morning's email reports the previous day, so the 21 December emails give the position to 20 December.</li>
+      <li>Two days are worked out from month-to-date totals rather than read directly. Holiday Inn Darlington's report for 10 December never arrived, and Mercure Sheffield Parkway's report for 18 December has no revenue lines. The month-to-date totals still agree exactly.</li>
+      <li>November sales in Xero match the November report totals to the penny for Darlington, Sheffield and St Helens. Dumfries' November sales of £203,989 are posted in December in Xero, so they are treated as November here. That is flagged in the P&amp;L section and should be moved in Xero.</li>
+      <li>Wages and staff costs are Xero accounts named for gross wages, employer's National Insurance, pensions, statutory pay and casual wages.</li>
+      <li>Costs are grouped by account name, because each hotel names its Xero accounts a little differently. Anything that fits no group is in "Other costs".</li>
+      <li>The figures are copied from the hotels' daily reports and from Xero once a day. The time of the last copy is shown at the top.</li>
+    </ul>
+  </details>
+</div>
+
+  </div>
+</div>
+<script src="shim.js"></script>
+<script>
+(function(){
+window.rkFmt={
+  gbp:(v)=>v==null||!isFinite(v)?'—':(v<0?'−£':'£')+d3.format(',.2f')(Math.abs(v)),
+  gbp0:(v)=>v==null||!isFinite(v)?'—':(v<0?'−£':'£')+d3.format(',.0f')(Math.abs(v)),
+  pct:(v)=>v==null||!isFinite(v)?'—':d3.format('.1f')(v)+'%',
+  int:(v)=>v==null||!isFinite(v)?'—':d3.format(',.0f')(v),
+  chg:(v)=>v==null||!isFinite(v)?'—':(v>0?'+':v<0?'−':'')+d3.format('.1f')(Math.abs(v))+'%',
+  pts:(v)=>v==null||!isFinite(v)?'—':(v>0?'+':v<0?'−':'')+d3.format('.1f')(Math.abs(v))+' pts'
+};
+dash.calc('hotel_kpis',{inputs:['hotel_periods'],title:'Hotel KPIs, December to date',
+  description:'Occupancy, ADR, RevPAR and TRevPAR for each hotel and all four together, with changes on November and on December last year.',
+  fn:(periods)=>{
+    const num=(v)=>v===''||v==null?null:+v;
+    const agg=(rs)=>rs.length?{rooms:d3.sum(rs,(r)=>num(r.rooms)),occ:d3.sum(rs,(r)=>num(r.occ)),rr:d3.sum(rs,(r)=>num(r.room_rev)),tr:d3.sum(rs,(r)=>num(r.total_rev)),fb:rs.every((r)=>num(r.fb_rev)!=null)?d3.sum(rs,(r)=>num(r.fb_rev)):null}:null;
+    const k=(a)=>a?{occ_pct:a.occ/a.rooms*100,adr:a.rr/a.occ,revpar:a.rr/a.rooms,trevpar:a.tr/a.rooms}:null;
+    const pc=(a,b)=>a!=null&&b?(a/b-1)*100:null;
+    const row=(hotel,rs)=>{
+      const dec=agg(rs.filter((r)=>r.period==='Dec 2026 MTD')),nov=agg(rs.filter((r)=>r.period==='Nov 2026 full month'));
+      const lyRows=rs.filter((r)=>r.period.startsWith('Dec 2025'));const ly=hotel==='All hotels'?null:agg(lyRows);
+      const a=k(dec),b=k(nov),c=k(ly);
+      return {hotel,rooms_sold:dec.occ,occ_pct:a.occ_pct,adr:a.adr,revpar:a.revpar,trevpar:a.trevpar,room_rev:dec.rr,fb_rev:dec.fb,total_rev:dec.tr,
+        occ_vs_nov:b?a.occ_pct-b.occ_pct:null,adr_vs_nov:pc(a.adr,b&&b.adr),revpar_vs_nov:pc(a.revpar,b&&b.revpar),trevpar_vs_nov:pc(a.trevpar,b&&b.trevpar),
+        occ_vs_ly:c?a.occ_pct-c.occ_pct:null,adr_vs_ly:pc(a.adr,c&&c.adr),revpar_vs_ly:pc(a.revpar,c&&c.revpar),trevpar_vs_ly:pc(a.trevpar,c&&c.trevpar)};
+    };
+    const out=Array.from(d3.group(periods,(r)=>r.hotel),([h,rs])=>row(h,rs));
+    out.push(row('All hotels',periods));
+    return out;
+  }});
+dash.calc('kpi_daily',{inputs:['hotel_daily'],title:'Daily KPIs by hotel',description:'Occupancy, ADR, RevPAR, TRevPAR and total revenue for each hotel and day, and for all four together.',
+  fn:(daily)=>{
+    const num=(v)=>v===''||v==null?null:+v;
+    const k=(hotel,date,rooms,occ,rr,tr)=>({hotel,date,occ_pct:rooms?occ/rooms*100:null,adr:occ&&rr!=null?rr/occ:null,revpar:rooms&&rr!=null?rr/rooms:null,trevpar:rooms&&tr!=null?tr/rooms:null,total_rev:tr});
+    const out=daily.map((r)=>k(r.hotel,r.date,num(r.rooms),num(r.occ),num(r.room_rev),num(r.total_rev)));
+    for(const [date,rs] of d3.group(daily,(r)=>r.date))out.push(k('All hotels',date,d3.sum(rs,(r)=>num(r.rooms)),d3.sum(rs,(r)=>num(r.occ)),d3.sum(rs,(r)=>num(r.room_rev)),d3.sum(rs,(r)=>num(r.total_rev))));
+    return out;
+  }});
+const xeroLoader={description:'Lists every Xero P&L account with its December-to-date and November amounts.',fn:({answer})=>{
+  if(!answer||!answer.current_pnl)throw new Error(answer&&answer.error?(answer.error.message||String(answer.error)):'Xero returned no P&L');
+  const S=[['Income','income_accounts'],['Cost of sales','cost_of_sales_accounts'],['Other income','other_income_accounts'],['Overheads','expense_accounts']];
+  const rows=[];
+  for(const [section,k] of S)for(const ac of ((answer[k]||{}).all_accounts||[])){
+    rows.push({organisation:answer.organisation_name,period:'Dec to date',section,account:ac.account_name,amount:+(ac.current_balance||0)});
+    rows.push({organisation:answer.organisation_name,period:'Nov',section,account:ac.account_name,amount:+(ac.comparison_balance||0)});
+  }
+  return {columns:['organisation','period','section','account','amount'],rows,meta:[{label:'Organisation',value:String(answer.organisation_name)},{label:'December period',value:answer.current_pnl.period.start_date+' to '+answer.current_pnl.period.end_date},{label:'Basis',value:String(answer.accounting_basis)}]};
+}};
+['xero_darlington','xero_dumfries','xero_sheffield','xero_sthelens'].forEach((id)=>dash.loader(id,xeroLoader));
+window.rkIsPay=(n)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i.test(n);
+dash.calc('pnl',{inputs:['hotel_periods','xero_darlington','xero_dumfries','xero_sheffield','xero_sthelens'],title:'P&L by hotel',
+  description:'Each hotel\'s Xero P&L for November and December to date, set against its report revenue. November sales posted in December are moved back to November.',
+  fn:(periods,darlington,dumfries,sheffield,sthelens)=>{
+    const X={'Holiday Inn Darlington North':darlington,'Holiday Inn Dumfries':dumfries,'Mercure Sheffield Parkway':sheffield,'St Helens Hotel':sthelens};
+    const isPay=(n)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i.test(n);
+    const rep=(h,p)=>{const r=periods.find((q)=>q.hotel===h&&q.period===p);return r?+r.total_rev:null;};
+    const out=[];
+    for(const h of Object.keys(X)){
+      const rs=X[h]||[];if(!rs.length)continue;
+      const tot=(period,section)=>d3.sum(rs.filter((r)=>r.period===period&&r.section===section),(r)=>+r.amount);
+      const pay=(period)=>d3.sum(rs.filter((r)=>r.period===period&&r.section==='Overheads'&&isPay(r.account)),(r)=>+r.amount);
+      const repNov=rep(h,'Nov 2026 full month'),repDec=rep(h,'Dec 2026 MTD');
+      let ni=tot('Nov','Income'),di=tot('Dec to date','Income'),note=null;
+      if(ni===0&&repNov&&Math.abs(di-repNov)<1){ni=di;di=0;note=h+': November sales of £'+d3.format(',.2f')(repNov)+' are posted in December in Xero. Treated here as November; worth moving in Xero.';}
+      const cos=tot('Nov','Cost of sales'),ovh=tot('Nov','Overheads'),oi=tot('Nov','Other income'),p=pay('Nov');
+      const novNet=ni+oi-cos-ovh;const margin=ni?novNet/ni:null;
+      out.push({hotel:h,nov_income:ni,nov_reports_gap:repNov!=null?ni-repNov:null,nov_cos:cos,nov_payroll:p,nov_other_overheads:ovh-p,nov_net:novNet,
+        nov_margin:margin!=null?margin*100:null,nov_payroll_pct:ni?p/ni*100:null,nov_cos_pct:ni?cos/ni*100:null,
+        dec_reports_rev:repDec,dec_income:di,dec_costs:tot('Dec to date','Cost of sales')+tot('Dec to date','Overheads'),dec_payroll:pay('Dec to date'),dec_est_net:margin!=null&&repDec!=null?repDec*margin:null,note});
+    }
+    if(out.length){const s=(f)=>d3.sum(out,(r)=>r[f]||0);const ni=s('nov_income'),net=s('nov_net');
+      out.push({hotel:'All hotels',nov_income:ni,nov_reports_gap:s('nov_reports_gap'),nov_cos:s('nov_cos'),nov_payroll:s('nov_payroll'),nov_other_overheads:s('nov_other_overheads'),nov_net:net,nov_margin:ni?net/ni*100:null,nov_payroll_pct:ni?s('nov_payroll')/ni*100:null,nov_cos_pct:ni?s('nov_cos')/ni*100:null,
+        dec_reports_rev:s('dec_reports_rev'),dec_income:s('dec_income'),dec_costs:s('dec_costs'),dec_payroll:s('dec_payroll'),dec_est_net:s('dec_est_net'),note:null});}
+    return out;
+  }});
+dash.calc('cost_compare',{inputs:['hotel_periods','xero_darlington','xero_dumfries','xero_sheffield','xero_sthelens'],title:'November costs per available room',
+  description:'Each hotel\'s November Xero costs grouped into categories by account name, divided by the hotel\'s available room nights in November.',
+  fn:(periods,darlington,dumfries,sheffield,sthelens)=>{
+    const X={darlington,dumfries,sheffield,sthelens};
+    const H={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
+    const cats=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/franchise/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/repair|maint|garden/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|interest/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
+    const cat=(n)=>{for(const [c,re] of cats)if(re.test(n))return c;return 'Other costs';};
+    const rooms={};for(const k in H){const r=periods.find((q)=>q.hotel===H[k]&&q.period==='Nov 2026 full month');rooms[k]=r?+r.rooms:null;}
+    const acc={};
+    for(const k in X)for(const r of (X[k]||[]))if(r.period==='Nov'&&(r.section==='Cost of sales'||r.section==='Overheads')){const c=cat(r.account);acc[c]=acc[c]||{category:c};acc[c][k]=(acc[c][k]||0)+(+r.amount);}
+    const order=[...cats.map((c)=>c[0]),'Other costs'];
+    const out=[];
+    for(const c of order){const a=acc[c];if(!a)continue;const row={category:c};let vals=[];
+      for(const k in H){const v=a[k]!=null&&rooms[k]?a[k]/rooms[k]:0;row[k]=v;vals.push(v);}
+      const pos=vals.filter((v)=>v>0);row.group_avg=d3.mean(vals);row.spread=pos.length>1?d3.max(vals)-d3.min(vals):0;out.push(row);}
+    const T={category:'All costs'};for(const k in H)T[k]=d3.sum(out,(r)=>r[k]);T.group_avg=d3.mean(Object.keys(H),(k)=>T[k]);T.spread=d3.max(Object.keys(H),(k)=>T[k])-d3.min(Object.keys(H),(k)=>T[k]);out.push(T);
+    return out;
+  }});
+const billLoader={description:'Reads every bill issued since 1 November, page by page, and lists supplier, bill number, date and amounts.',fn:async({answer,call,args})=>{
+  if(!answer||!Array.isArray(answer.bills))throw new Error(answer&&answer.error?(answer.error.message||String(answer.error)):'Xero returned no bills');
+  const all=[...answer.bills];let page=answer.page||1;const last=answer.total_page_count||1;let truncated=false;
+  while(page<last){if(page>=25){truncated=true;break;}page++;const a=await call('get_bills',{...args,page});if(!a||!Array.isArray(a.bills))throw new Error('Xero stopped returning bills at page '+page);all.push(...a.bills);}
+  const rows=all.map((b)=>({bill_id:b.bill_id,supplier:b.contact?b.contact.name:'',bill_number:(b.bill_number||'').trim(),bill_date:b.bill_date,net:+b.amount_net,total:+b.amount_total,due:+b.amount_due,status:b.status,paid_on:b.fully_paid_on_date||''}));
+  return {columns:['supplier','bill_number','bill_date','net','total','due','status','paid_on','bill_id'],rows,truncated};
+}};
+['bills_darlington','bills_dumfries','bills_sheffield','bills_sthelens'].forEach((id)=>dash.loader(id,billLoader));
+dash.calc('suppliers',{inputs:['bills_darlington','bills_dumfries','bills_sheffield','bills_sthelens'],title:'Suppliers across the hotels',
+  description:'Bills since 1 November grouped by supplier (names matched loosely across the four hotels), with net spend at each hotel.',
+  fn:(darlington,dumfries,sheffield,sthelens)=>{
+    const keys=(name)=>{const stop=new Set(['the','and','ltd','limited','uk','plc','co','dd','account','direct','debit','bv','b','v','t','a','llp','inc','com']);
+      return String(name||'').split(/\s*\/\s*/).map((part)=>part.toLowerCase().replace(/&/g,' ').split(/[^a-z0-9]+/).filter((w)=>w&&!stop.has(w)).join('').slice(0,6)).filter((k)=>k.length>=4);};
+    const B={darlington,dumfries,sheffield,sthelens};
+    const parent={};const find=(k)=>{while(parent[k]!==k){parent[k]=parent[parent[k]];k=parent[k];}return k;};
+    const unite=(a,b)=>{parent[find(a)]=find(b);};
+    const all=[];for(const h in B)for(const b of (B[h]||[])){const ks=keys(b.supplier);if(!ks.length)ks.push(String(b.supplier).toLowerCase());ks.forEach((k)=>{if(!(k in parent))parent[k]=k;});for(let i=1;i<ks.length;i++)unite(ks[0],ks[i]);all.push({h,b,k:ks[0]});}
+    const g={};for(const {h,b,k} of all){const r=find(k);g[r]=g[r]||{names:{},darlington:0,dumfries:0,sheffield:0,sthelens:0,bills:0};g[r][h]+=+b.net;g[r].bills++;g[r].names[b.supplier]=(g[r].names[b.supplier]||0)+1;}
+    return Object.values(g).map((x)=>{const hotels=['darlington','dumfries','sheffield','sthelens'].filter((h)=>x[h]!==0).length;
+      return {supplier:Object.entries(x.names).sort((a,b)=>b[1]-a[1])[0][0],hotels,darlington:x.darlington,dumfries:x.dumfries,sheffield:x.sheffield,sthelens:x.sthelens,total:x.darlington+x.dumfries+x.sheffield+x.sthelens,bills:x.bills};})
+      .sort((a,b)=>b.total-a.total);
+  }});
+dash.calc('bill_checks',{inputs:['bills_darlington','bills_dumfries','bills_sheffield','bills_sthelens'],title:'Bills to check',
+  description:'Bills since 1 November that match another bill: the same bill number twice, the same amount from the same supplier within 3 days, or the same bill or amount charged at more than one hotel on the same day.',
+  fn:(darlington,dumfries,sheffield,sthelens)=>{
+    const keys=(name)=>{const stop=new Set(['the','and','ltd','limited','uk','plc','co','dd','account','direct','debit','bv','b','v','t','a','llp','inc','com']);
+      return String(name||'').split(/\s*\/\s*/).map((part)=>part.toLowerCase().replace(/&/g,' ').split(/[^a-z0-9]+/).filter((w)=>w&&!stop.has(w)).join('').slice(0,6)).filter((k)=>k.length>=4);};
+    const H={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
+    const B={darlington,dumfries,sheffield,sthelens};
+    const parent={};const find=(k)=>{while(parent[k]!==k){parent[k]=parent[parent[k]];k=parent[k];}return k;};
+    const all=[];for(const h in B)for(const b of (B[h]||[])){const ks=keys(b.supplier);if(!ks.length)ks.push(String(b.supplier).toLowerCase());ks.forEach((k)=>{if(!(k in parent))parent[k]=k;});for(let i=1;i<ks.length;i++)parent[find(ks[i])]=find(ks[0]);all.push({h,b,ks});}
+    for(const x of all)x.g=find(x.ks[0]);
+    const day=(d)=>Date.parse(d+'T00:00:00Z')/864e5;const out=[];const seen=new Set();
+    const add=(x,y,check)=>{const id=[x.b.bill_id,y.b.bill_id].sort().join('|')+check;if(seen.has(id))return;seen.add(id);
+      out.push({check,hotel:H[x.h],supplier:x.b.supplier,bill_number:x.b.bill_number,bill_date:x.b.bill_date,total:x.b.total,status:x.b.status,
+        other_hotel:H[y.h],other_bill_number:y.b.bill_number,other_bill_date:y.b.bill_date,other_total:y.b.total,key:x.b.bill_id+'|'+y.b.bill_id});};
+    const byG=d3.group(all,(x)=>x.g);
+    for(const [,xs] of byG){
+      for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++){const x=xs[i],y=xs[j];if(x.b.bill_id===y.b.bill_id)continue;
+        const same=x.h===y.h;const dd=Math.abs(day(x.b.bill_date)-day(y.b.bill_date));
+        if(x.b.bill_number&&x.b.bill_number===y.b.bill_number)add(x,y,same?'Same bill number entered twice':'Same bill number at two hotels');
+        else if(same&&x.b.total===y.b.total&&x.b.total>=20&&dd<=3)add(x,y,'Same amount from the same supplier within 3 days');
+        else if(!same&&x.b.total===y.b.total&&x.b.total>=100&&dd===0)add(x,y,'Same amount, same day, at another hotel');
+      }}
+    return out.sort((a,b)=>d3.descending(a.total,b.total));
+  }});
+
+const RK_CATS=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/franchise/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/repair|maint|garden/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|interest/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
+dash.calc('pnl_accounts',{inputs:['xero_darlington','xero_dumfries','xero_sheffield','xero_sthelens'],title:'Every Xero account by hotel',
+  description:'Each P&L account for each hotel and period, with the cost group it falls in and its share of that hotel\'s sales. November sales posted in December are moved back to November.',
+  fn:(darlington,dumfries,sheffield,sthelens)=>{
+    const cats=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/franchise/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/repair|maint|garden/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|interest/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
+    const cat=(sec,n)=>{if(sec==='Income'||sec==='Other income')return sec;for(const [c,re] of cats)if(re.test(n))return c;return 'Other costs';};
+    const H={'Holiday Inn Darlington North':darlington,'Holiday Inn Dumfries':dumfries,'Mercure Sheffield Parkway':sheffield,'St Helens Hotel':sthelens};
+    const out=[];
+    for(const h in H){const rs=(H[h]||[]).map((r)=>({...r}));
+      const inc=(p)=>d3.sum(rs.filter((r)=>r.period===p&&r.section==='Income'),(r)=>+r.amount);
+      if(inc('Nov')===0&&inc('Dec to date')>0&&h==='Holiday Inn Dumfries')rs.forEach((r)=>{if(r.section==='Income'){if(r.period==='Dec to date')r.period='Nov';else if(r.period==='Nov')r.period='Dec to date';}});
+      const sales={Nov:inc2(rs,'Nov'),'Dec to date':inc2(rs,'Dec to date')};
+      function inc2(rr,p){return d3.sum(rr.filter((r)=>r.period===p&&r.section==='Income'),(r)=>+r.amount);}
+      for(const r of rs){if(+r.amount===0)continue;out.push({hotel:h,period:r.period,section:r.section,account:r.account,category:cat(r.section,r.account),amount:+r.amount,pct_of_sales:sales[r.period]?(+r.amount)/sales[r.period]*100:null});}
+    }
+    return out;
+  }});
+dash.calc('pnl_lines',{inputs:['pnl_accounts'],title:'P&L by cost group and hotel',
+  description:'Sales, cost of sales, gross profit, overheads and net profit for each hotel, with costs grouped the same way for every hotel.',
+  fn:(accounts)=>{
+    const K={'Holiday Inn Darlington North':'darlington','Holiday Inn Dumfries':'dumfries','Mercure Sheffield Parkway':'sheffield','St Helens Hotel':'sthelens'};
+    const out=[];
+    for(const period of ['Nov','Dec to date']){
+      const a=accounts.filter((r)=>r.period===period);
+      const sum=(f)=>{const row={};for(const h in K)row[K[h]]=d3.sum(a.filter((r)=>r.hotel===h&&f(r)),(r)=>r.amount);row.total=d3.sum(Object.values(row));return row;};
+      const sales=sum((r)=>r.section==='Income');
+      const push=(line,kind,row)=>{const o={period,line,kind,...row};for(const k of [...Object.values(K),'total'])o[k+'_pct']=sales[k]?row[k]/sales[k]*100:null;out.push(o);};
+      push('Sales','head',sales);
+      const cosCats=Array.from(new Set(a.filter((r)=>r.section==='Cost of sales').map((r)=>r.category)));
+      for(const c of cosCats)push(c,'cos',sum((r)=>r.section==='Cost of sales'&&r.category===c));
+      const cos=sum((r)=>r.section==='Cost of sales');push('Cost of sales','sub',cos);
+      const gp={};for(const k in sales)gp[k]=sales[k]-cos[k];push('Gross profit','head',gp);
+      const ovCats=Array.from(new Set(a.filter((r)=>r.section==='Overheads').map((r)=>r.category)));
+      for(const c of ovCats)push(c,'ovh',sum((r)=>r.section==='Overheads'&&r.category===c));
+      const ovh=sum((r)=>r.section==='Overheads');push('Overheads','sub',ovh);
+      const oi=sum((r)=>r.section==='Other income');if(oi.total)push('Other income','sub',oi);
+      const net={};for(const k in sales)net[k]=gp[k]-ovh[k]+oi[k];push('Net profit','head',net);
+    }
+    return out;
+  }});
+dash.calc('supplier_hotel',{inputs:['bills_darlington','bills_dumfries','bills_sheffield','bills_sthelens'],title:'Suppliers by hotel',
+  description:'For each hotel, every supplier billing it since 1 November with spend, bill count, average bill, and spend by the same supplier at the other hotels (names matched loosely).',
+  fn:(darlington,dumfries,sheffield,sthelens)=>{
+    const keys=(name)=>{const stop=new Set(['the','and','ltd','limited','uk','plc','co','dd','account','direct','debit','bv','b','v','t','a','llp','inc','com']);
+      return String(name||'').split(/\s*\/\s*/).map((part)=>part.toLowerCase().replace(/&/g,' ').split(/[^a-z0-9]+/).filter((w)=>w&&!stop.has(w)).join('').slice(0,6)).filter((k)=>k.length>=4);};
+    const H={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
+    const S={'Holiday Inn Darlington North':'HI Darlington','Holiday Inn Dumfries':'HI Dumfries','Mercure Sheffield Parkway':'Mercure Sheffield','St Helens Hotel':'St Helens'};
+    const B={darlington,dumfries,sheffield,sthelens};
+    const parent={};const find=(k)=>{while(parent[k]!==k){parent[k]=parent[parent[k]];k=parent[k];}return k;};
+    const all=[];for(const h in B)for(const b of (B[h]||[])){const ks=keys(b.supplier);if(!ks.length)ks.push(String(b.supplier).toLowerCase());ks.forEach((k)=>{if(!(k in parent))parent[k]=k;});for(let i=1;i<ks.length;i++)parent[find(ks[i])]=find(ks[0]);all.push({h,b,ks});}
+    const g={};for(const x of all){const r=find(x.ks[0]);g[r]=g[r]||{};g[r][x.h]=g[r][x.h]||{spend:0,bills:0,names:{}};const e=g[r][x.h];e.spend+=+x.b.net;e.bills++;e.names[x.b.supplier]=(e.names[x.b.supplier]||0)+1;}
+    const out=[];
+    for(const h in H){const total=d3.sum(Object.values(g),(x)=>x[h]?x[h].spend:0);
+      for(const x of Object.values(g)){const e=x[h];if(!e)continue;const others=Object.keys(x).filter((k)=>k!==h);
+        out.push({hotel:H[h],supplier:Object.entries(e.names).sort((a,b)=>b[1]-a[1])[0][0],spend:e.spend,bills:e.bills,avg_bill:e.spend/e.bills,share:total?e.spend/total*100:null,
+          other_hotels:others.map((k)=>S[H[k]]).join(', '),other_spend:d3.sum(others,(k)=>x[k].spend)});}}
+    return out.sort((a,b)=>d3.descending(a.spend,b.spend));
+  }});
+})();
+</script>
+
+<script>
+(function(){
+const F=window.rkFmt;
+const HOTELS=['Holiday Inn Darlington North','Holiday Inn Dumfries','Mercure Sheffield Parkway','St Helens Hotel'];
+const SHORT={'Holiday Inn Darlington North':'HI Darlington','Holiday Inn Dumfries':'HI Dumfries','Mercure Sheffield Parkway':'Mercure Sheffield','St Helens Hotel':'St Helens','All hotels':'All hotels'};
+const FMT={revpar:F.gbp,adr:F.gbp,trevpar:F.gbp,occ_pct:F.pct,total_rev:F.gbp0,room_rev:F.gbp0};
+const LAB={revpar:'RevPAR',adr:'ADR',trevpar:'TRevPAR',occ_pct:'Occupancy',total_rev:'Total revenue'};
+const sel=()=>{const h=dash.params().hotel;return HOTELS.includes(h)?h:'All hotels';};
+const metric=()=>{const m=dash.params().metric;return LAB[m]?m:'revpar';};
+const local={hover:null,picked:new Set()};
+const enc=(s)=>encodeURIComponent(s);
+
+document.querySelectorAll('#hotel-pick').forEach((el)=>{el.value=sel();el.addEventListener('change',()=>dash.setParams({hotel:el.value==='All hotels'?null:el.value}));});
+document.querySelectorAll('#metric-pick').forEach((el)=>{el.value=metric();el.addEventListener('change',()=>dash.setParams({metric:el.value==='revpar'?null:el.value}));});
+document.querySelectorAll('.rk-sw').forEach((s)=>{s.style.background=dash.colors[+s.dataset.i%dash.colors.length];});
+dash.onData(()=>{document.querySelectorAll('#hotel-pick').forEach((el)=>{if(document.activeElement!==el)el.value=sel();});document.querySelectorAll('#metric-pick').forEach((el)=>{if(document.activeElement!==el)el.value=metric();});});
+
+const cur=()=>{const d=dash.data('hotel_kpis');return d.status==='ok'&&Array.isArray(d.data)?d.data.find((r)=>r.hotel===sel()):null;};
+const where=(el)=>{el.setAttribute('data-where','hotel='+enc(sel()));};
+dash.draw('kpi-title',(el)=>{el.textContent=sel()==='All hotels'?'All four hotels, December to date':sel()+', December to date';});
+dash.draw('lede-name',(el)=>{el.textContent=sel()==='All hotels'?'Across the four hotels':sel();});
+for(const f of ['occ_pct','adr','revpar','trevpar','total_rev','room_rev']){
+  dash.draw('t-'+f,(el)=>{where(el);const d=dash.data('hotel_kpis');if(d.status==='loading')return;el.classList.remove('dash-skeleton');const r=cur();el.textContent=r?FMT[f](r[f]):'—';});
+}
+const tone=(el,v)=>{el.classList.remove('rk-good','rk-bad','rk-flat');if(v!=null)el.classList.add(Math.abs(v)<0.5?'rk-flat':v>0?'rk-good':'rk-bad');};
+for(const f of ['occ_pct','adr','revpar','trevpar']){
+  const base=f==='occ_pct'?'occ':f;
+  dash.draw('c-'+f,(el)=>{where(el);const r=cur();const v=r?r[base+'_vs_nov']:null;tone(el,v);el.textContent=v==null?'—':(f==='occ_pct'?F.pts(v):F.chg(v))+' vs Nov';});
+  dash.draw('l-'+f,(el)=>{where(el);const r=cur();const v=r?r[base+'_vs_ly']:null;tone(el,v);el.textContent=v==null?'No last-year figure':(f==='occ_pct'?F.pts(v):F.chg(v))+' vs last year';});
+}
+dash.draw('lede-revpar',(el)=>{where(el);const r=cur();el.textContent=r?F.gbp(r.revpar):'—';});
+dash.draw('lede-occ',(el)=>{where(el);const r=cur();el.textContent=r?F.pct(r.occ_pct):'—';});
+dash.draw('lede-adr',(el)=>{where(el);const r=cur();el.textContent=r?F.gbp(r.adr):'—';});
+dash.draw('lede-dir',(el)=>{const r=cur();if(!r||r.revpar_vs_nov==null){el.textContent='—';return;}const c=r.revpar_vs_nov;el.textContent=Math.abs(c)<0.5?'level':(c>0?'up ':'down ')+d3.format('.1f')(Math.abs(c))+'%';});
+
+dash.draw('hotel-rows',(tb)=>{
+  const d=dash.data('hotel_kpis');tb.replaceChildren();
+  if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=11;td.className='rk-err';td.textContent='The hotel figures did not load.';return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  for(const r of d.data){const tr=tb.insertRow();if(r.hotel==='All hotels')tr.className='rk-total';if(r.hotel===sel()&&r.hotel!=='All hotels')tr.className='rk-sel';
+    for(const c of [r.hotel,F.int(r.rooms_sold),F.pct(r.occ_pct),F.gbp(r.adr),F.gbp(r.revpar),F.gbp(r.trevpar),F.gbp0(r.room_rev),r.fb_rev==null?'n/a':F.gbp0(r.fb_rev),F.gbp0(r.total_rev)])tr.insertCell().textContent=c;
+    for(const v of [r.revpar_vs_nov,r.revpar_vs_ly]){const td=tr.insertCell();td.textContent=v==null?'n/a':F.chg(v);tone(td,v);}
+  }
+});
+
+dash.draw('compare-bars',(el)=>{
+  const d=dash.data('hotel_kpis');el.replaceChildren();
+  if(d.status==='error'){const p=document.createElement('p');p.className='rk-err';p.textContent='The comparison did not load.';el.append(p);return;}
+  if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent='—';return;}
+  const m=metric();const rows=d.data.filter((r)=>r.hotel!=='All hotels'&&r[m]!=null).sort((a,b)=>b[m]-a[m]);const all=d.data.find((r)=>r.hotel==='All hotels');
+  const W=el.clientWidth||600,bh=26,gap=8,H=rows.length*(bh+gap)+24;
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label',`${LAB[m]} by hotel, December to date`);
+  const labs=svg.append('g');rows.forEach((r,i)=>labs.append('text').attr('x',0).attr('y',i*(bh+gap)+bh/2+4).text(SHORT[r.hotel]).attr('class','rk-bl'));
+  let lw=0;labs.selectAll('text').each(function(){lw=Math.max(lw,this.getComputedTextLength());});lw=Math.max(lw,90)+12;
+  const vw=80;const x=d3.scaleLinear().domain([0,d3.max(rows,(r)=>r[m])||1]).range([lw,Math.max(lw+40,W-vw)]);
+  rows.forEach((r,i)=>{const y=i*(bh+gap);const on=sel()==='All hotels'||sel()===r.hotel;
+    svg.append('rect').attr('x',lw).attr('y',y).attr('height',bh).attr('width',Math.max(1,x(r[m])-lw)).attr('rx',3).style('fill',dash.colors[HOTELS.indexOf(r.hotel)%dash.colors.length]).style('opacity',on?1:0.3);
+    svg.append('text').attr('x',x(r[m])+6).attr('y',y+bh/2+4).text(FMT[m](r[m])).attr('class','rk-bv');});
+  if(all&&all[m]!=null&&m!=='total_rev'){const ax=x(all[m]);svg.append('line').attr('x1',ax).attr('x2',ax).attr('y1',0).attr('y2',H-20).style('stroke','var(--cds-chart-reference)').attr('stroke-dasharray','4 3');
+    svg.append('text').attr('x',Math.min(ax,W-4)).attr('y',H-6).attr('text-anchor',ax>W-120?'end':'middle').text('All hotels '+FMT[m](all[m])).attr('class','rk-bv rk-muted');}
+});
+
+const legendBtns=()=>document.querySelectorAll('#daily-legend button');
+legendBtns().forEach((b)=>{
+  b.addEventListener('click',()=>{const h=b.dataset.hotel;local.picked.has(h)?local.picked.delete(h):local.picked.add(h);b.setAttribute('aria-pressed',local.picked.has(h));dash.draw('daily-chart');});
+  b.addEventListener('pointerenter',(e)=>{if(e.pointerType==='mouse'){local.hover=b.dataset.hotel;dash.draw('daily-chart');}});
+  b.addEventListener('pointerleave',()=>{if(local.hover){local.hover=null;dash.draw('daily-chart');}});
+  b.addEventListener('focus',()=>{if(b.matches(':focus-visible')){local.hover=b.dataset.hotel;dash.draw('daily-chart');}});
+  b.addEventListener('blur',()=>{if(local.hover){local.hover=null;dash.draw('daily-chart');}});
+});
+dash.draw('daily-chart',(el)=>{
+  const d=dash.data('kpi_daily');el.replaceChildren();
+  if(d.status==='error'){const p=document.createElement('p');p.className='rk-err';p.textContent='The daily figures did not load.';el.append(p);return;}
+  if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent='—';return;}
+  const m=metric(),W=el.clientWidth||600,H=300,M={t:12,r:16,b:28,l:64};
+  const showAll=m!=='total_rev';
+  const series=showAll?[...HOTELS,'All hotels']:HOTELS;
+  const rows=d.data.filter((r)=>r[m]!=null&&series.includes(r.hotel)).map((r)=>({...r,dt:d3.utcParse('%Y-%m-%d')(r.date)}));
+  const x=d3.scaleUtc().domain(d3.extent(rows,(r)=>r.dt)).range([M.l,W-M.r]);
+  const y=d3.scaleLinear().domain([0,(d3.max(rows,(r)=>r[m])||1)*1.08]).nice().range([H-M.b,M.t]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label',`${LAB[m]} by day for each hotel, December 2026`);
+  const yf=m==='occ_pct'?(v)=>v+'%':(v)=>'£'+d3.format(',~s')(v);
+  svg.append('g').attr('transform',`translate(${M.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yf).tickSize(-(W-M.l-M.r))).call((g)=>{g.select('.domain').remove();g.selectAll('line').style('stroke','var(--cds-chart-grid)');});
+  svg.append('g').attr('transform',`translate(0,${H-M.b})`).call(d3.axisBottom(x).ticks(Math.max(2,Math.min(10,Math.floor(W/70)))).tickFormat(d3.utcFormat('%-d %b'))).call((g)=>g.selectAll('line,path').style('stroke','var(--cds-chart-axis)'));
+  const focus=local.hover?new Set([local.hover]):local.picked.size?local.picked:(sel()!=='All hotels'?new Set([sel()]):null);
+  series.forEach((h)=>{const pts=rows.filter((r)=>r.hotel===h).sort((a,b)=>a.dt-b.dt);const i=HOTELS.indexOf(h);const on=!focus||focus.has(h);
+    svg.append('path').datum(pts).attr('fill','none').style('stroke',i<0?'var(--cds-chart-muted)':dash.colors[i%dash.colors.length]).attr('stroke-dasharray',i<0?'5 4':null).attr('stroke-width',focus&&on?3:2).style('opacity',on?1:0.2)
+      .attr('d',d3.line().x((r)=>x(r.dt)).y((r)=>y(r[m])));});
+  const tip=document.createElement('div');tip.className='rk-tip';tip.hidden=true;el.append(tip);
+  const rule=svg.append('line').style('stroke','var(--cds-chart-reference)').attr('y1',M.t).attr('y2',H-M.b).style('opacity',0);
+  const dates=Array.from(new Set(rows.map((r)=>+r.dt))).sort((a,b)=>a-b);
+  svg.append('rect').attr('x',M.l).attr('y',M.t).attr('width',Math.max(0,W-M.l-M.r)).attr('height',H-M.t-M.b).attr('fill','transparent')
+    .on('pointermove',(ev)=>{const [px]=d3.pointer(ev);const t=+x.invert(px);const dd=dates.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);
+      rule.attr('x1',x(dd)).attr('x2',x(dd)).style('opacity',1);
+      tip.replaceChildren();const hd=document.createElement('strong');hd.textContent=d3.utcFormat('%a %-d %b')(new Date(dd))+' · '+LAB[m];tip.append(hd);
+      series.forEach((h)=>{const r=rows.find((q)=>q.hotel===h&&+q.dt===dd);const row=document.createElement('div');const a=document.createElement('span');a.textContent=SHORT[h];const i=HOTELS.indexOf(h);a.style.color=i<0?'var(--color-fg-muted)':dash.colors[i%dash.colors.length];const b=document.createElement('span');b.textContent=r?FMT[m](r[m]):'—';row.append(a,b);tip.append(row);});
+      tip.hidden=false;const sx=x(dd)/W*el.clientWidth;const tw=tip.offsetWidth;tip.style.left=Math.max(0,sx+12+tw>el.clientWidth?sx-tw-12:sx+12)+'px';tip.style.top='10px';})
+    .on('pointerleave',()=>{tip.hidden=true;rule.style('opacity',0);});
+});
+
+const pnlTable=(name,cols,fmts)=>dash.draw(name,(tb)=>{
+  const d=dash.data('pnl');tb.replaceChildren();
+  if(d.status==='error'){const td=tb.insertRow().insertCell();td.colSpan=cols.length;td.className='rk-err';td.textContent='Xero did not load for one or more hotels.';return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  for(const r of d.data){const tr=tb.insertRow();if(r.hotel==='All hotels')tr.className='rk-total';else if(r.hotel===sel())tr.className='rk-sel';
+    cols.forEach((c,i)=>{const td=tr.insertCell();const v=r[c];td.textContent=i===0?v:fmts[i](v);if(c==='nov_net'||c==='dec_est_net'||c==='nov_margin')tone(td,v==null?null:v);});}
+});
+pnlTable('pnl-nov',['hotel','nov_income','nov_reports_gap','nov_cos','nov_payroll','nov_other_overheads','nov_net','nov_margin','nov_payroll_pct','nov_cos_pct'],[null,F.gbp0,F.gbp0,F.gbp0,F.gbp0,F.gbp0,F.gbp0,F.pct,F.pct,F.pct]);
+pnlTable('pnl-dec',['hotel','dec_reports_rev','dec_income','dec_costs','dec_payroll','dec_est_net'],[null,F.gbp0,F.gbp0,F.gbp0,F.gbp0,F.gbp0]);
+dash.draw('pnl-flags',(ul)=>{const d=dash.data('pnl');ul.replaceChildren();if(d.status!=='ok'||!Array.isArray(d.data))return;
+  for(const r of d.data)if(r.note){const li=document.createElement('li');li.textContent=r.note;ul.append(li);}});
+const HK={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
+const err=(tb,n,msg)=>{const td=tb.insertRow().insertCell();td.colSpan=n;td.className='rk-err';td.textContent=msg;};
+dash.draw('cost-rows',(tb)=>{
+  const d=dash.data('cost_compare');tb.replaceChildren();
+  if(d.status==='error'){err(tb,7,'Xero did not load for one or more hotels.');return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  for(const r of d.data){const tr=tb.insertRow();if(r.category==='All costs')tr.className='rk-total';
+    tr.insertCell().textContent=r.category;
+    const vals=Object.keys(HK).map((k)=>r[k]);const pos=vals.filter((v)=>v>0);const hi=pos.length>1?d3.max(pos):null,lo=pos.length>1?d3.min(pos):null;
+    for(const k of Object.keys(HK)){const td=tr.insertCell();td.textContent=F.gbp(r[k]);if(r.category!=='All costs'&&hi!=null&&hi>lo*1.5&&hi-lo>=1){if(r[k]===hi)td.className='rk-bad';}
+      if(sel()===HK[k])td.classList.add('rk-selc');}
+    tr.insertCell().textContent=F.gbp(r.group_avg);tr.insertCell().textContent=F.gbp(r.spread);
+  }
+});
+const supFilter={shared:true};
+document.querySelectorAll('#sup-shared').forEach((el)=>{el.checked=true;el.addEventListener('change',()=>{supFilter.shared=el.checked;dash.draw('sup-rows');});});
+dash.draw('sup-rows',(tb)=>{
+  const d=dash.data('suppliers');tb.replaceChildren();
+  if(d.status==='error'){err(tb,8,'Bills did not load from Xero for one or more hotels.');return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  const key=Object.keys(HK).find((k)=>HK[k]===sel());
+  let rows=d.data.filter((r)=>(!supFilter.shared||r.hotels>=2)&&(!key||r[key]!==0));
+  rows=rows.slice(0,40);
+  if(!rows.length){err(tb,8,'No suppliers match.');tb.querySelector('td').className='rk-sub';return;}
+  for(const r of rows){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.supplier));tr.insertCell().textContent=r.supplier;tr.insertCell().textContent=r.hotels;
+    for(const k of Object.keys(HK)){const td=tr.insertCell();td.textContent=r[k]?F.gbp0(r[k]):'—';if(key===k)td.classList.add('rk-selc');}
+    tr.insertCell().textContent=F.gbp0(r.total);}
+});
+dash.draw('sup-count',(el)=>{const d=dash.data('suppliers');if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent='—';return;}el.textContent=d3.format(',')(d.data.filter((r)=>r.hotels>=2).length);});
+dash.draw('check-rows',(tb)=>{
+  const d=dash.data('bill_checks');tb.replaceChildren();
+  if(d.status==='error'){err(tb,11,'Bills did not load from Xero for one or more hotels.');return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  const rows=d.data.filter((r)=>sel()==='All hotels'||r.hotel===sel()||r.other_hotel===sel());
+  if(!rows.length){err(tb,11,'No matching bills found.');tb.querySelector('td').className='rk-sub';return;}
+  for(const r of rows){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.key));
+    const dt=(v)=>d3.utcFormat('%-d %b')(new Date(v+'T00:00:00Z'));for(const c of [r.check,r.supplier,SHORT[r.hotel]||r.hotel,r.bill_number,dt(r.bill_date),F.gbp(r.total),SHORT[r.other_hotel]||r.other_hotel,r.other_bill_number,dt(r.other_bill_date),F.gbp(r.other_total),r.status==='PAID'?'Paid':'Unpaid'])tr.insertCell().textContent=c;}
+});
+dash.draw('check-count',(el)=>{const d=dash.data('bill_checks');if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent='—';return;}el.textContent=d3.format(',')(d.data.length);});
+const TABS=['overview','pl','supply'];
+const openTab=(t,push)=>{if(!TABS.includes(t))t='overview';
+  document.querySelectorAll('.rk-page').forEach((p)=>{p.hidden=p.id!==t;});
+  document.querySelectorAll('.rk-tabs [data-tab]').forEach((b)=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
+  if(push)dash.setLink(t);};
+document.querySelectorAll('.rk-tabs [data-tab]').forEach((b)=>b.addEventListener('click',()=>openTab(b.dataset.tab,true)));
+{const h=(location.hash||'').slice(1);if(TABS.includes(h))openTab(h,false);else{const el=h&&document.getElementById(h);const pg=el&&el.closest('.rk-page');if(pg)openTab(pg.id,false);}}
+window.addEventListener('beforeprint',()=>{document.querySelectorAll('.rk-page').forEach((p)=>{p.hidden=false;});});
+window.addEventListener('afterprint',()=>{const cur=document.querySelector('.rk-tabs [aria-selected="true"]');openTab(cur?cur.dataset.tab:'overview',false);});
+const plPeriod=()=>{const p=dash.params().period;return p==='Dec to date'?p:'Nov';};
+document.querySelectorAll('#pl-period').forEach((el)=>{el.value=plPeriod();el.addEventListener('change',()=>dash.setParams({period:el.value==='Nov'?null:el.value}));});
+dash.draw('pl-lines',(tb)=>{
+  const d=dash.data('pnl_lines');tb.replaceChildren();
+  if(d.status==='error'){err(tb,6,'Xero did not load for one or more hotels.');return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  const p=plPeriod();const key=Object.keys(HK).find((k)=>HK[k]===sel());
+  for(const r of d.data.filter((x)=>x.period===p)){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.period)+','+encodeURIComponent(r.line));tr.className='rk-l-'+r.kind;
+    tr.insertCell().textContent=r.line;
+    for(const k of [...Object.keys(HK),'total']){const td=tr.insertCell();const v=document.createElement('div');v.textContent=r[k]?F.gbp0(r[k]):'—';td.append(v);
+      if(r.line!=='Sales'&&r[k+'_pct']!=null&&r[k]){const pc=document.createElement('div');pc.className='rk-pc';pc.textContent=d3.format('.1f')(r[k+'_pct'])+'%';td.append(pc);}
+      if(r.line==='Net profit'||r.line==='Gross profit')tone(td,r[k]);if(key===k)td.classList.add('rk-selc');}
+  }
+});
+dash.draw('acc-scope',(el)=>{el.textContent='('+(sel()==='All hotels'?'all hotels':sel())+', '+(plPeriod()==='Nov'?'November':'December to date')+')';});
+dash.draw('acc-rows',(tb)=>{
+  const d=dash.data('pnl_accounts');tb.replaceChildren();
+  if(d.status==='error'){err(tb,6,'Xero did not load for one or more hotels.');return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  const order={'Income':0,'Cost of sales':1,'Overheads':2,'Other income':3};
+  const rows=d.data.filter((r)=>r.period===plPeriod()&&(sel()==='All hotels'||r.hotel===sel())).sort((a,b)=>d3.ascending(a.hotel,b.hotel)||order[a.section]-order[b.section]||d3.descending(a.amount,b.amount));
+  for(const r of rows){const tr=tb.insertRow();tr.setAttribute('data-key',[r.hotel,r.period,r.section,r.account].map(encodeURIComponent).join(','));
+    for(const c of [SHORT[r.hotel],r.section,r.category,r.account,F.gbp(r.amount),r.pct_of_sales==null?'—':F.pct(r.pct_of_sales)])tr.insertCell().textContent=c;}
+});
+dash.draw('sbh-title',(el)=>{el.textContent=sel()==='All hotels'?'Suppliers by hotel':'Suppliers billing '+sel()+' since 1 November';});
+dash.draw('sbh-hint',(el)=>{el.textContent=sel()==='All hotels'?'Pick a hotel in the filter at the top to see all its suppliers. Showing the 30 biggest supplier accounts across the group.':'Every supplier billing this hotel, largest first, with what the same supplier bills the other hotels.';});
+dash.draw('sbh-rows',(tb)=>{
+  const d=dash.data('supplier_hotel');tb.replaceChildren();
+  if(d.status==='error'){err(tb,7,'Bills did not load from Xero for one or more hotels.');return;}
+  if(d.status!=='ok'||!Array.isArray(d.data))return;
+  const rows=sel()==='All hotels'?d.data.slice(0,30):d.data.filter((r)=>r.hotel===sel());
+  for(const r of rows){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.hotel)+','+encodeURIComponent(r.supplier));
+    const name=sel()==='All hotels'?r.supplier+' ('+SHORT[r.hotel]+')':r.supplier;
+    for(const c of [name,F.gbp0(r.spend),F.int(r.bills),F.gbp(r.avg_bill),F.pct(r.share),r.other_hotels||'None',r.other_spend?F.gbp0(r.other_spend):'—'])tr.insertCell().textContent=c;}
+});
+})();
+</script>
+<script>
+dash.draw('es-updated',(el)=>{const d=dash.data('meta');const m=d.status==='ok'&&d.data&&d.data[0];el.textContent=m?new Date(m.updated_at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'—';});
+</script>
+<script src="estee-config.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

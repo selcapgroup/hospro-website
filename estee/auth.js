@@ -1,0 +1,26 @@
+/* Sign-in and data load for hospro.co.uk/estee. Uses the Estee Firebase project set in estee-config.js. */
+(function(){
+  const app=firebase.initializeApp(window.ESTEE_FIREBASE,'estee');
+  const domain=window.ESTEE_LOGIN_DOMAIN||'estee.portal';
+  const auth=app.auth(),db=app.firestore();
+  const $=(id)=>document.getElementById(id);
+  const toEmail=(u)=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+'@'+domain;};
+  $('es-form').addEventListener('submit',async(e)=>{e.preventDefault();$('es-msg').textContent='';
+    try{await auth.signInWithEmailAndPassword(toEmail($('es-user').value),$('es-pass').value);}
+    catch(err){$('es-msg').textContent=err.code==='auth/too-many-requests'?'Too many attempts. Try again in a few minutes.':'That user name or password is not right.';}});
+  $('es-out').addEventListener('click',()=>auth.signOut());
+  auth.onAuthStateChanged(async(user)=>{
+    if(!user){$('es-app').hidden=true;$('es-login').hidden=false;return;}
+    $('es-login').hidden=true;$('es-who').textContent=user.email.replace('@'+domain,'');
+    try{
+      const snap=await db.collection('estee_dashboard').doc('snapshot').get();
+      if(!snap.exists)throw new Error('No data has been published yet.');
+      const data=JSON.parse(snap.data().json);
+      $('es-app').hidden=false;window.esteeLoad(data);
+    }catch(err){
+      $('es-app').hidden=true;$('es-login').hidden=false;
+      $('es-msg').textContent=err.code==='permission-denied'?'Your login does not have access to this dashboard.':String(err.message||err);
+      auth.signOut();
+    }
+  });
+})();
