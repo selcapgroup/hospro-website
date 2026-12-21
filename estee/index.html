@@ -174,6 +174,13 @@ html,body{font-family:var(--font-anthropic-sans)}
 .td-warn{font-size:12px;color:#8a5200;background:#fff4e0;border-radius:6px;padding:6px 8px}
 .td-empty{color:#69736e;font-size:13px;padding:8px 2px}
 @media print{.es-side,.es-bar,#todo{display:none}.es-shell{display:block}}
+
+/* Brandon Hall comparison and key ratios */
+.rk td.rk-bh,.rk th.rk-bh{background:#f0f6f1}
+.rk th.rk-bh{color:var(--es-green-dk)}
+.rk-ratios td:first-child{font-weight:600}
+.rk tr.rk-l-sub td{font-weight:700}
+#bh-months td,#bh-months th{white-space:nowrap}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -203,6 +210,7 @@ html,body{font-family:var(--font-anthropic-sans)}
   <nav class="rk-tabs" role="tablist" aria-orientation="vertical" aria-label="Sections">
     <div class="es-navg" role="presentation">Performance</div>
     <button type="button" role="tab" data-tab="overview" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Overview</button>
+    <button type="button" role="tab" data-tab="brandon" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M2 21h20"/></svg>Brandon Hall vs group</button>
     <button type="button" role="tab" data-tab="pl12" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>12-month P&amp;L</button>
     <button type="button" role="tab" data-tab="pl" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>P&amp;L this month</button>
     <div class="es-navg" role="presentation">Board</div>
@@ -257,6 +265,20 @@ html,body{font-family:var(--font-anthropic-sans)}
     </div>
     <p class="rk-sub">From Xero, December 2025 to November 2026. Percentages are of sales. See the Cost review tab for the detail behind each figure.</p>
   </section>
+  <section id="ratios" class="rk-card" data-embeddable>
+    <div class="rk-row" style="justify-content:space-between;margin:0">
+      <h2 style="margin:0">Key ratios by hotel</h2>
+      <div class="rk-row" style="margin:0"><label class="rk-sub" for="ratio-period">Period</label>
+      <select class="dash-select" id="ratio-period" aria-label="Period for key ratios">
+        <option value="nov">November 2026</option><option value="q">September to November</option><option value="h6">June to November</option><option value="y">12 months, Dec 2025 to Nov 2026</option>
+      </select></div>
+    </div>
+    <p class="rk-sub">From each hotel's Xero, as a percentage of sales unless stated. Brandon Hall is shown for comparison and is not in the group total. Lower is better for every cost line; higher is better for margin.</p>
+    <div class="rk-tw"><table class="rk-ratios" data-source="ratios" data-row-key="key">
+      <thead><tr><th>Measure</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Group (4 hotels)</th><th class="rk-bh">Brandon Hall</th></tr></thead>
+      <tbody data-draw="ratio-rows"></tbody></table></div>
+    <p class="rk-sub" data-draw="ratio-foot">—</p>
+  </section>
 <section id="kpis" data-embeddable>
     <h2 data-draw="kpi-title">—</h2>
     <div class="rk-tiles" data-fetchpriority="high">
@@ -292,6 +314,48 @@ html,body{font-family:var(--font-anthropic-sans)}
     <div class="rk-chart" data-draw="daily-chart" data-source="kpi_daily"></div>
   </section>
 
+    <section id="checks-self" class="rk-card" data-embeddable>
+    <h2>Figure checks</h2>
+    <p class="rk-sub">Each time the page loads it checks that the same figure agrees wherever it appears: Xero sales against the hotels' reports, and the overview, ratios, cost review, fees and Brandon pages against each other.</p>
+    <p data-draw="selfcheck-sum" class="rk-lede">—</p>
+    <ul class="rk-flags" data-draw="selfcheck-list"></ul>
+  </section>
+
+</section>
+
+  <section class="rk-page" id="brandon" hidden>
+  <section id="bh-rooms" class="rk-card" data-embeddable>
+    <div class="rk-row" style="justify-content:space-between;margin:0">
+      <h2 style="margin:0">Brandon Hall against the group: rooms and revenue</h2>
+      <div class="rk-row" style="margin:0"><label class="rk-sub" for="bh-period">Period</label>
+      <select class="dash-select" id="bh-period" aria-label="Period for rooms and revenue">
+        <option value="dec">December to date</option><option value="nov">November 2026</option>
+      </select></div>
+    </div>
+    <p class="rk-sub">The four hotels' figures come from their daily manager reports. Brandon Hall's come from its Guestline (Rezlynx) actual and forecast report. Revenue is net of VAT.</p>
+    <div class="rk-tw"><table data-source="bh_rooms" data-row-key="key">
+      <thead><tr><th>Measure</th><th class="rk-bh">Brandon Hall</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Group (4 hotels)</th></tr></thead>
+      <tbody data-draw="bh-room-rows"></tbody></table></div>
+    <p class="rk-sub" data-draw="bh-room-foot">—</p>
+  </section>
+  <section id="bh-pl" class="rk-card" data-embeddable>
+    <div class="rk-row" style="justify-content:space-between;margin:0">
+      <h2 style="margin:0">Brandon Hall against the group: P&amp;L</h2>
+      <div class="rk-row" style="margin:0"><label class="rk-sub" for="bh-pl-period">Period</label>
+      <select class="dash-select" id="bh-pl-period" aria-label="Period for the P&amp;L comparison">
+        <option value="nov">November 2026</option><option value="q">September to November</option><option value="h6">June to November</option>
+      </select></div>
+    </div>
+    <p class="rk-sub">From Xero. The group column is the four hotels added together, and its percentages are of the four hotels' sales. Brandon Hall's set-up and refurbishment costs are shown on their own line, so its running costs compare fairly.</p>
+    <div class="rk-tw"><table data-source="bh_pl" data-row-key="line">
+      <thead><tr><th>Line</th><th class="rk-bh">Brandon Hall</th><th class="rk-bh">% of sales</th><th>Group (4 hotels)</th><th>% of sales</th><th>Brandon against the group</th><th>Lowest hotel</th></tr></thead>
+      <tbody data-draw="bh-pl-rows"></tbody></table></div>
+  </section>
+  <section id="bh-months" class="rk-card" data-embeddable>
+    <h2>Brandon Hall month by month</h2>
+    <p class="rk-sub">Brandon Hall's Xero, December 2025 to November 2026. Before the summer most income was "Other revenue" and "Trust sales", and set-up costs were high, so the early months are not a trading comparison.</p>
+    <div class="rk-tw"><table class="rk-mtab"><thead data-draw="bhm-head"></thead><tbody data-draw="bhm-rows"></tbody></table></div>
+  </section>
   </section>
 
   <section class="rk-page" id="actions" hidden>
@@ -299,19 +363,7 @@ html,body{font-family:var(--font-anthropic-sans)}
   <section id="board" class="rk-card rk-board" data-embeddable>
     <h2>Board review: findings from the accounts</h2>
     <p class="rk-sub">A review of 12 months of Xero P&amp;L (December 2025 to November 2026) and every bill since 1 November, as at 21 December 2026. Figures are net of VAT. These are questions to put to the accounts team, not conclusions.</p>
-    <ol class="rk-find">
-      <li><b>St Helens' loan repayments are charged to the P&amp;L: £172,341 in 12 months.</b> The account "Loan Repayment 56189718" takes about £14,500 a month. Repaying a loan's capital is not a cost; only the interest is. If this is mostly capital, St Helens' profit is understated by up to £172k (5.9% of its sales). Loan interest also sits in sales. <i>Ask: split capital and interest and move the capital to the balance sheet.</i></li>
-      <li><b>Business rates and insurance are posted in lumps, not spread across the year.</b> Dumfries took all £110,786 of rates in March. Darlington's £80,894 fell in February, March and April. Sheffield's £36,104 fell in May. Insurance is posted the same way. Monthly profit swings by tens of thousands as a result. St Helens shows only £5,973 of rates for the whole year. <i>Ask: prepay and spread rates and insurance monthly, and confirm St Helens' rates are fully posted.</i></li>
-      <li><b>HMRC interest and penalties recur at every hotel.</b> Darlington, Dumfries and Sheffield each paid identical VAT interest in February (£1,152.75), May (about £720) and August (about £754), plus £375 penalties in May. Sheffield also paid a £1,547 penalty in April. St Helens had £5,577 of interest on overdue tax (net of a £7,489 credit in January). That is about £16,000 in 12 months before the credit. <i>Ask: why VAT and PAYE are paid late each quarter.</i></li>
-      <li><b>Management fees total £202,000 a year, plus about £47,000 of other group charges.</b> Estee Management charges each hotel the same flat fee. It rose from £4,000 to £4,500 a month in July (£24,000 a year more across the group). That is 1.7% of St Helens' sales but 2.9% of Darlington's. On top of this, each hotel pays £583.33 a month in accounting and sales charges to Estee Hotels (Lambert) or Mercure Thame Lambert, and staff costs were recharged between companies in January to May. <i>Ask: the agreement behind each charge, and whether a flat fee suits hotels of different sizes.</i></li>
-      <li><b>December's management fees are part-paid in uneven amounts.</b> The four December invoices of £5,400 each still show £4,400, £1,900, £1,400 and £3,600 owed. <i>Ask: why the part-payments, and whether they are netted against other balances.</i></li>
-      <li><b>"VAT Adjst" bills of £387.26 at each hotel, total £1,549.</b> These came from Estee Hotels (Lambert) and Mercure Thame Lambert on 3 December. They show no VAT and are unpaid. <i>Ask: for the VAT workings before paying.</i></li>
-      <li><b>October's accounting recharges move money between the hotels.</b> Darlington, Dumfries and Sheffield were charged £5,313.75 more than usual in October. Exactly that amount was booked as income at St Helens (£4,184.58) and Dumfries (£1,129.17). It nets to nil across the group but changes each hotel's profit. <i>Ask: the basis for the recharge.</i></li>
-      <li><b>Brand and distribution costs run at 11.6% to 16.4% of sales.</b> Darlington is highest at 16.4%, mostly sales and marketing at 8.6% of sales against about 5% elsewhere (IHG charges). Sheffield's commission is 5.3% of sales against 2.6% to 3.6% elsewhere, and Booking.com billed Sheffield £19,839 in November and December against £4,626 at Darlington. <i>Ask: check IHG's marketing and loyalty charges at Darlington, and push Sheffield towards direct bookings.</i></li>
-      <li><b>Repairs and maintenance cost £481,000 in 12 months.</b> St Helens spent £204,000 (7.0% of sales), including £66,853 in March. Dumfries has risen to £12,000–15,000 a month since September, against about £5,000 before. The same contractors work across the hotels: A&amp;P Maintenance (three bills of £510 at each hotel since November), Express Electrical, Nomad Electrical, AEON Engineering, GSD Property Maintenance and E Godfrey. <i>Ask: a jobs list for Dumfries, and one group rate for shared contractors.</i></li>
-      <li><b>Unusual suppliers to confirm.</b> Star Hospitality Service bills each hotel £1,000 a month with no VAT. E Godfrey's invoice INV-2026-003 is posted at three hotels (£1,500, £1,975 and £1,500, no VAT). <i>Ask: what the services are, whether VAT should apply, and that the three amounts make up one invoice.</i></li>
-      <li><b>Sales posted in the wrong month.</b> Dumfries' November sales of £203,989 are in December in Xero, and its November report shows £203,989. <i>Ask: move the journal to 30 November.</i></li>
-    </ol>
+    <ol class="rk-find" id="x-board"><li class="rk-sub">Loading…</li></ol>
   </section>
   <section id="act-summary" class="rk-card rk-hero" data-embeddable>
     <h2>Management Group actions</h2>
@@ -505,6 +557,13 @@ html,body{font-family:var(--font-anthropic-sans)}
   </section>
 
   <section class="rk-page" id="supply" hidden>
+  <section id="sup-cats" class="rk-card" data-embeddable>
+    <h2>Spend by cost type: 12 months and November</h2>
+    <p class="rk-sub">Every cost account in Xero, grouped the same way at each hotel, December 2025 to November 2026, net of VAT. November is the latest complete month. The supplier tables below use bills since 1 November.</p>
+    <div class="rk-tw"><table data-source="pl12_groups" data-row-key="group">
+      <thead><tr><th>Cost type</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Group, 12 months</th><th>Group, November</th><th>Group, typical month</th><th>% of sales, 12 months</th></tr></thead>
+      <tbody data-draw="supcat-rows"></tbody></table></div>
+  </section>
 <section id="sup-hotel" class="rk-card" data-embeddable>
     <h2 data-draw="sbh-title">—</h2>
     <p class="rk-sub" data-draw="sbh-hint">—</p>
@@ -564,7 +623,7 @@ html,body{font-family:var(--font-anthropic-sans)}
   </section>
   <section id="fee-months" class="rk-card" data-embeddable>
     <h2>Group charges month by month</h2>
-    <p class="rk-sub">The management fee went from £4,000 to £4,500 a month per hotel in July 2026. Accounting and sales charges of £583.33 a month started in May.</p>
+    <p class="rk-sub" id="x-feesub"></p>
     <div class="rk-tw"><table class="rk-mtab" data-source="pl12_rows" data-row-key="hotel,account">
       <thead data-draw="feem-head"></thead><tbody data-draw="feem-rows"></tbody></table></div>
   </section>
@@ -583,12 +642,7 @@ html,body{font-family:var(--font-anthropic-sans)}
     <div class="rk-tw"><table data-source="balance_sheet" data-row-key="hotel">
       <thead><tr><th>Hotel</th><th>Cash</th><th>Total assets</th><th>Due within a year</th><th>Due after a year</th><th>Total liabilities</th><th>Net worth</th><th>Working capital</th></tr></thead>
       <tbody data-draw="bs-rows"></tbody></table></div>
-    <ul class="rk-flags">
-      <li>St Helens owes £5.63m due after more than a year, most likely the loan behind "Loan Repayment 56189718".</li>
-      <li>Darlington, Dumfries and Sheffield show negative balances due after a year (about −£284k to −£337k each). A liability shouldn't be negative, so something may have been posted to the wrong account. Ask the accountants to explain it.</li>
-      <li>Darlington, Dumfries and Sheffield owe £3.2m to £6.0m due within a year, far more than their cash. This is probably money owed to group companies. Ask for the split.</li>
-      <li>Darlington's net worth is −£2.78m.</li>
-    </ul>
+    <ul class="rk-flags" id="x-bsflags"></ul>
   </section>
   <section id="loan-months" class="rk-card" data-embeddable>
     <h2>Loan payments, interest and finance costs, month by month</h2>
@@ -600,7 +654,7 @@ html,body{font-family:var(--font-anthropic-sans)}
     </div>
     <div class="rk-tw" style="margin-top:12px"><table class="rk-mtab" data-source="pl12_rows" data-row-key="hotel,account">
       <thead data-draw="lnm-head"></thead><tbody data-draw="lnm-rows"></tbody></table></div>
-    <p class="rk-sub">St Helens' repayments are irregular: £6,446 in December 2025, £23,239 in January, then £14,078 or £14,547 a month. If this is a capital-and-interest loan, only the interest belongs in the P&amp;L.</p>
+    <p class="rk-sub" id="x-lnmnote"></p>
   </section>
   <section id="loan-bills" class="rk-card" data-embeddable>
     <h2>Finance and leasing bills since 1 November</h2>
@@ -633,7 +687,7 @@ html,body{font-family:var(--font-anthropic-sans)}
       <li>Occupancy is rooms sold divided by total rooms in the hotel. ADR is room revenue divided by rooms sold. RevPAR is room revenue divided by total rooms. TRevPAR is total revenue (rooms, food and drink, and other) divided by total rooms. Each matches the figures printed on the hotels' own reports.</li>
       <li>Each morning's email reports the previous day, so the 21 December emails give the position to 20 December.</li>
       <li>Two days are worked out from month-to-date totals rather than read directly. Holiday Inn Darlington's report for 10 December never arrived, and Mercure Sheffield Parkway's report for 18 December has no revenue lines. The month-to-date totals still agree exactly.</li>
-      <li>November sales in Xero match the November report totals to the penny for Darlington, Sheffield and St Helens. Dumfries' November sales of £203,989 are posted in December in Xero, so they are treated as November here. That is flagged in the P&amp;L section and should be moved in Xero.</li>
+      <li id="x-note-sales">The hotels' monthly sales in Xero are checked against their November report totals.</li>
       <li>Wages and staff costs are Xero accounts named for gross wages, employer's National Insurance, pensions, statutory pay and casual wages.</li>
       <li>Costs are grouped by account name, because each hotel names its Xero accounts a little differently. Anything that fits no group is in "Other costs".</li>
       <li>The figures are copied from the hotels' daily reports and from Xero once a day. The time of the last copy is shown at the top.</li>
@@ -693,12 +747,12 @@ const xeroLoader={description:'Lists every Xero P&L account with its December-to
   return {columns:['organisation','period','section','account','amount'],rows,meta:[{label:'Organisation',value:String(answer.organisation_name)},{label:'December period',value:answer.current_pnl.period.start_date+' to '+answer.current_pnl.period.end_date},{label:'Basis',value:String(answer.accounting_basis)}]};
 }};
 ['xero_darlington','xero_dumfries','xero_sheffield','xero_sthelens'].forEach((id)=>dash.loader(id,xeroLoader));
-window.rkIsPay=(n)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i.test(n);
+window.rkIsPay=(n)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i.test(n);
 dash.calc('pnl',{inputs:['hotel_periods','xero_darlington','xero_dumfries','xero_sheffield','xero_sthelens'],title:'P&L by hotel',
   description:'Each hotel\'s Xero P&L for November and December to date, set against its report revenue. November sales posted in December are moved back to November.',
   fn:(periods,darlington,dumfries,sheffield,sthelens)=>{
     const X={'Holiday Inn Darlington North':darlington,'Holiday Inn Dumfries':dumfries,'Mercure Sheffield Parkway':sheffield,'St Helens Hotel':sthelens};
-    const isPay=(n)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i.test(n);
+    const isPay=(n)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i.test(n);
     const rep=(h,p)=>{const r=periods.find((q)=>q.hotel===h&&q.period===p);return r?+r.total_rev:null;};
     const out=[];
     for(const h of Object.keys(X)){
@@ -724,7 +778,7 @@ dash.calc('cost_compare',{inputs:['hotel_periods','xero_darlington','xero_dumfri
   fn:(periods,darlington,dumfries,sheffield,sthelens)=>{
     const X={darlington,dumfries,sheffield,sthelens};
     const H={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
-    const cats=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/franchise/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/repair|maint|garden/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|interest/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
+    const cats=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/^(est - )?franchise fee$/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water|light, power|heating|energy|utilit/i],['Rent and rates',/\brent\b|\brates\b/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/^(?!.*software).*(repair|maint|garden|machine)/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|bank fee/i],['Interest, penalties and fines',/interest|penalt|fines/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
     const cat=(n)=>{for(const [c,re] of cats)if(re.test(n))return c;return 'Other costs';};
     const rooms={};for(const k in H){const r=periods.find((q)=>q.hotel===H[k]&&q.period==='Nov 2026 full month');rooms[k]=r?+r.rooms:null;}
     const acc={};
@@ -784,11 +838,11 @@ dash.calc('bill_checks',{inputs:['bills_darlington','bills_dumfries','bills_shef
     return out.sort((a,b)=>d3.descending(a.total,b.total));
   }});
 
-const RK_CATS=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/franchise/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/repair|maint|garden/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|interest/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
+const RK_CATS=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/^(est - )?franchise fee$/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water|light, power|heating|energy|utilit/i],['Rent and rates',/\brent\b|\brates\b/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/^(?!.*software).*(repair|maint|garden|machine)/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|bank fee/i],['Interest, penalties and fines',/interest|penalt|fines/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
 dash.calc('pnl_accounts',{inputs:['xero_darlington','xero_dumfries','xero_sheffield','xero_sthelens'],title:'Every Xero account by hotel',
   description:'Each P&L account for each hotel and period, with the cost group it falls in and its share of that hotel\'s sales. November sales posted in December are moved back to November.',
   fn:(darlington,dumfries,sheffield,sthelens)=>{
-    const cats=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/franchise/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/repair|maint|garden/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|interest/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
+    const cats=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis/i],['Franchise fee',/^(est - )?franchise fee$/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water|light, power|heating|energy|utilit/i],['Rent and rates',/\brent\b|\brates\b/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/^(?!.*software).*(repair|maint|garden|machine)/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone/i],['Card fees',/card|bank charge|bank fee/i],['Interest, penalties and fines',/interest|penalt|fines/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i]];
     const cat=(sec,n)=>{if(sec==='Income'||sec==='Other income')return sec;for(const [c,re] of cats)if(re.test(n))return c;return 'Other costs';};
     const H={'Holiday Inn Darlington North':darlington,'Holiday Inn Dumfries':dumfries,'Mercure Sheffield Parkway':sheffield,'St Helens Hotel':sthelens};
     const out=[];
@@ -995,7 +1049,7 @@ dash.draw('check-rows',(tb)=>{
     const dt=(v)=>d3.utcFormat('%-d %b')(new Date(v+'T00:00:00Z'));for(const c of [r.check,r.supplier,SHORT[r.hotel]||r.hotel,r.bill_number,dt(r.bill_date),F.gbp(r.total),SHORT[r.other_hotel]||r.other_hotel,r.other_bill_number,dt(r.other_bill_date),F.gbp(r.other_total),r.status==='PAID'?'Paid':'Unpaid'])tr.insertCell().textContent=c;}
 });
 dash.draw('check-count',(el)=>{const d=dash.data('bill_checks');if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent='—';return;}el.textContent=d3.format(',')(d.data.length);});
-const TABS=['overview','actions','pl12','costs-review','pl','supply','fees','loans','payables'];
+const TABS=['overview','brandon','actions','pl12','costs-review','pl','supply','fees','loans','payables'];
 const openTab=(t,push)=>{if(!TABS.includes(t))t='overview';
   document.querySelectorAll('.rk-page').forEach((p)=>{p.hidden=p.id!==t;});
   document.querySelectorAll('.rk-tabs [data-tab]').forEach((b)=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
@@ -1048,9 +1102,9 @@ const F=window.rkFmt;
 const HK={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
 const HOTELS=Object.values(HK);
 const SHORT={'Holiday Inn Darlington North':'HI Darlington','Holiday Inn Dumfries':'HI Dumfries','Mercure Sheffield Parkway':'Mercure Sheffield','St Helens Hotel':'St Helens','All hotels':'All hotels'};
-const CATS=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis|sale & marketing/i],['Franchise fee',/franchise/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water|rates/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/repair|maint|garden/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone|mobile/i],['Card fees',/card|bank charge|interest/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i],['Depreciation and year-end',/depreciation|amortisation/i]];
+const CATS=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i],['Management and group charges',/management charge|inter ?company/i],['Commission',/commission/i],['Sales and marketing',/marketing|advertis|sale & marketing/i],['Franchise fee',/^(est - )?franchise fee$/i],['Food',/food/i],['Drinks',/beverage|drink/i],['Utilities',/electric|\bgas\b|water|light, power|heating|energy|utilit/i],['Rent and rates',/\brent\b|\brates\b/i],['Laundry and linen',/laundry|linen|towel/i],['Repairs, maintenance and gardens',/^(?!.*software).*(repair|maint|garden|machine)/i],['Cleaning',/clean/i],['IT, phones and internet',/computer|software|\bit\b|internet|telephone|mobile/i],['Card fees',/card|bank charge|bank fee/i],['Interest, penalties and fines',/interest|penalt|fines/i],['Insurance',/insurance/i],['Entertainment and events',/music|entertain|event|deco/i],['Loan repayments',/loan/i],['Depreciation and one-off adjustments',/depreciation|amortisation|^(est - )?franchise fees - franchise fee$/i]];
 const group=(s,a)=>{if(s==='I')return 'Sales';if(s==='O')return 'Other income';for(const [c,re] of CATS)if(re.test(a))return c;return 'Other costs';};
-const isPay=(a)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance/i.test(a);
+const isPay=(a)=>/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i.test(a);
 const mLab=(ym)=>d3.utcFormat('%b %y')(new Date(ym+'-01T00:00:00Z'));
 const mLong=(ym)=>d3.utcFormat('%B %Y')(new Date(ym+'-01T00:00:00Z'));
 
@@ -1232,8 +1286,8 @@ const BRAND={'Holiday Inn Darlington North':'IHG','Holiday Inn Dumfries':'IHG','
 const sel=()=>{const h=dash.params().hotel;return HOTELS.includes(h)?h:'All hotels';};
 const msg=(tb,n,t,cls)=>{const td=tb.insertRow().insertCell();td.colSpan=n;td.className=cls||'rk-err';td.textContent=t;};
 const sum=(a)=>a.reduce((x,y)=>x+y,0);
-const RE={maint:/repair|maint|garden|machine/i,mgmt:/management charge/i,acct:/accounting & sales charges/i,staff:/staff cost -\s+inter company transfer/i,recv:/inter ?company/i,
-  fr:/^(est - )?franchise fee$/i,mk:/marketing|advertis|promotions/i,cm:/commission/i,card:/card|cardnet/i};
+const RE={maint:/^(?!.*software).*(repair|maint|garden|machine)/i,mgmt:/management charge/i,acct:/accounting & sales charges/i,staff:/staff cost -\s+inter company transfer/i,recv:/inter ?company/i,
+  fr:/^(est - )?franchise fee$/i,mk:/marketing|advertis|promotions/i,cm:/commission/i,card:/card|bank charge|bank fee/i};
 const acc=(rows,h,re,secs)=>rows.filter((r)=>(h==='All hotels'||r.hotel===h)&&secs.includes(r.section)&&re.test(r.account));
 const vals=(rs)=>rs.length?rs[0].values.map((x,i)=>sum(rs.map((r)=>r.values[i]))):[];
 const spark=(v)=>{const W=110,H=26;const s=d3.create('svg').attr('class','rk-spark').attr('width',W).attr('height',H).attr('viewBox',`0 0 ${W} ${H}`);
@@ -1339,13 +1393,9 @@ const TODAY=Date.parse('2026-12-21T00:00:00Z');
 const age=(d)=>Math.round((TODAY-Date.parse(d+'T00:00:00Z'))/864e5);
 
 // Balance sheet at 30 November 2026, from Xero's balance sheet report (totals only).
-const BS=[
- {hotel:'Holiday Inn Darlington North',cash:134681.67,assets:2925296.07,cur:6014144.11,noncur:-311487.19,liab:5702656.92,equity:-2777360.85,wc:-5776860.96},
- {hotel:'Holiday Inn Dumfries',cash:306036.50,assets:3666602.08,cur:3803780.72,noncur:-284556.42,liab:3519224.30,equity:147377.78,wc:-3497452.40},
- {hotel:'Mercure Sheffield Parkway',cash:225813.37,assets:4497548.68,cur:3183691.57,noncur:-336555.37,liab:2847136.20,equity:1650412.48,wc:-2921878.90},
- {hotel:'St Helens Hotel',cash:217521.45,assets:11173058.57,cur:388577.20,noncur:5626282.95,liab:6014860.15,equity:5158198.42,wc:2485969.48}];
-dash.calc('balance_sheet',{inputs:[],title:'Balance sheet at 30 November 2026',description:'Cash, assets, liabilities, net worth and working capital for each hotel from Xero at 30 November 2026.',
-  fn:()=>{const t={hotel:'All hotels'};for(const k of ['cash','assets','cur','noncur','liab','equity','wc'])t[k]=sum(BS.map((r)=>r[k]));return [...BS,t];}});
+
+dash.calc('balance_sheet',{inputs:['balance_sheet_raw'],title:'Balance sheet at 30 November 2026',description:'Cash, assets, liabilities, net worth and working capital for each hotel from Xero at 30 November 2026.',
+  fn:(BS)=>{BS=BS.map((r)=>({...r}));const t={hotel:'All hotels'};for(const k of ['cash','assets','cur','noncur','liab','equity','wc'])t[k]=sum(BS.map((r)=>r[k]));return [...BS,t];}});
 dash.calc('finance_bills',{inputs:BILLS,title:'Finance and leasing bills',description:'Bills since 1 November from lenders and leasing companies.',
   fn:(...B)=>{const out=[];KEYS.forEach((k,i)=>{for(const b of (B[i]||[]))if(/loan|financ|leas|capital|funding|lombard|dll|de lage/i.test(b.supplier))out.push({...b,hotel:HK[k],key:k+'|'+b.bill_id});});return out.sort((a,b)=>d3.ascending(a.bill_date,b.bill_date));}});
 dash.calc('payables',{inputs:BILLS,title:'Unpaid bills by hotel',description:'Unpaid bills dated since 1 November by hotel, split by age, with the largest supplier owed.',
@@ -1356,7 +1406,7 @@ dash.calc('payables_sup',{inputs:BILLS,title:'Suppliers owed',description:'Unpai
   fn:(...B)=>{const g=new Map();KEYS.forEach((k,i)=>{for(const b of (B[i]||[])){if(!(+b.due>0))continue;const key=b.supplier.toLowerCase().replace(/ltd|limited|\W/g,'').slice(0,12);const x=g.get(key)||{supplier:b.supplier,bills:0,oldest:b.bill_date,darlington:0,dumfries:0,sheffield:0,sthelens:0};
       x[k]+=+b.due;x.bills++;if(b.bill_date<x.oldest)x.oldest=b.bill_date;g.set(key,x);}});
     return Array.from(g.values()).map((x)=>({...x,total:x.darlington+x.dumfries+x.sheffield+x.sthelens})).sort((a,b)=>b.total-a.total);}});
-const CP=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance/i,'E'],['Food and drink cost',/food|beverage|drink/i,'C'],['Commission',/commission/i,'C'],['Laundry and linen',/laundry|linen|towel/i,'CE'],['Utilities',/electric|\bgas\b|water/i,'E'],['Cleaning and guest supplies',/clean|toiletr|consumable/i,'CE'],['Repairs and maintenance',/repair|maint|garden|machine/i,'E']];
+const CP=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i,'E'],['Food and drink cost',/food|beverage|drink/i,'C'],['Commission',/commission/i,'C'],['Laundry and linen',/laundry|linen|towel/i,'CE'],['Utilities',/electric|\bgas\b|water|light, power|heating|energy|utilit/i,'E'],['Cleaning and guest supplies',/clean|toiletr|consumable/i,'CE'],['Repairs and maintenance',/^(?!.*software).*(repair|maint|garden|machine)/i,'E']];
 dash.calc('cpor',{inputs:['pl12_rows','hotel_periods'],title:'Cost per occupied room, November',description:'November Xero costs for the main cost lines divided by rooms sold in November.',
   fn:(rows,periods)=>{const sold={};for(const h of HOTELS){const p=periods.find((q)=>q.hotel===h&&q.period==='Nov 2026 full month');sold[h]=p?+p.occ:null;}
     const last=rows.length?rows[0].values.length-1:0;const out=[];
@@ -1478,6 +1528,132 @@ dash.draw('cpor-rows',(tb)=>{const d=rowsOf('cpor');tb.replaceChildren();if(d===
     items.push(it);$('todo-new').value='';filter='open';await store.save(it);draw();});
   document.querySelectorAll('#todo-filter button').forEach((b)=>b.addEventListener('click',()=>{filter=b.dataset.f;draw();}));
   const prev=window.esteeLoad;window.esteeLoad=function(d){const r=prev.apply(this,arguments);init();return r;};
+})();
+</script>
+<script>
+/* Private figures loaded after sign-in, key ratios, Brandon Hall comparison, spend by cost type */
+window.esteeApplyExtras=(ex,data)=>{
+  try{const h=JSON.parse(ex.html||'{}');for(const k in h){const el=document.getElementById(k);if(el)el.innerHTML=h[k];}}catch(e){console.error('extras html',e);}
+  try{if(ex.bs)data.datasets.balance_sheet_raw=JSON.parse(ex.bs);}catch(e){console.error('extras bs',e);}
+  try{if(ex.brandon_stats)data.datasets.brandon_stats=JSON.parse(ex.brandon_stats);}catch(e){console.error('extras stats',e);}
+  if(ex.brandon_tsv){const L=String(ex.brandon_tsv).split('\n');const months=(L[0]||'').split('\t')[1].split(',');
+    data.datasets.brandon_pl=L.slice(1).filter(Boolean).map((l)=>{const v=l.split('\t');return {hotel:v[0],section:v[1],account:v[2],values:String(v[3]||'').split(',').map((x)=>x===''?0:+x),months};});}
+  window.BRANDON_ROOMS=+ex.brandon_rooms||null;
+};
+(function(){
+const F=window.rkFmt;
+const HK={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
+const KEYS=Object.keys(HK),HOTELS=Object.values(HK);
+const SHORT={'Holiday Inn Darlington North':'HI Darlington','Holiday Inn Dumfries':'HI Dumfries','Mercure Sheffield Parkway':'Mercure Sheffield','St Helens Hotel':'St Helens'};
+const msg=(tb,n,t,cls)=>{const td=tb.insertRow().insertCell();td.colSpan=n;td.className=cls||'rk-err';td.textContent=t;};
+const sum=(a)=>a.reduce((x,y)=>x+(+y||0),0);
+const rowsOf=(id)=>{const d=dash.data(id);return d.status==='ok'&&Array.isArray(d.data)?d.data:(d.status==='error'?'error':null);};
+const mLab=(ym)=>d3.utcFormat('%b %y')(new Date(ym+'-01T00:00:00Z'));
+const RANGE={nov:[11],q:[9,10,11],h6:[6,7,8,9,10,11],y:[0,1,2,3,4,5,6,7,8,9,10,11]};
+const RLAB={nov:'November 2026',q:'September to November 2026',h6:'June to November 2026',y:'December 2025 to November 2026'};
+const PAY=/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance|salar/i;
+const CL=[['setup',/set up cost/i],['brand',/^(est - )?franchise fee$|commission|marketing|advertis|promotions|card|bank charge|bank fee/i],['fb',/food|beverage|drink|restaurant cost|bar cost/i],['maint',/^(?!.*software).*(repair|maint|garden|machine)/i],
+  ['util',/electric|\bgas\b|water|light, power|heating|energy|utilit/i],['prop',/\brent\b|\brates\b|insurance/i],['mgmt',/management charge|management fee|accounting & sales charges|staff cost -\s+inter company transfer/i]];
+const klass=(r)=>{if(r.section==='I')return 'sales';if(r.section==='O')return /inter ?company/i.test(r.account)?'recv':'oi';if(r.pay||(r.hotel==='Brandon Hall'&&PAY.test(r.account)))return 'wages';for(const [k,re] of CL)if(re.test(r.account))return k;return 'other';};
+// Totals for one set of rows over a set of month indexes
+const totals=(rows,idx)=>{const t={sales:0,oi:0,recv:0,wages:0,fb:0,brand:0,maint:0,util:0,prop:0,mgmt:0,setup:0,other:0,cos:0,ovh:0};
+  for(const r of rows){const v=sum(idx.map((i)=>r.values[i]));t[klass(r)]+=v;if(r.section==='C')t.cos+=v;if(r.section==='E')t.ovh+=v;}
+  t.oi+=t.recv;t.mgmt-=t.recv;t.net=t.sales-t.cos-t.ovh+t.oi;t.net_x=t.net+t.setup;return t;};
+const ents=(pl,bh)=>{const o={};for(const k of KEYS)o[k]=pl.filter((r)=>r.hotel===HK[k]);o.group=pl;o.brandon=Array.isArray(bh)?bh:[];return o;};
+const bhRows=()=>{const d=dash.data('brandon_pl');return d.status==='ok'&&Array.isArray(d.data)?d.data:null;};
+const per=(t,k)=>t.sales?t[k]/t.sales*100:null;
+
+dash.calc('ratios',{inputs:['pl12_rows','hotel_periods'],title:'Key ratios by hotel',description:'Margin and the main costs as a share of sales for each hotel, the four together and Brandon Hall, for the chosen period.',
+  fn:(pl,hp)=>{const per_=dash.params().rperiod||'nov';const idx=RANGE[per_]||RANGE.nov;const E=ents(pl,bhRows());const T={};for(const k in E)T[k]=totals(E[k],idx);
+    const sold={};for(const k of KEYS){const r=hp.find((x)=>x.hotel===HK[k]&&x.period==='Nov 2026 full month');sold[k]=r?+r.occ:null;}
+    sold.group=KEYS.every((k)=>sold[k])?sum(KEYS.map((k)=>sold[k])):null;
+    const bs=(dash.data('brandon_stats').data||[]).find((x)=>x.period==='Nov 2026 full month');sold.brandon=bs?+bs.occ:null;
+    const L=[['sales','Sales',(t)=>t.sales,'gbp0'],['margin','Net profit margin',(t)=>per(t,'net'),'pct','hi'],['margin_x','Net margin before set-up costs',(t)=>t.sales?t.net_x/t.sales*100:null,'pct','hi'],
+      ['wages','Wages and salaries',(t)=>per(t,'wages'),'pct'],['fb','Food and drink cost',(t)=>per(t,'fb'),'pct'],['brand','Brand fees, commission, marketing and card fees',(t)=>per(t,'brand'),'pct'],
+      ['maint','Repairs and maintenance',(t)=>per(t,'maint'),'pct'],['util','Utilities (power, heat, water)',(t)=>per(t,'util'),'pct'],['prop','Rent, rates and insurance',(t)=>per(t,'prop'),'pct'],
+      ['mgmt','Management and group charges (net)',(t)=>per(t,'mgmt'),'pct'],['wpr','Wages per room sold (November)',(t,k)=>per_==='nov'&&sold[k]?t.wages/sold[k]:null,'gbp']];
+    return L.map(([key,label,fn,fmt,dir])=>{const o={key,label,fmt,dir};for(const k in T)o[k]=fn(T[k],k);return o;});}});
+dash.draw('ratio-rows',(tb)=>{const d=rowsOf('ratios');tb.replaceChildren();if(d==='error'){msg(tb,7,'The ratios did not load.');return;}if(!d)return;
+  for(const r of d){const tr=tb.insertRow();tr.setAttribute('data-key',r.key);const th=tr.insertCell();th.textContent=r.label;
+    if(r.key==='sales'||r.key==='margin')tr.className='rk-l-sub';
+    const vals=KEYS.map((k)=>r[k]).filter((v)=>v!=null);const best=r.dir==='hi'?d3.max(vals):d3.min(vals),worst=r.dir==='hi'?d3.min(vals):d3.max(vals);
+    for(const k of [...KEYS,'group','brandon']){const td=tr.insertCell();const v=r[k];td.textContent=v==null?'—':F[r.fmt](v);
+      if(r.key!=='sales'&&KEYS.includes(k)&&v!=null&&vals.length>1){if(v===best)td.className='rk-good';else if(v===worst)td.className='rk-bad';}
+      if(k==='brandon')td.classList.add('rk-bh');if(k==='group')td.style.fontWeight='600';}}});
+dash.draw('ratio-foot',(el)=>{const p=dash.params().rperiod||'nov';el.textContent=RLAB[p]+'. Green is the best of the four hotels and red the weakest. Wages include employer\'s National Insurance and pensions. Brandon Hall\'s 12-month figures include its months before opening.'+(bhRows()?'':' Brandon Hall\'s figures have not loaded.');});
+
+dash.calc('bh_pl',{inputs:['pl12_rows'],title:'Brandon Hall against the group, P&L',description:'Brandon Hall\'s Xero P&L lines against the four hotels together, in pounds and as a share of sales.',
+  fn:(pl)=>{const bh=bhRows();if(!bh)return [];const p=dash.params().bhpl||'nov';const idx=RANGE[p]||RANGE.nov;const b=totals(bh,idx),g=totals(pl,idx);const H={};for(const k of KEYS)H[k]=totals(pl.filter((r)=>r.hotel===HK[k]),idx);
+    const L=[['Sales','sales'],['Wages and salaries','wages'],['Food and drink cost','fb'],['Brand fees, commission, marketing and card fees','brand'],['Repairs and maintenance','maint'],['Utilities','util'],['Rent, rates and insurance','prop'],['Management and group charges (net)','mgmt'],['Other costs','other'],['Set-up and refurbishment','setup'],['Net profit','net'],['Net profit before set-up costs','net_x']];
+    return L.map(([line,k])=>{const bp=per(b,k),gp=per(g,k);const hs=KEYS.map((h)=>({h,v:per(H[h],k)})).filter((x)=>x.v!=null);const low=k==='sales'||k==='setup'?null:(k==='net'||k==='net_x'?d3.greatest(hs,(x)=>x.v):d3.least(hs,(x)=>x.v));
+      return {line,key:k,brandon:b[k],brandon_pct:k==='sales'?null:bp,group:g[k],group_pct:k==='sales'?null:gp,diff:k==='sales'||bp==null||gp==null?null:bp-gp,best:low?SHORT[HK[low.h]]+' '+F.pct(low.v):'—',up:k==='net'||k==='net_x'};});}});
+dash.draw('bh-pl-rows',(tb)=>{const d=rowsOf('bh_pl');tb.replaceChildren();if(d==='error'){msg(tb,7,'This did not load.');return;}if(!d)return;if(!d.length){msg(tb,7,'Brandon Hall\'s figures have not loaded yet.','rk-sub');return;}
+  for(const r of d){const tr=tb.insertRow();tr.setAttribute('data-key',r.key);if(['sales','net','net_x'].includes(r.key))tr.className='rk-l-sub';tr.insertCell().textContent=r.line;
+    const a=tr.insertCell();a.textContent=F.gbp0(r.brandon);a.classList.add('rk-bh');const b=tr.insertCell();b.textContent=F.pct(r.brandon_pct);b.classList.add('rk-bh');
+    tr.insertCell().textContent=F.gbp0(r.group);tr.insertCell().textContent=F.pct(r.group_pct);
+    const df=tr.insertCell();if(r.diff==null)df.textContent='—';else{const good=r.up?r.diff>=0:r.diff<=0;df.textContent=(r.diff>0?'+':r.diff<0?'−':'')+d3.format('.1f')(Math.abs(r.diff))+' pts';if(Math.abs(r.diff)>=1)df.className=good?'rk-good':'rk-bad';}
+    tr.insertCell().textContent=r.best;}});
+
+dash.calc('bh_rooms',{inputs:['hotel_periods'],title:'Brandon Hall against the group, rooms and revenue',description:'Rooms sold, occupancy, ADR, RevPAR, TRevPAR and revenue for Brandon Hall (Guestline) and the four hotels (daily reports).',
+  fn:(hp)=>{const p=dash.params().bhp||'dec';const per_=p==='nov'?'Nov 2026 full month':'Dec 2026 MTD';const days=p==='nov'?30:20;
+    const st=(dash.data('brandon_stats').data||[]).find((x)=>x.period===per_);const R={};
+    for(const k of KEYS){const r=hp.find((x)=>x.hotel===HK[k]&&x.period===per_);R[k]=r?{avail:+r.rooms,sold:+r.occ,room:+r.room_rev,total:+r.total_rev,fb:r.fb_rev===''?null:+r.fb_rev,other:r.other_rev===''?null:+r.other_rev}:null;}
+    R.group=KEYS.every((k)=>R[k])?{avail:sum(KEYS.map((k)=>R[k].avail)),sold:sum(KEYS.map((k)=>R[k].sold)),room:sum(KEYS.map((k)=>R[k].room)),total:sum(KEYS.map((k)=>R[k].total)),fb:null,other:null}:null;
+    R.brandon=st?{avail:window.BRANDON_ROOMS?window.BRANDON_ROOMS*days:null,sold:+st.occ,room:+st.room_rev,total:+st.total_rev,fb:+st.fb_rev,other:+st.other_rev}:null;
+    const L=[['sold','Rooms sold',(x)=>x.sold,'int'],['occ','Occupancy',(x)=>x.avail?x.sold/x.avail*100:null,'pct'],['adr','ADR (average room rate)',(x)=>x.sold?x.room/x.sold:null,'gbp'],
+      ['revpar','RevPAR',(x)=>x.avail?x.room/x.avail:null,'gbp'],['trevpar','TRevPAR',(x)=>x.avail?x.total/x.avail:null,'gbp'],['tpor','Total revenue per room sold',(x)=>x.sold?x.total/x.sold:null,'gbp'],
+      ['room','Room revenue',(x)=>x.room,'gbp0'],['fb','Food and drink revenue',(x)=>x.fb,'gbp0'],['other','Other revenue',(x)=>x.other,'gbp0'],['total','Total revenue',(x)=>x.total,'gbp0']];
+    return L.map(([key,label,fn,fmt])=>{const o={key,label,fmt};for(const k in R)o[k]=R[k]?fn(R[k]):null;return o;});}});
+dash.draw('bh-room-rows',(tb)=>{const d=rowsOf('bh_rooms');tb.replaceChildren();if(d==='error'){msg(tb,7,'This did not load.');return;}if(!d)return;
+  for(const r of d){const tr=tb.insertRow();tr.setAttribute('data-key',r.key);if(['adr','revpar','total'].includes(r.key))tr.className='rk-l-sub';tr.insertCell().textContent=r.label;
+    for(const k of ['brandon',...KEYS,'group']){const td=tr.insertCell();const v=r[k];td.textContent=v==null?'—':(r.fmt==='int'?d3.format(',')(Math.round(v)):F[r.fmt](v));if(k==='brandon')td.classList.add('rk-bh');if(k==='group')td.style.fontWeight='600';}}});
+dash.draw('bh-room-foot',(el)=>{const p=dash.params().bhp||'dec';const s=p==='nov'?'November 2026, full month.':'1 to 20 December 2026.';
+  el.textContent=s+(window.BRANDON_ROOMS?' Brandon Hall has '+window.BRANDON_ROOMS+' rooms.':' Brandon Hall\'s occupancy, RevPAR and TRevPAR need its number of bedrooms, which hasn\'t been set yet.')+' The Holiday Inns\' reports include food and drink in "other revenue", so it isn\'t split out for them.';});
+
+dash.draw('bhm-head',(th)=>{const d=bhRows();th.replaceChildren();if(!d||!d.length)return;const tr=th.insertRow();for(const t of ['Line',...d[0].months.map(mLab),'12 months']){const c=document.createElement('th');c.textContent=t;tr.append(c);}});
+dash.draw('bhm-rows',(tb)=>{const d=bhRows();tb.replaceChildren();if(!d){msg(tb,14,'Brandon Hall\'s figures have not loaded yet.','rk-sub');return;}
+  const n=d[0].months.length,M=[...Array(n).keys()].map((i)=>totals(d,[i])),Y=totals(d,[...Array(n).keys()]);
+  const acc=(re)=>[...Array(n).keys()].map((i)=>sum(d.filter((r)=>r.section==='I'&&re.test(r.account)).map((r)=>r.values[i])));
+  const L=[['Sales, all income lines',M.map((t)=>t.sales),Y.sales,'sub'],['  Hotel sales',acc(/^sales$/i)],['  Trust sales',acc(/trust/i)],['  Other revenue',acc(/other revenue/i)],
+    ['Wages and salaries',M.map((t)=>t.wages),Y.wages],['Wages % of sales',M.map((t)=>per(t,'wages')),per(Y,'wages'),'pct'],['Set-up and refurbishment',M.map((t)=>t.setup),Y.setup],
+    ['All other costs',M.map((t)=>t.cos+t.ovh-t.wages-t.setup),Y.cos+Y.ovh-Y.wages-Y.setup],['Net profit',M.map((t)=>t.net),Y.net,'sub'],['Net profit before set-up costs',M.map((t)=>t.net_x),Y.net_x,'sub']];
+  for(const [lab,vals,tot,kind] of L){const tr=tb.insertRow();if(kind==='sub')tr.className='rk-l-sub';tr.insertCell().textContent=lab.trim();if(lab.startsWith('  '))tr.cells[0].style.paddingLeft='18px';
+    for(const v of vals){const td=tr.insertCell();td.textContent=kind==='pct'?F.pct(v):(v?F.gbp0(v):'—');if(v<0&&kind!=='pct')td.className='rk-bad';}
+    const t=tr.insertCell();t.textContent=kind==='pct'?F.pct(tot):F.gbp0(tot);t.style.fontWeight='600';}});
+
+dash.draw('supcat-rows',(tb)=>{const d=rowsOf('pl12_groups');tb.replaceChildren();if(d==='error'){msg(tb,9,'The 12-month P&L did not load.');return;}if(!d)return;
+  const m=rowsOf('pl12_months');const sales=Array.isArray(m)?sum(m.filter((r)=>r.hotel==='All hotels').map((r)=>r.sales)):null;
+  const g=d.filter((r)=>r.hotel==='All hotels'&&r.group!=='Depreciation and one-off adjustments').sort((a,b)=>d3.descending(a.total,b.total));
+  for(const r of g){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.group));tr.insertCell().textContent=r.group;
+    for(const k of KEYS){const h=d.find((x)=>x.hotel===HK[k]&&x.group===r.group);tr.insertCell().textContent=h?F.gbp0(h.total):'—';}
+    const t=tr.insertCell();t.textContent=F.gbp0(r.total);t.style.fontWeight='600';tr.insertCell().textContent=F.gbp0(r.nov);tr.insertCell().textContent=F.gbp0(r.avg);tr.insertCell().textContent=sales?F.pct(r.total/sales*100):'—';}});
+
+// Period pickers
+const bind=(id,key,def)=>{const s=document.getElementById(id);if(!s)return;s.value=dash.params()[key]||def;s.addEventListener('change',()=>dash.setParams({[key]:s.value===def?null:s.value}));};
+bind('ratio-period','rperiod','nov');bind('bh-period','bhp','dec');bind('bh-pl-period','bhpl','nov');
+})();
+</script>
+<script>
+/* Self-checks: the same figure must agree on every page */
+(function(){
+const HK={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
+const sum=(a)=>a.reduce((x,y)=>x+(+y||0),0);
+const run=()=>{const D=(id)=>{const d=dash.data(id);return d.status==='ok'?d.data:null;};
+  const m=D('pl12_months'),maint=D('maint_hotels'),brand=D('brand_hotels'),mg=D('mgmt_hotels'),pnl=D('pnl'),kp=D('hotel_kpis'),hp=D('hotel_periods'),grp=D('pl12_groups'),rat=D('ratios'),bh=D('bh_rooms');
+  if(!m||!maint||!brand||!mg||!pnl||!kp||!hp||!grp||!rat)return null;
+  const per=dash.params().rperiod||'nov';const res=[];const t=(name,a,b,tol)=>{res.push({name,ok:a!=null&&b!=null&&Math.abs(a-b)<=tol,a,b});};
+  const rv=(key,k)=>{const r=rat.find((x)=>x.key===key);return r?r[k]:null;};
+  for(const [k,h] of [...Object.entries(HK),['group','All hotels']]){const mm=m.filter((r)=>r.hotel===h);const n=mm[mm.length-1];const S=sum(mm.map((r)=>r.sales));
+    const sh=h==='All hotels'?'Group':h;
+    if(k!=='group'){const rep=hp.find((r)=>r.hotel===h&&r.period==='Nov 2026 full month');t(sh+': November sales, Xero against the manager report',n.sales,rep&&+rep.total_rev,1);}
+    const p=pnl.find((r)=>r.hotel===h);if(p){t(sh+': November net profit, P&L this month against 12-month P&L',p.nov_net,n.net,1);t(sh+': November wages, P&L this month against 12-month P&L',p.nov_payroll,n.wages,1);}
+    if(per==='nov'){t(sh+': November sales on the ratios card',n.sales,rv('sales',k),1);t(sh+': November wages % on the ratios card',n.wages_pct,rv('wages',k),0.05);}
+    if(per==='y'){const mt=maint.find((r)=>r.hotel===h),br=brand.find((r)=>r.hotel===h),mr=mg.find((r)=>r.hotel===h);t(sh+': maintenance % on cost review and ratios',mt.pct,rv('maint',k),0.05);t(sh+': brand % on cost review and ratios',br.pct,rv('brand',k),0.05);t(sh+': group charges % on fees and ratios',mr.pct,rv('mgmt',k),0.05);t(sh+': 12-month wages % on overview and ratios',sum(mm.map((r)=>r.wages))/S*100,rv('wages',k),0.05);}
+    const mt=maint.find((r)=>r.hotel===h),g=grp.find((r)=>r.hotel===h&&r.group==='Repairs, maintenance and gardens');t(sh+': maintenance on cost review and spend by type',mt.total,g&&g.total,1);
+    if(bh&&(dash.params().bhp||'dec')==='dec'){const r=kp.find((x)=>x.hotel===h);for(const [a,b] of [['occ_pct','occ'],['adr','adr'],['revpar','revpar'],['trevpar','trevpar']]){const x=bh.find((y)=>y.key===b);t(sh+': December '+b+' on overview and Brandon page',r[a],x&&x[k],0.005);}}}
+  return res;};
+dash.draw('selfcheck-sum',(el)=>{const r=run();if(!r){el.textContent='Checks run once all the data has loaded.';return;}const bad=r.filter((x)=>!x.ok);el.textContent=bad.length?bad.length+' of '+r.length+' checks disagree. They are listed below.':'All '+r.length+' checks agree.';el.className='rk-lede '+(bad.length?'rk-bad':'rk-good');});
+dash.draw('selfcheck-list',(ul)=>{const r=run();ul.replaceChildren();if(!r)return;for(const x of r.filter((y)=>!y.ok)){const li=document.createElement('li');li.textContent=x.name+': '+(x.a==null?'missing':(+x.a).toFixed(2))+' against '+(x.b==null?'missing':(+x.b).toFixed(2));ul.append(li);}});
 })();
 </script>
 <script>
