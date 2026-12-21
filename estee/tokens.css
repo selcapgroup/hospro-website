@@ -1,10 +1,9 @@
-:root{--color-fg:#1d1f22;--color-fg-muted:#5f6670;--color-bg:#f4f5f7;--color-panel:#ffffff;--color-border-line:#e2e5e9;--color-ok:#1e8a4c;--color-warn:#b26a00;--color-bad:#c0392b;
+:root{color-scheme:light;--color-fg:#000000;--color-fg-muted:#33383f;--color-bg:#f6f8fb;--color-panel:#ffffff;--color-border-line:#e2e5e9;--color-ok:#1e8a4c;--color-warn:#b26a00;--color-bad:#c0392b;
 --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
 --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:17px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
 --cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:28px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-radius:10px;
---cds-chart-grid:#eceef1;--cds-chart-axis:#c9ced4;--cds-chart-reference:#8a929c;--cds-chart-muted:#9aa1a9;--cds-text-secondary:#5f6670;
+--cds-chart-grid:#eceef1;--cds-chart-axis:#c9ced4;--cds-chart-reference:#8a929c;--cds-chart-muted:#9aa1a9;--cds-text-secondary:#33383f;
 --cds-surface-popover:#fff;--cds-border:#dfe3e7;--cds-shadow-popover:0 6px 20px rgba(0,0,0,.12)}
-@media (prefers-color-scheme:dark){:root{--color-fg:#eceef1;--color-fg-muted:#a3aab3;--color-bg:#16181b;--color-panel:#1f2226;--color-border-line:#30343a;--cds-chart-grid:#2b2f34;--cds-chart-axis:#444a51;--cds-text-secondary:#a3aab3;--cds-surface-popover:#262a2f;--cds-border:#3a3f45}}
 html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
 #dash-root{max-width:1280px;margin:0 auto;padding:20px}
 .dash-select{font:inherit;padding:6px 28px 6px 10px;border:1px solid var(--color-border-line);border-radius:8px;background-color:var(--color-panel);color:var(--color-fg)}
@@ -17,3 +16,12 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .es-login input{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid var(--color-border-line);border-radius:8px;background:var(--color-bg);color:var(--color-fg)}
 .es-login button{margin-top:18px;width:100%;font:inherit;padding:10px;border:0;border-radius:8px;background:#1d3f6e;color:#fff;cursor:pointer}
 .es-msg{color:var(--color-bad);font-size:var(--cds-font-size-caption);min-height:1.2em;margin-top:10px}
+
+/* Login page with hotel photo */
+body.es-login-on{background:linear-gradient(160deg,#e9f0f8,#f6f8fb 60%);min-height:100vh;display:flow-root}
+body.es-login-on .es-login{max-width:440px;margin:8vh auto;padding:262px 30px 28px;background:#fff url("login-hotel.jpg") top center/100% 240px no-repeat;border:0;box-shadow:0 18px 50px rgba(13,27,42,.18);overflow:hidden}
+.es-login h1{color:#000}
+.es-login input{background:#fff;color:#000;border-color:#c9ced4}
+.es-bar{background:#1d3f6e;color:#fff;border-bottom:0}
+.es-bar button{color:#fff;border-color:rgba(255,255,255,.6)}
+.rk-card{box-shadow:0 1px 3px rgba(0,0,0,.06)}
