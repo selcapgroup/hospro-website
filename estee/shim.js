@@ -1,7 +1,7 @@
 /* Estee dashboard runtime: serves the snapshot from Firestore to the dashboard code (same API as the Claude version). */
 (function(){
   const S={datasets:{},calcs:{},draws:{},onData:[],params:{},cache:{},ready:false};
-  const pal=['#2f6fb5','#d9822b','#2e9e6b','#9b59b6','#c0392b','#7f8c8d'];
+  const pal=['#1f77d0','#f28e2b','#2ca25f','#d6336c','#7b4fc9','#17a2b8'];
   function compute(id,stack){
     if(id in S.cache)return S.cache[id];
     if(S.datasets[id]){return S.cache[id]={status:'ok',data:S.datasets[id],columns:Object.keys(S.datasets[id][0]||{})};}
