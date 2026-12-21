@@ -181,6 +181,14 @@ html,body{font-family:var(--font-anthropic-sans)}
 .rk-ratios td:first-child{font-weight:600}
 .rk tr.rk-l-sub td{font-weight:700}
 #bh-months td,#bh-months th{white-space:nowrap}
+.rk tr.rk-bhrow td{background:#f0f6f1;font-weight:700}
+.rk tr.rk-bhrow td:first-child{color:var(--es-green-dk)}
+.rk-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 4px;font-size:var(--cds-font-size-caption)}
+.rk-leg span{display:inline-flex;align-items:center;gap:6px}
+.rk-leg i{display:inline-block;width:18px;height:0;border-top:3px solid}
+.rk-tip table{border-collapse:collapse;margin-top:4px}.rk-tip th,.rk-tip td{padding:2px 6px;text-align:right;font-weight:400}.rk-tip th:first-child,.rk-tip td:first-child{text-align:left}
+.rk-tip th{color:var(--color-fg-muted)}.rk-tip .on{font-weight:700;color:var(--color-fg);background:#eef4ee}
+#sup-cats td:first-child,#bh-cmp td:first-child{min-width:150px;white-space:nowrap}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -338,6 +346,19 @@ html,body{font-family:var(--font-anthropic-sans)}
       <tbody data-draw="bh-room-rows"></tbody></table></div>
     <p class="rk-sub" data-draw="bh-room-foot">—</p>
   </section>
+  <section id="bh-daily" class="rk-card" data-embeddable>
+    <div class="rk-row" style="justify-content:space-between;margin:0">
+      <h2 style="margin:0">Brandon Hall against the group, day by day in December</h2>
+      <div class="rk-row" style="margin:0"><label class="rk-sub" for="bh-day-measure">Line shows</label>
+      <select class="dash-select" id="bh-day-measure" aria-label="Measure for the daily line chart">
+        <option value="occ">Occupancy</option><option value="adr">ADR</option><option value="revpar">RevPAR</option><option value="trevpar">TRevPAR</option><option value="total_rev">Total revenue</option><option value="rooms_sold">Rooms sold</option>
+      </select></div>
+    </div>
+    <p class="rk-sub">Hover over the chart to see every figure for that day: occupancy, ADR, RevPAR, TRevPAR, room revenue, total revenue and rooms sold for Brandon Hall, each hotel and the group. Brandon Hall's days come from its Guestline report (115 rooms); the hotels' from their daily manager reports. Revenue is net of VAT.</p>
+    <div class="rk-leg" data-draw="bhd-legend"></div>
+    <div class="rk-chart" data-draw="bhd-chart" data-source="bh_daily"></div>
+    <p class="rk-sub" data-draw="bhd-foot"></p>
+  </section>
   <section id="bh-pl" class="rk-card" data-embeddable>
     <div class="rk-row" style="justify-content:space-between;margin:0">
       <h2 style="margin:0">Brandon Hall against the group: P&amp;L</h2>
@@ -350,6 +371,21 @@ html,body{font-family:var(--font-anthropic-sans)}
     <div class="rk-tw"><table data-source="bh_pl" data-row-key="line">
       <thead><tr><th>Line</th><th class="rk-bh">Brandon Hall</th><th class="rk-bh">% of sales</th><th>Group (4 hotels)</th><th>% of sales</th><th>Brandon against the group</th><th>Lowest hotel</th></tr></thead>
       <tbody data-draw="bh-pl-rows"></tbody></table></div>
+  </section>
+  <section id="bh-cmp" class="rk-card" data-embeddable>
+    <div class="rk-row" style="justify-content:space-between;margin:0">
+      <h2 style="margin:0">Brandon Hall against the group, month by month</h2>
+      <div class="rk-row" style="margin:0"><label class="rk-sub" for="bh-measure">Measure</label>
+      <select class="dash-select" id="bh-measure" aria-label="Measure for the monthly comparison">
+        <option value="sales">Sales</option><option value="margin_x">Net margin before set-up costs</option><option value="wages">Wages % of sales</option><option value="fb">Food and drink cost % of sales</option>
+        <option value="brand">Brand, commission, marketing and card fees % of sales</option><option value="maint">Repairs and maintenance % of sales</option><option value="util">Utilities % of sales</option><option value="prop">Rent, rates and insurance % of sales</option><option value="mgmt">Management and group charges % of sales</option>
+      </select></div>
+    </div>
+    <p class="rk-sub">From each hotel's Xero, December 2025 to November 2026, using the same rules as the ratios on Overview. Brandon Hall opened over the summer, so compare from June onwards.</p>
+    <div class="rk-leg" data-draw="bhc-legend"></div>
+    <div class="rk-chart" data-draw="bhc-chart" data-source="bh_monthly"></div>
+    <p class="rk-sub">Hover over a month to see sales, margin and the main cost ratios for every hotel. Where Brandon Hall's pre-opening months run off the scale, the line is cut at the edge; the hover shows the real figure.</p>
+    <div class="rk-tw"><table class="rk-mtab"><thead data-draw="bhc-head"></thead><tbody data-draw="bhc-rows"></tbody></table></div>
   </section>
   <section id="bh-months" class="rk-card" data-embeddable>
     <h2>Brandon Hall month by month</h2>
@@ -372,7 +408,6 @@ html,body{font-family:var(--font-anthropic-sans)}
       <div class="rk-tile rk-at rk-at-dup"><div class="rk-lab">Possible duplicate bills</div><div class="rk-big" data-draw="act-n-dup">—</div><div class="rk-chg" data-draw="act-v-dup">—</div></div>
       <div class="rk-tile rk-at rk-at-spend"><div class="rk-lab">Unusual spend, last 3 months</div><div class="rk-big" data-draw="act-n-spend">—</div><div class="rk-chg" data-draw="act-v-spend">—</div></div>
       <div class="rk-tile rk-at rk-at-miss"><div class="rk-lab">Missing or late data</div><div class="rk-big" data-draw="act-n-miss">—</div><div class="rk-chg">Reports, sales and regular bills</div></div>
-      <div class="rk-tile rk-at rk-at-cost"><div class="rk-lab">Costs out of line with the group</div><div class="rk-big" data-draw="act-n-cost">—</div><div class="rk-chg">November, per available room</div></div>
     </div>
   </section>
 
@@ -385,7 +420,6 @@ html,body{font-family:var(--font-anthropic-sans)}
         <option value="Missing data">Missing or late data</option>
         <option value="Unusual spend">Unusual spend</option>
         <option value="Duplicate">Possible duplicate bills</option>
-        <option value="Group comparison">Costs out of line with the group</option>
       </select>
     </div>
     <p class="rk-sub">Largest amounts first. Each line says why it's listed and what to do. Unusual spend compares a month with the same account's typical month (the median) over the last 12 months.</p>
@@ -462,23 +496,15 @@ html,body{font-family:var(--font-anthropic-sans)}
   <section class="rk-page" id="costs-review" hidden>
   <section id="maint" class="rk-card" data-embeddable>
     <h2>Repairs and maintenance by hotel</h2>
-    <p class="rk-sub">Xero accounts for repairs, maintenance, machine maintenance and gardens, December 2025 to November 2026. Per room is per bedroom per year.</p>
+    <p class="rk-sub">Xero accounts for repairs, maintenance, machine maintenance and gardens, December 2025 to November 2026.</p>
     <div class="rk-tw"><table data-source="maint_hotels" data-row-key="hotel">
-      <thead><tr><th>Hotel</th><th>12 months</th><th>% of sales</th><th>Per room</th><th>Typical month</th><th>November</th><th>Last 3 months</th><th>12 months trend</th></tr></thead>
+      <thead><tr><th>Hotel</th><th>12 months</th><th>% of sales</th><th>Typical month</th><th>November</th><th>Last 3 months</th><th>12 months trend</th></tr></thead>
       <tbody data-draw="maint-rows"></tbody></table></div>
     <h3 class="rk-h3">Maintenance contractors since 1 November, and who else they bill</h3>
     <p class="rk-sub">Bills from repair, electrical, plumbing, lift, fire, gardening and similar contractors, net of VAT. Contractors used by more than one hotel are a chance to agree one group rate.</p>
     <div class="rk-tw"><table data-source="maint_suppliers" data-row-key="supplier">
       <thead><tr><th>Contractor</th><th>Hotels</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Total</th><th>Bills</th></tr></thead>
       <tbody data-draw="msup-rows"></tbody></table></div>
-  </section>
-
-  <section id="cpor" class="rk-card" data-embeddable>
-    <h2>Cost per occupied room, November 2026</h2>
-    <p class="rk-sub">November costs from Xero divided by rooms sold in November (from the daily reports), so hotels that sell more rooms compare fairly. Red marks the highest where it is at least 25% above the group average.</p>
-    <div class="rk-tw"><table data-source="cpor" data-row-key="line">
-      <thead><tr><th>Cost</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Group</th></tr></thead>
-      <tbody data-draw="cpor-rows"></tbody></table></div>
   </section>
 
   <section id="brand" class="rk-card" data-embeddable>
@@ -543,26 +569,13 @@ html,body{font-family:var(--font-anthropic-sans)}
     </details>
   </section>
 
-  <section id="costs" class="rk-card" data-embeddable>
-    <h2>Costs per available room, November</h2>
-    <p class="rk-sub">Each hotel's November costs from Xero, grouped by account name and divided by its available room nights, so hotels of different sizes compare fairly. Red marks the highest where it is at least half as much again as the lowest.</p>
-    <div class="rk-tw">
-      <table data-source="cost_compare" data-row-key="category">
-        <thead><tr><th data-field="category">Cost</th><th data-field="darlington">HI Darlington</th><th data-field="dumfries">HI Dumfries</th><th data-field="sheffield">Mercure Sheffield</th><th data-field="sthelens">St Helens</th><th data-field="group_avg">Group average</th><th data-field="spread">Gap, highest to lowest</th></tr></thead>
-        <tbody data-draw="cost-rows"></tbody>
-      </table>
-    </div>
-  </section>
-
   </section>
 
   <section class="rk-page" id="supply" hidden>
   <section id="sup-cats" class="rk-card" data-embeddable>
-    <h2>Spend by cost type: 12 months and November</h2>
-    <p class="rk-sub">Every cost account in Xero, grouped the same way at each hotel, December 2025 to November 2026, net of VAT. November is the latest complete month. The supplier tables below use bills since 1 November.</p>
-    <div class="rk-tw"><table data-source="pl12_groups" data-row-key="group">
-      <thead><tr><th>Cost type</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Group, 12 months</th><th>Group, November</th><th>Group, typical month</th><th>% of sales, 12 months</th></tr></thead>
-      <tbody data-draw="supcat-rows"></tbody></table></div>
+    <h2 data-draw="supcat-title">Spend by cost type, month by month</h2>
+    <p class="rk-sub">Every cost account in Xero, grouped the same way at each hotel, December 2025 to November 2026, net of VAT. Use the hotel filter at the top to see one hotel. The supplier tables below use bills since 1 November.</p>
+    <div class="rk-tw"><table class="rk-mtab" data-source="pl12_groups" data-row-key="group"><thead data-draw="supcat-head"></thead><tbody data-draw="supcat-rows"></tbody></table></div>
   </section>
 <section id="sup-hotel" class="rk-card" data-embeddable>
     <h2 data-draw="sbh-title">—</h2>
@@ -987,7 +1000,7 @@ dash.draw('daily-chart',(el)=>{
   series.forEach((h)=>{const pts=rows.filter((r)=>r.hotel===h).sort((a,b)=>a.dt-b.dt);const i=HOTELS.indexOf(h);const on=!focus||focus.has(h);
     svg.append('path').datum(pts).attr('fill','none').style('stroke',i<0?'var(--cds-chart-muted)':dash.colors[i%dash.colors.length]).attr('stroke-dasharray',i<0?'5 4':null).attr('stroke-width',focus&&on?3:2).style('opacity',on?1:0.2)
       .attr('d',d3.line().x((r)=>x(r.dt)).y((r)=>y(r[m])));});
-  const tip=document.createElement('div');tip.className='rk-tip';tip.hidden=true;el.append(tip);
+  const tip=document.createElement('div');tip.className='rk-tip';tip.style.display='none';el.append(tip);
   const rule=svg.append('line').style('stroke','var(--cds-chart-reference)').attr('y1',M.t).attr('y2',H-M.b).style('opacity',0);
   const dates=Array.from(new Set(rows.map((r)=>+r.dt))).sort((a,b)=>a-b);
   svg.append('rect').attr('x',M.l).attr('y',M.t).attr('width',Math.max(0,W-M.l-M.r)).attr('height',H-M.t-M.b).attr('fill','transparent')
@@ -995,8 +1008,8 @@ dash.draw('daily-chart',(el)=>{
       rule.attr('x1',x(dd)).attr('x2',x(dd)).style('opacity',1);
       tip.replaceChildren();const hd=document.createElement('strong');hd.textContent=d3.utcFormat('%a %-d %b')(new Date(dd))+' · '+LAB[m];tip.append(hd);
       series.forEach((h)=>{const r=rows.find((q)=>q.hotel===h&&+q.dt===dd);const row=document.createElement('div');const a=document.createElement('span');a.textContent=SHORT[h];const i=HOTELS.indexOf(h);a.style.color=i<0?'var(--color-fg-muted)':dash.colors[i%dash.colors.length];const b=document.createElement('span');b.textContent=r?FMT[m](r[m]):'—';row.append(a,b);tip.append(row);});
-      tip.hidden=false;const sx=x(dd)/W*el.clientWidth;const tw=tip.offsetWidth;tip.style.left=Math.max(0,sx+12+tw>el.clientWidth?sx-tw-12:sx+12)+'px';tip.style.top='10px';})
-    .on('pointerleave',()=>{tip.hidden=true;rule.style('opacity',0);});
+      tip.style.display='';const sx=x(dd)/W*el.clientWidth;const tw=tip.offsetWidth;tip.style.left=Math.max(0,sx+12+tw>el.clientWidth?sx-tw-12:sx+12)+'px';tip.style.top='10px';})
+    .on('pointerleave',()=>{tip.style.display='none';rule.style('opacity',0);});
 });
 
 const pnlTable=(name,cols,fmts)=>dash.draw(name,(tb)=>{
@@ -1131,7 +1144,7 @@ dash.calc('pl12_groups',{inputs:['pl12_rows'],title:'Monthly spend by cost group
 
 const TODO={'Utilities':'Check meter readings and the tariff, and compare the contract rate with the other hotels.','Laundry and linen':'Compare the laundry price per item and volumes with the other hotels.','Commission':'Check the booking channel mix and push direct bookings.','Food':'Check food GP, stock-takes and supplier prices.','Drinks':'Check drinks GP, stock-takes and supplier prices.','Repairs, maintenance and gardens':'Review the jobs behind the spend and whether a group contract would be cheaper.','Cleaning':'Compare cleaning supplies and contract prices with the other hotels.','IT, phones and internet':'List the IT and phone contracts at each hotel and look for overlap.','Sales and marketing':'Check what the marketing spend bought and whether it is repeated at other hotels.','Card fees':'Compare card processing rates across the hotels and ask for the group rate.','Wages and staff':'Compare hours and rotas with occupancy.','Insurance':'Check the policy period; it may be an annual premium posted in one month.','Entertainment and events':'Check the event income this cost relates to.'};
 dash.calc('actions',{inputs:['pl12_rows','bill_checks','hotel_daily','pnl','cost_compare','hotel_periods'],title:'Management Group actions',
-  description:'Missing or late data, unusual spend in the last 3 months against each account\'s 12-month median, possible duplicate bills, and costs per room well above the other hotels.',
+  description:'Missing or late data, unusual spend in the last 3 months against each account\'s 12-month median, possible duplicate bills.',
   fn:(rows,checks,daily,pnl,costs,periods)=>{
     const out=[];const months=rows.length?rows[0].months:[];const last=months.length-1;
     // Unusual spend (merged per account over the last 3 months) and missing regular costs
@@ -1168,12 +1181,6 @@ dash.calc('actions',{inputs:['pl12_rows','bill_checks','hotel_daily','pnl','cost
     for(const g of shared.values()){const hs=Array.from(g.hotels);out.push({type:'Duplicate',hotel:g.hotel,others:hs,item:g.supplier+' · same charge at '+hs.length+' hotels',amount:g.amount,excess:g.amount/4,
       why:'Billed the same amount to '+hs.map((h)=>SHORT[h]).join(', ')+' on the same day ('+g.days.size+(g.days.size===1?' date':' dates')+' since 1 November). Usually a cost split between hotels.',
       todo:'Confirm the split is agreed and each hotel is charged once. A single group contract may be cheaper.'});}
-    // Costs per room out of line with the group
-    const rooms={};for(const k in HK){const p=periods.find((q)=>q.hotel===HK[k]&&q.period==='Nov 2026 full month');rooms[k]=p?+p.rooms:null;}
-    for(const c of costs){if(c.category==='All costs'||c.category==='Other costs'||c.category==='Loan repayments')continue;const ks=Object.keys(HK);const vals=ks.map((k)=>c[k]);const pos=vals.filter((x)=>x>0);if(pos.length<2)continue;
-      const hi=d3.max(pos),lo=d3.min(pos);const k=ks[vals.indexOf(hi)];const others=ks.filter((x)=>x!==k).map((x)=>c[x]);const oavg=d3.mean(others);
-      if(hi>=lo*1.5&&hi-oavg>=1&&rooms[k]){const extra=(hi-oavg)*rooms[k];if(extra<500)continue;
-        out.push({type:'Group comparison',hotel:HK[k],item:c.category+' · November',amount:extra,excess:extra,why:F.gbp(hi)+' per available room against '+F.gbp(oavg)+' at the other hotels. About '+F.gbp0(extra)+' more in the month.',todo:TODO[c.category]||'Compare the bills behind this with the other hotels.'});}}
     out.forEach((r,i)=>{r.key=r.type+'|'+r.hotel+'|'+r.item+'|'+i;});
     return out.sort((a,b)=>d3.descending(a.excess,b.excess));}});
 
@@ -1237,14 +1244,14 @@ dash.draw('pl12-chart',(el)=>{
   series.forEach((h)=>{const pts=rows.filter((r)=>r.hotel===h);const i=HOTELS.indexOf(h);const on=!focus||focus===h;const col=i<0?'var(--cds-chart-muted)':dash.colors[i%dash.colors.length];
     svg.append('path').datum(pts).attr('fill','none').style('stroke',col).attr('stroke-dasharray',i<0?'5 4':null).attr('stroke-width',focus===h?3.5:2.2).style('opacity',on?1:0.18).attr('d',d3.line().x((r)=>x(r.ym)).y((r)=>y(r[m])));
     svg.append('g').selectAll('circle').data(pts).join('circle').attr('cx',(r)=>x(r.ym)).attr('cy',(r)=>y(r[m])).attr('r',3).style('fill',col).style('opacity',on?1:0.18);});
-  const tip=document.createElement('div');tip.className='rk-tip';tip.hidden=true;el.append(tip);
+  const tip=document.createElement('div');tip.className='rk-tip';tip.style.display='none';el.append(tip);
   const rule=svg.append('line').style('stroke','var(--cds-chart-reference)').attr('y1',M.t).attr('y2',H-M.b).style('opacity',0);
   svg.append('rect').attr('x',M.l).attr('y',M.t).attr('width',Math.max(0,W-M.l-M.r)).attr('height',H-M.t-M.b).attr('fill','transparent')
     .on('pointermove',(ev)=>{const [px]=d3.pointer(ev);const ym=months.reduce((a,b)=>Math.abs(x(b)-px)<Math.abs(x(a)-px)?b:a);rule.attr('x1',x(ym)).attr('x2',x(ym)).style('opacity',1);
       tip.replaceChildren();const hd=document.createElement('strong');hd.textContent=mLong(ym)+' · '+lab;tip.append(hd);
       series.forEach((h)=>{const r=rows.find((q)=>q.hotel===h&&q.ym===ym);const row=document.createElement('div');const a=document.createElement('span');a.textContent=SHORT[h];const i=HOTELS.indexOf(h);a.style.color=i<0?'var(--color-fg-muted)':dash.colors[i];const b=document.createElement('span');b.textContent=r?fmt(r[m]):'—';row.append(a,b);tip.append(row);});
-      tip.hidden=false;const sx=x(ym)/W*el.clientWidth;const tw=tip.offsetWidth;tip.style.left=Math.max(0,sx+12+tw>el.clientWidth?sx-tw-12:sx+12)+'px';tip.style.top='10px';})
-    .on('pointerleave',()=>{tip.hidden=true;rule.style('opacity',0);});
+      tip.style.display='';const sx=x(ym)/W*el.clientWidth;const tw=tip.offsetWidth;tip.style.left=Math.max(0,sx+12+tw>el.clientWidth?sx-tw-12:sx+12)+'px';tip.style.top='10px';})
+    .on('pointerleave',()=>{tip.style.display='none';rule.style('opacity',0);});
 });
 const head=(th,months,extra)=>{th.replaceChildren();const tr=th.insertRow();const c0=document.createElement('th');c0.textContent='';tr.append(c0);for(const ym of months){const c=document.createElement('th');c.textContent=mLab(ym);tr.append(c);}for(const e of extra){const c=document.createElement('th');c.textContent=e;tr.append(c);}};
 const monthsOf=()=>{const d=dash.data('pl12_months');return d.status==='ok'&&Array.isArray(d.data)?Array.from(new Set(d.data.map((r)=>r.ym))):[];};
@@ -1348,7 +1355,7 @@ dash.draw('gl-wages-n',(el)=>{const m=m12();el.textContent=m?F.gbp0(m.wages)+' �
 dash.draw('gl-brand',(el)=>{const r=pick('brand_hotels');el.textContent=r?F.pct(r.pct):'—';});
 dash.draw('gl-brand-n',(el)=>{const r=pick('brand_hotels');el.textContent=r?F.gbp0(r.total)+' · commission '+F.gbp0(r.cm):'—';});
 dash.draw('gl-maint',(el)=>{const r=pick('maint_hotels');el.textContent=r?F.gbp0(r.total):'—';});
-dash.draw('gl-maint-n',(el)=>{const r=pick('maint_hotels');el.textContent=r?F.pct(r.pct)+' of sales · '+F.gbp0(r.per_room)+' per room':'—';});
+dash.draw('gl-maint-n',(el)=>{const r=pick('maint_hotels');el.textContent=r?F.pct(r.pct)+' of sales':'—';});
 dash.draw('gl-mgmt',(el)=>{const r=pick('mgmt_hotels');el.textContent=r?F.gbp0(r.net):'—';});
 dash.draw('gl-mgmt-n',(el)=>{const r=pick('mgmt_hotels');el.textContent=r?F.pct(r.pct)+' of sales · fee '+F.gbp0(r.fee):'—';});
 
@@ -1357,7 +1364,7 @@ const rowsOf=(id)=>{const d=dash.data(id);return d.status==='ok'&&Array.isArray(
 const hotelRows=(name,id,n,cells)=>dash.draw(name,(tb)=>{const d=rowsOf(id);tb.replaceChildren();if(d==='error'){msg(tb,n,'This did not load.');return;}if(!d)return;
   for(const r of d){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.hotel));if(r.hotel==='All hotels')tr.className='rk-total';else if(r.hotel===sel())tr.className='rk-sel';
     cells(r).forEach((c)=>{const td=tr.insertCell();if(c instanceof Node)td.append(c);else td.textContent=c;});}});
-hotelRows('maint-rows','maint_hotels',8,(r)=>[SHORT[r.hotel],F.gbp0(r.total),F.pct(r.pct),F.gbp0(r.per_room),F.gbp0(r.typical),F.gbp0(r.nov),F.gbp0(r.last3),spark(r.trend)]);
+hotelRows('maint-rows','maint_hotels',7,(r)=>[SHORT[r.hotel],F.gbp0(r.total),F.pct(r.pct),F.gbp0(r.typical),F.gbp0(r.nov),F.gbp0(r.last3),spark(r.trend)]);
 hotelRows('mgmt-rows','mgmt_hotels',8,(r)=>[SHORT[r.hotel],F.gbp0(r.fee),F.gbp0(r.acct),F.gbp0(r.staff),r.recv?'−'+F.gbp0(r.recv):'—',F.gbp0(r.net),F.pct(r.pct),r.hotel==='All hotels'?F.gbp0(r.now):F.gbp0(r.now)]);
 hotelRows('brand-rows','brand_hotels',9,(r)=>[SHORT[r.hotel],r.brand,F.gbp0(r.fr),F.gbp0(r.mk),F.gbp0(r.cm),F.gbp0(r.card),F.gbp0(r.total),F.pct(r.pct),F.pct(r.nov_pct)]);
 const supRows=(name,id,withHotels)=>dash.draw(name,(tb)=>{const d=rowsOf(id);tb.replaceChildren();const n=withHotels?8:7;if(d==='error'){msg(tb,n,'Bills did not load.');return;}if(!d)return;
@@ -1536,6 +1543,7 @@ window.esteeApplyExtras=(ex,data)=>{
   try{const h=JSON.parse(ex.html||'{}');for(const k in h){const el=document.getElementById(k);if(el)el.innerHTML=h[k];}}catch(e){console.error('extras html',e);}
   try{if(ex.bs)data.datasets.balance_sheet_raw=JSON.parse(ex.bs);}catch(e){console.error('extras bs',e);}
   try{if(ex.brandon_stats)data.datasets.brandon_stats=JSON.parse(ex.brandon_stats);}catch(e){console.error('extras stats',e);}
+  try{if(ex.brandon_daily)data.datasets.brandon_daily=JSON.parse(ex.brandon_daily);}catch(e){console.error('extras daily',e);}
   if(ex.brandon_tsv){const L=String(ex.brandon_tsv).split('\n');const months=(L[0]||'').split('\t')[1].split(',');
     data.datasets.brandon_pl=L.slice(1).filter(Boolean).map((l)=>{const v=l.split('\t');return {hotel:v[0],section:v[1],account:v[2],values:String(v[3]||'').split(',').map((x)=>x===''?0:+x),months};});}
   window.BRANDON_ROOMS=+ex.brandon_rooms||null;
@@ -1571,7 +1579,7 @@ dash.calc('ratios',{inputs:['pl12_rows','hotel_periods'],title:'Key ratios by ho
     const L=[['sales','Sales',(t)=>t.sales,'gbp0'],['margin','Net profit margin',(t)=>per(t,'net'),'pct','hi'],['margin_x','Net margin before set-up costs',(t)=>t.sales?t.net_x/t.sales*100:null,'pct','hi'],
       ['wages','Wages and salaries',(t)=>per(t,'wages'),'pct'],['fb','Food and drink cost',(t)=>per(t,'fb'),'pct'],['brand','Brand fees, commission, marketing and card fees',(t)=>per(t,'brand'),'pct'],
       ['maint','Repairs and maintenance',(t)=>per(t,'maint'),'pct'],['util','Utilities (power, heat, water)',(t)=>per(t,'util'),'pct'],['prop','Rent, rates and insurance',(t)=>per(t,'prop'),'pct'],
-      ['mgmt','Management and group charges (net)',(t)=>per(t,'mgmt'),'pct'],['wpr','Wages per room sold (November)',(t,k)=>per_==='nov'&&sold[k]?t.wages/sold[k]:null,'gbp']];
+      ['mgmt','Management and group charges (net)',(t)=>per(t,'mgmt'),'pct']];
     return L.map(([key,label,fn,fmt,dir])=>{const o={key,label,fmt,dir};for(const k in T)o[k]=fn(T[k],k);return o;});}});
 dash.draw('ratio-rows',(tb)=>{const d=rowsOf('ratios');tb.replaceChildren();if(d==='error'){msg(tb,7,'The ratios did not load.');return;}if(!d)return;
   for(const r of d){const tr=tb.insertRow();tr.setAttribute('data-key',r.key);const th=tr.insertCell();th.textContent=r.label;
@@ -1621,16 +1629,110 @@ dash.draw('bhm-rows',(tb)=>{const d=bhRows();tb.replaceChildren();if(!d){msg(tb,
     for(const v of vals){const td=tr.insertCell();td.textContent=kind==='pct'?F.pct(v):(v?F.gbp0(v):'—');if(v<0&&kind!=='pct')td.className='rk-bad';}
     const t=tr.insertCell();t.textContent=kind==='pct'?F.pct(tot):F.gbp0(tot);t.style.fontWeight='600';}});
 
-dash.draw('supcat-rows',(tb)=>{const d=rowsOf('pl12_groups');tb.replaceChildren();if(d==='error'){msg(tb,9,'The 12-month P&L did not load.');return;}if(!d)return;
-  const m=rowsOf('pl12_months');const sales=Array.isArray(m)?sum(m.filter((r)=>r.hotel==='All hotels').map((r)=>r.sales)):null;
-  const g=d.filter((r)=>r.hotel==='All hotels'&&r.group!=='Depreciation and one-off adjustments').sort((a,b)=>d3.descending(a.total,b.total));
+const selH=()=>{const h=dash.params().hotel;return HOTELS.includes(h)?h:'All hotels';};
+dash.draw('supcat-title',(el)=>{const h=selH();el.textContent='Spend by cost type, month by month'+(h==='All hotels'?', all four hotels':', '+SHORT[h]);});
+dash.draw('supcat-head',(th)=>{const d=rowsOf('pl12_groups');th.replaceChildren();if(!Array.isArray(d)||!d.length)return;const tr=th.insertRow();for(const t of ['Cost type',...d[0].months.map(mLab),'12 months','% of sales']){const c=document.createElement('th');c.textContent=t;tr.append(c);}});
+dash.draw('supcat-rows',(tb)=>{const d=rowsOf('pl12_groups');tb.replaceChildren();if(d==='error'){msg(tb,15,'The 12-month P&L did not load.');return;}if(!d)return;const h=selH();
+  const m=rowsOf('pl12_months');const ms=Array.isArray(m)?m.filter((r)=>r.hotel===h):[];const sales=sum(ms.map((r)=>r.sales));
+  const g=d.filter((r)=>r.hotel===h&&r.group!=='Depreciation and one-off adjustments').sort((a,b)=>d3.descending(a.total,b.total));
   for(const r of g){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.group));tr.insertCell().textContent=r.group;
-    for(const k of KEYS){const h=d.find((x)=>x.hotel===HK[k]&&x.group===r.group);tr.insertCell().textContent=h?F.gbp0(h.total):'—';}
-    const t=tr.insertCell();t.textContent=F.gbp0(r.total);t.style.fontWeight='600';tr.insertCell().textContent=F.gbp0(r.nov);tr.insertCell().textContent=F.gbp0(r.avg);tr.insertCell().textContent=sales?F.pct(r.total/sales*100):'—';}});
+    for(const v of r.values){const td=tr.insertCell();td.textContent=v?F.gbp0(v):'—';if(r.avg>0&&v>r.avg*1.5&&v-r.avg>1000)td.className='rk-hot';}
+    const t=tr.insertCell();t.textContent=F.gbp0(r.total);t.style.fontWeight='600';tr.insertCell().textContent=sales?F.pct(r.total/sales*100):'—';}
+  const tot=tb.insertRow();tot.className='rk-total';tot.insertCell().textContent='All costs shown';const n=g.length?g[0].values.length:0;
+  for(let i=0;i<n;i++)tot.insertCell().textContent=F.gbp0(sum(g.map((r)=>r.values[i])));tot.insertCell().textContent=F.gbp0(sum(g.map((r)=>r.total)));tot.insertCell().textContent=sales?F.pct(sum(g.map((r)=>r.total))/sales*100):'—';
+  const sr=tb.insertRow();sr.insertCell().textContent='Sales';for(const r of ms)sr.insertCell().textContent=F.gbp0(r.sales);sr.insertCell().textContent=F.gbp0(sales);sr.insertCell().textContent='';sr.className='rk-l-sub';});
 
+const BHM={sales:['Sales','gbp0',(t)=>t.sales],margin_x:['Net margin before set-up costs','pct',(t)=>t.sales?t.net_x/t.sales*100:null,'hi'],wages:['Wages % of sales','pct',(t)=>per(t,'wages')],fb:['Food and drink cost','pct',(t)=>per(t,'fb')],
+  brand:['Brand, commission, marketing and card fees','pct',(t)=>per(t,'brand')],maint:['Repairs and maintenance','pct',(t)=>per(t,'maint')],util:['Utilities','pct',(t)=>per(t,'util')],prop:['Rent, rates and insurance','pct',(t)=>per(t,'prop')],mgmt:['Management and group charges','pct',(t)=>per(t,'mgmt')]};
+dash.calc('bh_monthly',{inputs:['pl12_rows'],title:'Brandon Hall against the group by month',description:'The chosen measure for Brandon Hall, each hotel and the four together, month by month.',
+  fn:(pl)=>{const key=dash.params().bhm||'sales';const [label,fmt,fn,dir]=BHM[key]||BHM.sales;const bh=bhRows()||[];const months=pl.length?pl[0].months:[];
+    const ent=[['Brandon Hall',bh],...KEYS.map((k)=>[SHORT[HK[k]],pl.filter((r)=>r.hotel===HK[k])]),['Group (4 hotels)',pl]];
+    return ent.map(([name,rows])=>{const T=months.map((m,i)=>rows.length?totals(rows,[i]):null);const vals=T.map((t)=>t?fn(t):null);const stats=T.map((t)=>{const o={};if(t)for(const q in BHM)o[q]=BHM[q][2](t);return o;});const all=rows.length?fn(totals(rows,months.map((m,i)=>i))):null;const h6=rows.length?fn(totals(rows,[6,7,8,9,10,11])):null;return {name,vals,stats,all,h6,fmt,label,months,key};});}});
+dash.draw('bhc-head',(th)=>{const d=rowsOf('bh_monthly');th.replaceChildren();if(!Array.isArray(d)||!d.length)return;const tr=th.insertRow();for(const t of [d[0].label,...d[0].months.map(mLab),'Jun to Nov','12 months']){const c=document.createElement('th');c.textContent=t;tr.append(c);}});
+dash.draw('bhc-rows',(tb)=>{const d=rowsOf('bh_monthly');tb.replaceChildren();if(d==='error'){msg(tb,15,'This did not load.');return;}if(!d)return;
+  for(const r of d){const tr=tb.insertRow();if(r.name==='Brandon Hall')tr.className='rk-bhrow';if(r.name.startsWith('Group'))tr.className='rk-total';tr.insertCell().textContent=r.name;
+    for(const v of [...r.vals,r.h6,r.all]){const td=tr.insertCell();td.textContent=v==null||(r.fmt==='gbp0'&&!v)?'—':F[r.fmt](v);if(r.fmt==='pct'&&v!=null&&v<0)td.classList.add('rk-bad');}}});
+
+// Line charts on the Brandon Hall page, with every figure on hover
+const BH_GREEN='#416644';
+const LINE_ENTS=()=>[['Brandon Hall',BH_GREEN,null,3.2],...HOTELS.map((h,i)=>[SHORT[h],dash.colors[i%dash.colors.length],null,2]),['Group (4 hotels)','#5c6670','6 4',2]];
+const legend=(el,noGroup)=>{el.replaceChildren();for(const [n,c,da] of LINE_ENTS().filter((e)=>!(noGroup&&e[0].startsWith('Group')))){const s=document.createElement('span');const i=document.createElement('i');i.style.borderTopColor=c;if(da)i.style.borderTopStyle='dashed';s.append(i,document.createTextNode(n));el.append(s);}};
+const ABS=new Set(['sales','total_rev','room_rev','rooms_sold']);
+dash.draw('bhd-legend',(el)=>legend(el,ABS.has(dash.params().bhd)));dash.draw('bhc-legend',(el)=>legend(el,ABS.has(dash.params().bhm||'sales')));
+const tipTable=(tip,head,cols,rows,on)=>{tip.replaceChildren();const h=document.createElement('strong');h.textContent=head;tip.append(h);
+  const t=document.createElement('table');const hr=t.insertRow();for(const [k,l] of [['','Hotel'],...cols]){const th=document.createElement('th');th.textContent=l;if(k===on)th.className='on';hr.append(th);}
+  for(const [name,color,vals] of rows){const tr=t.insertRow();const a=tr.insertCell();a.textContent=name;a.style.color=color;a.style.fontWeight='600';
+    for(const [k] of cols){const td=tr.insertCell();td.textContent=vals[k];if(k===on)td.className='on';}}
+  tip.append(t);};
+// Draws lines for each entity over n points; tipFn(i) fills the tooltip for point i
+const lineChart=(el,{n,xLab,xLong,series,yFmt,clip,aria,tipFn})=>{
+  el.replaceChildren();el.style.position='relative';
+  const W=el.clientWidth||700,H=320,M={t:14,r:34,b:30,l:66};
+  const x=d3.scaleLinear().domain([0,Math.max(1,n-1)]).range([M.l,W-M.r]);
+  const all=series.flatMap((s)=>s.vals).filter((v)=>v!=null&&isFinite(v));
+  let lo=Math.min(0,d3.min(all)??0),hi=d3.max(all)??1;
+  if(clip){lo=Math.min(0,clip[0]);hi=clip[1];}
+  const y=d3.scaleLinear().domain([lo,hi*1.06||1]).nice().range([H-M.b,M.t]);
+  const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label',aria);
+  svg.append('g').attr('transform',`translate(${M.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(yFmt).tickSize(-(W-M.l-M.r))).call((g)=>{g.select('.domain').remove();g.selectAll('line').style('stroke','var(--cds-chart-grid)');g.selectAll('text').style('fill','#111');});
+  const every=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((W-M.l-M.r)/56))));
+  svg.append('g').attr('transform',`translate(0,${H-M.b})`).call(d3.axisBottom(x).tickValues(d3.range(0,n,every)).tickFormat((i)=>xLab(i))).call((g)=>{g.selectAll('line,path').style('stroke','var(--cds-chart-axis)');g.selectAll('text').style('fill','#111');});
+  const cid='clip'+Math.random().toString(36).slice(2);
+  svg.append('clipPath').attr('id',cid).append('rect').attr('x',M.l-4).attr('y',M.t-4).attr('width',W-M.l-M.r+8).attr('height',H-M.t-M.b+8);
+  const g=svg.append('g').attr('clip-path',`url(#${cid})`);
+  for(const s of [...series].reverse()){const pts=s.vals.map((v,i)=>[i,v]);
+    g.append('path').datum(pts).attr('fill','none').style('stroke',s.color).attr('stroke-width',s.width).attr('stroke-dasharray',s.dash).attr('stroke-linejoin','round')
+      .attr('d',d3.line().defined((p)=>p[1]!=null&&isFinite(p[1])).x((p)=>x(p[0])).y((p)=>y(p[1])));
+    if(s.width>3)g.selectAll(null).data(pts.filter((p)=>p[1]!=null&&isFinite(p[1]))).join('circle').attr('cx',(p)=>x(p[0])).attr('cy',(p)=>y(p[1])).attr('r',3).style('fill',s.color);}
+  const tip=document.createElement('div');tip.className='rk-tip';tip.style.display='none';el.append(tip);
+  const rule=svg.append('line').style('stroke','var(--cds-chart-reference)').attr('y1',M.t).attr('y2',H-M.b).style('opacity',0);
+  const dots=svg.append('g');
+  const show=(i)=>{rule.attr('x1',x(i)).attr('x2',x(i)).style('opacity',1);
+    dots.selectAll('circle').data(series.filter((s)=>s.vals[i]!=null&&isFinite(s.vals[i])&&y(s.vals[i])>=M.t-1&&y(s.vals[i])<=H-M.b+1)).join('circle').attr('cx',x(i)).attr('cy',(s)=>y(s.vals[i])).attr('r',4.5).style('fill','#fff').style('stroke',(s)=>s.color).attr('stroke-width',2);
+    tipFn(tip,i);tip.style.display='';const k=el.clientWidth/W;const sx=x(i)*k;const tw=tip.offsetWidth;
+    let left=sx+14;if(left+tw>el.clientWidth)left=sx-tw-14;tip.style.left=Math.max(0,left)+'px';tip.style.top='6px';};
+  const hide=()=>{tip.style.display='none';rule.style('opacity',0);dots.selectAll('circle').remove();};
+  svg.append('rect').attr('x',M.l).attr('y',M.t).attr('width',Math.max(0,W-M.l-M.r)).attr('height',H-M.t-M.b).attr('fill','transparent')
+    .on('pointermove',(ev)=>{const [px]=d3.pointer(ev);show(Math.max(0,Math.min(n-1,Math.round(x.invert(px)))));}).on('pointerleave',hide);
+};
+
+// Daily: Brandon Hall (Guestline) and the four hotels (manager reports)
+const DAYM={occ:['Occupancy',F.pct],adr:['ADR',F.gbp],revpar:['RevPAR',F.gbp],trevpar:['TRevPAR',F.gbp],room_rev:['Room revenue',F.gbp0],total_rev:['Total revenue',F.gbp0],rooms_sold:['Rooms sold',F.int]};
+dash.calc('bh_daily',{inputs:['hotel_daily'],title:'Brandon Hall and the group, day by day',description:'Occupancy, ADR, RevPAR, TRevPAR, revenue and rooms sold for each day of December, for Brandon Hall, each hotel and the four together.',
+  fn:(daily)=>{const num=(v)=>v===''||v==null?null:+v;
+    const k=(entity,date,rooms,sold,rr,tr)=>({entity,date,rooms_sold:sold,room_rev:rr,total_rev:tr,occ:rooms?sold/rooms*100:null,adr:sold?rr/sold:null,revpar:rooms?rr/rooms:null,trevpar:rooms?tr/rooms:null});
+    const out=daily.filter((r)=>r.date>='2026-12-01').map((r)=>k(SHORT[r.hotel]||r.hotel,r.date,num(r.rooms),num(r.occ),num(r.room_rev),num(r.total_rev)));
+    for(const [date,rs] of d3.group(daily.filter((r)=>r.date>='2026-12-01'),(r)=>r.date))out.push(k('Group (4 hotels)',date,d3.sum(rs,(r)=>num(r.rooms)),d3.sum(rs,(r)=>num(r.occ)),d3.sum(rs,(r)=>num(r.room_rev)),d3.sum(rs,(r)=>num(r.total_rev))));
+    const b=dash.data('brandon_daily');const R=window.BRANDON_ROOMS||115;
+    if(b.status==='ok'&&Array.isArray(b.data))for(const r of b.data)out.push(k('Brandon Hall',r.date,R,+r.rooms_sold,+r.room_rev,+r.total_rev));
+    return out;}});
+dash.draw('bhd-chart',(el)=>{const d=rowsOf('bh_daily');el.replaceChildren();if(d==='error'){const p=document.createElement('p');p.className='rk-err';p.textContent='The daily figures did not load.';el.append(p);return;}if(!d)return;
+  const m=dash.params().bhd||'occ';const [lab,fm]=DAYM[m]||DAYM.occ;
+  const dates=Array.from(new Set(d.map((r)=>r.date))).sort();const ix=new Map(d.map((r)=>[r.entity+'|'+r.date,r]));
+  const series=LINE_ENTS().filter((e)=>!(ABS.has(m)&&e[0].startsWith('Group'))).map(([name,color,da,w])=>({name,color,dash:da,width:w,vals:dates.map((dt)=>{const r=ix.get(name+'|'+dt);return r?r[m]:null;})}));
+  const day=(i)=>new Date(dates[i]+'T00:00:00Z');
+  lineChart(el,{n:dates.length,xLab:(i)=>d3.utcFormat('%-d %b')(day(i)),series,aria:`${lab} by day in December for Brandon Hall, each hotel and the group`,
+    yFmt:m==='occ'?(v)=>v+'%':m==='rooms_sold'?d3.format(',~s'):(v)=>'£'+d3.format(',~s')(v),
+    tipFn:(tip,i)=>{const cols=[['occ','Occ'],['adr','ADR'],['revpar','RevPAR'],['trevpar','TRevPAR'],['room_rev','Room rev'],['total_rev','Total rev'],['rooms_sold','Sold']];
+      tipTable(tip,d3.utcFormat('%A %-d %B')(day(i)),cols,LINE_ENTS().map(([name,color])=>{const r=ix.get(name+'|'+dates[i]);const v={};for(const [k] of cols)v[k]=r?DAYM[k][1](r[k]):'—';return [name,color,v];}),m);}});
+});
+dash.draw('bhd-foot',(p)=>{const d=rowsOf('bh_daily');if(!Array.isArray(d)){p.textContent='';return;}const b=d.filter((r)=>r.entity==='Brandon Hall');
+  const last=d3.max(d,(r)=>r.date);p.textContent=b.length?`Brandon Hall's daily figures are worked out from its Guestline month-to-date totals, so a day with a correction or refund can look low (for example a day where room revenue was adjusted). Figures to ${d3.utcFormat('%-d %B')(new Date(last+'T00:00:00Z'))}.`:'Brandon Hall\'s daily figures have not loaded yet, so only the four hotels are shown.';});
+
+// Monthly: the measure picked for the table, with the main ratios on hover
+dash.draw('bhc-chart',(el)=>{const d=rowsOf('bh_monthly');el.replaceChildren();if(d==='error'){const p=document.createElement('p');p.className='rk-err';p.textContent='This did not load.';el.append(p);return;}if(!Array.isArray(d)||!d.length)return;
+  const months=d[0].months,fmt=d[0].fmt,key=d[0].key;const col=new Map(LINE_ENTS().map(([n,c,da,w])=>[n,[c,da,w]]));
+  const series=d.filter((r)=>!(ABS.has(key)&&r.name.startsWith('Group'))).map((r)=>{const [c,da,w]=col.get(r.name)||['#888',null,2];return {name:r.name,color:c,dash:da,width:w,vals:r.vals.map((v)=>fmt==='gbp0'&&!v?null:v)};});
+  // Keep the scale readable: the four hotels in full, Brandon Hall from June (after opening)
+  let clip=null;if(fmt==='pct'){const vs=series.flatMap((s)=>s.name==='Brandon Hall'?s.vals.slice(6):s.vals).filter((v)=>v!=null&&isFinite(v));clip=[Math.max(-60,d3.min(vs)),Math.min(150,d3.max(vs))];}
+  const cols=[['sales','Sales'],['margin_x','Margin'],['wages','Wages'],['fb','F&B cost'],['brand','Brand'],['maint','Maint'],['util','Utilities'],['mgmt','Mgmt']];
+  lineChart(el,{n:months.length,xLab:(i)=>mLab(months[i]),series,clip,aria:`${d[0].label} by month for Brandon Hall, each hotel and the group`,
+    yFmt:fmt==='pct'?(v)=>v+'%':(v)=>'£'+d3.format(',~s')(v),
+    tipFn:(tip,i)=>tipTable(tip,d3.utcFormat('%B %Y')(new Date(months[i]+'-01T00:00:00Z'))+' · % of sales',cols,d.map((r)=>{const st=r.stats[i]||{};const v={};for(const [k] of cols)v[k]=k==='sales'?(st.sales?F.gbp0(st.sales):'—'):F.pct(st[k]);return [r.name,(col.get(r.name)||['#888'])[0],v];}),key)});
+});
 // Period pickers
 const bind=(id,key,def)=>{const s=document.getElementById(id);if(!s)return;s.value=dash.params()[key]||def;s.addEventListener('change',()=>dash.setParams({[key]:s.value===def?null:s.value}));};
-bind('ratio-period','rperiod','nov');bind('bh-period','bhp','dec');bind('bh-pl-period','bhpl','nov');
+bind('ratio-period','rperiod','nov');bind('bh-measure','bhm','sales');bind('bh-period','bhp','dec');bind('bh-pl-period','bhpl','nov');bind('bh-day-measure','bhd','occ');
 })();
 </script>
 <script>
