@@ -154,6 +154,9 @@
     <button type="button" role="tab" data-tab="costs-review" aria-selected="false">Cost review</button>
     <button type="button" role="tab" data-tab="pl" aria-selected="false">P&amp;L this month</button>
     <button type="button" role="tab" data-tab="supply" aria-selected="false">Suppliers</button>
+    <button type="button" role="tab" data-tab="fees" aria-selected="false">Management fees</button>
+    <button type="button" role="tab" data-tab="loans" aria-selected="false">Loans and finance</button>
+    <button type="button" role="tab" data-tab="payables" aria-selected="false">Bills to pay</button>
   </nav>
 
   <section class="rk-page" id="overview">
@@ -317,16 +320,12 @@
       <tbody data-draw="msup-rows"></tbody></table></div>
   </section>
 
-  <section id="mgmt" class="rk-card" data-embeddable>
-    <h2>Management fees and group charges</h2>
-    <p class="rk-sub">What each hotel pays to the management company (Estee Management) and to the other group companies, December 2025 to November 2026.</p>
-    <div class="rk-tw"><table data-source="mgmt_hotels" data-row-key="hotel">
-      <thead><tr><th>Hotel</th><th>Management fee</th><th>Accounting and sales charges</th><th>Staff costs recharged</th><th>Recharges received</th><th>Net group charges</th><th>% of sales</th><th>Fee now, per month</th></tr></thead>
-      <tbody data-draw="mgmt-rows"></tbody></table></div>
-    <h3 class="rk-h3">Group company bills since 1 November</h3>
-    <div class="rk-tw"><table data-source="mgmt_bills" data-row-key="key">
-      <thead><tr><th>Supplier</th><th>Hotel</th><th>Bill</th><th>Date</th><th>Net</th><th>With VAT</th><th>Still owed</th></tr></thead>
-      <tbody data-draw="mgmtb-rows"></tbody></table></div>
+  <section id="cpor" class="rk-card" data-embeddable>
+    <h2>Cost per occupied room, November 2026</h2>
+    <p class="rk-sub">November costs from Xero divided by rooms sold in November (from the daily reports), so hotels that sell more rooms compare fairly. Red marks the highest where it is at least 25% above the group average.</p>
+    <div class="rk-tw"><table data-source="cpor" data-row-key="line">
+      <thead><tr><th>Cost</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Group</th></tr></thead>
+      <tbody data-draw="cpor-rows"></tbody></table></div>
   </section>
 
   <section id="brand" class="rk-card" data-embeddable>
@@ -446,6 +445,85 @@
       </details>
   </section>
 
+  </section>
+
+  <section class="rk-page" id="fees" hidden>
+  <section id="fee-sum" class="rk-card" data-embeddable>
+    <h2>Management fee summary</h2>
+    <p class="rk-sub">Everything each hotel pays to Estee Management and the other group companies, December 2025 to November 2026, net of VAT. Recharges received are group charges booked as income at that hotel.</p>
+    <div class="rk-tiles">
+      <div class="rk-tile rk-at rk-at-dup"><div class="rk-lab">Management fees, 12 months</div><div class="rk-big" data-draw="fee-t-fee">—</div><div class="rk-chg" data-draw="fee-t-fee-n">—</div></div>
+      <div class="rk-tile rk-at rk-at-cost"><div class="rk-lab">Other group charges</div><div class="rk-big" data-draw="fee-t-oth">—</div><div class="rk-chg">Accounting and sales charges, staff recharges</div></div>
+      <div class="rk-tile rk-at rk-at-good"><div class="rk-lab">Net group charges, % of sales</div><div class="rk-big" data-draw="fee-t-pct">—</div><div class="rk-chg" data-draw="fee-t-pct-n">—</div></div>
+      <div class="rk-tile rk-at rk-at-spend"><div class="rk-lab">Management fee bills unpaid</div><div class="rk-big" data-draw="fee-t-owed">—</div><div class="rk-chg">From the bills since 1 November</div></div>
+    </div>
+    <div class="rk-tw" style="margin-top:12px"><table data-source="mgmt_hotels" data-row-key="hotel">
+      <thead><tr><th>Hotel</th><th>Management fee</th><th>Accounting and sales charges</th><th>Staff costs recharged</th><th>Recharges received</th><th>Net group charges</th><th>% of sales</th><th>Fee now, per month</th></tr></thead>
+      <tbody data-draw="mgmt-rows"></tbody></table></div>
+  </section>
+  <section id="fee-months" class="rk-card" data-embeddable>
+    <h2>Group charges month by month</h2>
+    <p class="rk-sub">The management fee went from £4,000 to £4,500 a month per hotel in July 2026. Accounting and sales charges of £583.33 a month started in May.</p>
+    <div class="rk-tw"><table class="rk-mtab" data-source="pl12_rows" data-row-key="hotel,account">
+      <thead data-draw="feem-head"></thead><tbody data-draw="feem-rows"></tbody></table></div>
+  </section>
+  <section id="fee-bills" class="rk-card" data-embeddable>
+    <h2>Group company bills since 1 November</h2>
+    <div class="rk-tw"><table data-source="mgmt_bills" data-row-key="key">
+      <thead><tr><th>Supplier</th><th>Hotel</th><th>Bill</th><th>Date</th><th>Net</th><th>With VAT</th><th>Still owed</th></tr></thead>
+      <tbody data-draw="mgmtb-rows"></tbody></table></div>
+  </section>
+  </section>
+
+  <section class="rk-page" id="loans" hidden>
+  <section id="loan-bs" class="rk-card" data-embeddable>
+    <h2>Balance sheet and borrowing, 30 November 2026</h2>
+    <p class="rk-sub">Each hotel's balance sheet totals from Xero at 30 November 2026. Xero gives totals only, so the loans inside each figure are not split out.</p>
+    <div class="rk-tw"><table data-source="balance_sheet" data-row-key="hotel">
+      <thead><tr><th>Hotel</th><th>Cash</th><th>Total assets</th><th>Due within a year</th><th>Due after a year</th><th>Total liabilities</th><th>Net worth</th><th>Working capital</th></tr></thead>
+      <tbody data-draw="bs-rows"></tbody></table></div>
+    <ul class="rk-flags">
+      <li>St Helens owes £5.63m due after more than a year, most likely the loan behind "Loan Repayment 56189718".</li>
+      <li>Darlington, Dumfries and Sheffield show negative balances due after a year (about −£284k to −£337k each). A liability shouldn't be negative, so something may have been posted to the wrong account. Ask the accountants to explain it.</li>
+      <li>Darlington, Dumfries and Sheffield owe £3.2m to £6.0m due within a year, far more than their cash. This is probably money owed to group companies. Ask for the split.</li>
+      <li>Darlington's net worth is −£2.78m.</li>
+    </ul>
+  </section>
+  <section id="loan-months" class="rk-card" data-embeddable>
+    <h2>Loan payments, interest and finance costs, month by month</h2>
+    <p class="rk-sub">Loan repayments, loan and HP interest, interest on late tax, and equipment leasing and hire from Xero, December 2025 to November 2026. Only St Helens posts loan repayments in its P&amp;L.</p>
+    <div class="rk-tiles">
+      <div class="rk-tile rk-at rk-at-dup"><div class="rk-lab">Loan repayments in the P&amp;L, 12 months</div><div class="rk-big" data-draw="ln-t-rep">—</div><div class="rk-chg" data-draw="ln-t-rep-n">—</div></div>
+      <div class="rk-tile rk-at rk-at-spend"><div class="rk-lab">Interest and penalties on tax</div><div class="rk-big" data-draw="ln-t-tax">—</div><div class="rk-chg">VAT interest, HMRC penalties, overdue tax</div></div>
+      <div class="rk-tile rk-at rk-at-cost"><div class="rk-lab">Equipment leasing and hire</div><div class="rk-big" data-draw="ln-t-lease">—</div><div class="rk-chg">12 months</div></div>
+    </div>
+    <div class="rk-tw" style="margin-top:12px"><table class="rk-mtab" data-source="pl12_rows" data-row-key="hotel,account">
+      <thead data-draw="lnm-head"></thead><tbody data-draw="lnm-rows"></tbody></table></div>
+    <p class="rk-sub">St Helens' repayments are irregular: £6,446 in December 2025, £23,239 in January, then £14,078 or £14,547 a month. If this is a capital-and-interest loan, only the interest belongs in the P&amp;L.</p>
+  </section>
+  <section id="loan-bills" class="rk-card" data-embeddable>
+    <h2>Finance and leasing bills since 1 November</h2>
+    <div class="rk-tw"><table data-source="finance_bills" data-row-key="key">
+      <thead><tr><th>Supplier</th><th>Hotel</th><th>Bill</th><th>Date</th><th>Net</th><th>With VAT</th><th>Still owed</th></tr></thead>
+      <tbody data-draw="finb-rows"></tbody></table></div>
+  </section>
+  </section>
+
+  <section class="rk-page" id="payables" hidden>
+  <section id="pay-sum" class="rk-card" data-embeddable>
+    <h2>Bills to pay</h2>
+    <p class="rk-sub">Unpaid bills dated since 1 November, with VAT, from Xero. Bills dated before November are not loaded here, so older debts won't show. Age is counted from the bill date to 21 December.</p>
+    <div class="rk-tw"><table data-source="payables" data-row-key="hotel">
+      <thead><tr><th>Hotel</th><th>Unpaid bills</th><th>Owed</th><th>Under 30 days</th><th>30 days or more</th><th>Largest supplier owed</th></tr></thead>
+      <tbody data-draw="pay-rows"></tbody></table></div>
+  </section>
+  <section id="pay-sup" class="rk-card" data-embeddable>
+    <h2 data-draw="paysup-title">Suppliers owed</h2>
+    <div class="rk-tw"><table data-source="payables_sup" data-row-key="supplier">
+      <thead><tr><th>Supplier</th><th>HI Darlington</th><th>HI Dumfries</th><th>Mercure Sheffield</th><th>St Helens</th><th>Total owed</th><th>Bills</th><th>Oldest bill</th></tr></thead>
+      <tbody data-draw="paysup-rows"></tbody></table></div>
+    <p class="rk-sub">Shows the 40 largest. The hotel filter shows only suppliers that hotel owes.</p>
+  </section>
   </section>
 
   <details id="notes">
@@ -815,7 +893,7 @@ dash.draw('check-rows',(tb)=>{
     const dt=(v)=>d3.utcFormat('%-d %b')(new Date(v+'T00:00:00Z'));for(const c of [r.check,r.supplier,SHORT[r.hotel]||r.hotel,r.bill_number,dt(r.bill_date),F.gbp(r.total),SHORT[r.other_hotel]||r.other_hotel,r.other_bill_number,dt(r.other_bill_date),F.gbp(r.other_total),r.status==='PAID'?'Paid':'Unpaid'])tr.insertCell().textContent=c;}
 });
 dash.draw('check-count',(el)=>{const d=dash.data('bill_checks');if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent='—';return;}el.textContent=d3.format(',')(d.data.length);});
-const TABS=['overview','actions','pl12','costs-review','pl','supply'];
+const TABS=['overview','actions','pl12','costs-review','pl','supply','fees','loans','payables'];
 const openTab=(t,push)=>{if(!TABS.includes(t))t='overview';
   document.querySelectorAll('.rk-page').forEach((p)=>{p.hidden=p.id!==t;});
   document.querySelectorAll('.rk-tabs [data-tab]').forEach((b)=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
@@ -1140,6 +1218,102 @@ dash.draw('dups-rows',(tb)=>{const d=rowsOf('dup_summary');tb.replaceChildren();
   const rs=d.filter((r)=>sel()==='All hotels'||r.hotels.includes(SHORT[sel()]));if(!rs.length){msg(tb,6,'Nothing to check.','rk-sub');return;}
   for(const r of rs){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.supplier));const b=document.createElement('span');b.className='rk-badge rk-r-'+r.risk;b.textContent=r.risk;tr.insertCell().append(b);
     tr.insertCell().textContent=r.supplier;const h=tr.insertCell();h.className='rk-wrap';h.textContent=r.hotels;tr.insertCell().textContent=F.int(r.bills);tr.insertCell().textContent=F.gbp0(r.value);const w=tr.insertCell();w.className='rk-wrap';w.textContent=r.why;}});
+})();
+</script>
+<script>
+/* Management fee, loans and finance, bills to pay, cost per occupied room */
+(function(){
+const F=window.rkFmt;
+const HK={darlington:'Holiday Inn Darlington North',dumfries:'Holiday Inn Dumfries',sheffield:'Mercure Sheffield Parkway',sthelens:'St Helens Hotel'};
+const KEYS=Object.keys(HK),HOTELS=Object.values(HK);
+const SHORT={'Holiday Inn Darlington North':'HI Darlington','Holiday Inn Dumfries':'HI Dumfries','Mercure Sheffield Parkway':'Mercure Sheffield','St Helens Hotel':'St Helens','All hotels':'All hotels'};
+const sel=()=>{const h=dash.params().hotel;return HOTELS.includes(h)?h:'All hotels';};
+const msg=(tb,n,t,cls)=>{const td=tb.insertRow().insertCell();td.colSpan=n;td.className=cls||'rk-err';td.textContent=t;};
+const sum=(a)=>a.reduce((x,y)=>x+(+y||0),0);
+const rowsOf=(id)=>{const d=dash.data(id);return d.status==='ok'&&Array.isArray(d.data)?d.data:(d.status==='error'?'error':null);};
+const mLab=(ym)=>d3.utcFormat('%b %y')(new Date(ym+'-01T00:00:00Z'));
+const BILLS=['bills_darlington','bills_dumfries','bills_sheffield','bills_sthelens'];
+const TODAY=Date.parse('2026-12-21T00:00:00Z');
+const age=(d)=>Math.round((TODAY-Date.parse(d+'T00:00:00Z'))/864e5);
+
+// Balance sheet at 30 November 2026, from Xero's balance sheet report (totals only).
+const BS=[
+ {hotel:'Holiday Inn Darlington North',cash:134681.67,assets:2925296.07,cur:6014144.11,noncur:-311487.19,liab:5702656.92,equity:-2777360.85,wc:-5776860.96},
+ {hotel:'Holiday Inn Dumfries',cash:306036.50,assets:3666602.08,cur:3803780.72,noncur:-284556.42,liab:3519224.30,equity:147377.78,wc:-3497452.40},
+ {hotel:'Mercure Sheffield Parkway',cash:225813.37,assets:4497548.68,cur:3183691.57,noncur:-336555.37,liab:2847136.20,equity:1650412.48,wc:-2921878.90},
+ {hotel:'St Helens Hotel',cash:217521.45,assets:11173058.57,cur:388577.20,noncur:5626282.95,liab:6014860.15,equity:5158198.42,wc:2485969.48}];
+dash.calc('balance_sheet',{inputs:[],title:'Balance sheet at 30 November 2026',description:'Cash, assets, liabilities, net worth and working capital for each hotel from Xero at 30 November 2026.',
+  fn:()=>{const t={hotel:'All hotels'};for(const k of ['cash','assets','cur','noncur','liab','equity','wc'])t[k]=sum(BS.map((r)=>r[k]));return [...BS,t];}});
+dash.calc('finance_bills',{inputs:BILLS,title:'Finance and leasing bills',description:'Bills since 1 November from lenders and leasing companies.',
+  fn:(...B)=>{const out=[];KEYS.forEach((k,i)=>{for(const b of (B[i]||[]))if(/loan|financ|leas|capital|funding|lombard|dll|de lage/i.test(b.supplier))out.push({...b,hotel:HK[k],key:k+'|'+b.bill_id});});return out.sort((a,b)=>d3.ascending(a.bill_date,b.bill_date));}});
+dash.calc('payables',{inputs:BILLS,title:'Unpaid bills by hotel',description:'Unpaid bills dated since 1 November by hotel, split by age, with the largest supplier owed.',
+  fn:(...B)=>{const out=KEYS.map((k,i)=>{const u=(B[i]||[]).filter((b)=>+b.due>0);const bySup=d3.rollups(u,(v)=>sum(v.map((b)=>b.due)),(b)=>b.supplier).sort((a,b)=>b[1]-a[1]);
+      return {hotel:HK[k],n:u.length,owed:sum(u.map((b)=>b.due)),young:sum(u.filter((b)=>age(b.bill_date)<30).map((b)=>b.due)),old:sum(u.filter((b)=>age(b.bill_date)>=30).map((b)=>b.due)),top:bySup[0]?bySup[0][0]+' ('+F.gbp0(bySup[0][1])+')':'—'};});
+    out.push({hotel:'All hotels',n:sum(out.map((r)=>r.n)),owed:sum(out.map((r)=>r.owed)),young:sum(out.map((r)=>r.young)),old:sum(out.map((r)=>r.old)),top:''});return out;}});
+dash.calc('payables_sup',{inputs:BILLS,title:'Suppliers owed',description:'Unpaid bills since 1 November grouped by supplier name with the amount owed at each hotel.',
+  fn:(...B)=>{const g=new Map();KEYS.forEach((k,i)=>{for(const b of (B[i]||[])){if(!(+b.due>0))continue;const key=b.supplier.toLowerCase().replace(/ltd|limited|\W/g,'').slice(0,12);const x=g.get(key)||{supplier:b.supplier,bills:0,oldest:b.bill_date,darlington:0,dumfries:0,sheffield:0,sthelens:0};
+      x[k]+=+b.due;x.bills++;if(b.bill_date<x.oldest)x.oldest=b.bill_date;g.set(key,x);}});
+    return Array.from(g.values()).map((x)=>({...x,total:x.darlington+x.dumfries+x.sheffield+x.sthelens})).sort((a,b)=>b.total-a.total);}});
+const CP=[['Wages and staff',/wage|employer|n\.i\.|\bni\b|pension|smp|statutory|employment allowance/i,'E'],['Food and drink cost',/food|beverage|drink/i,'C'],['Commission',/commission/i,'C'],['Laundry and linen',/laundry|linen|towel/i,'CE'],['Utilities',/electric|\bgas\b|water/i,'E'],['Cleaning and guest supplies',/clean|toiletr|consumable/i,'CE'],['Repairs and maintenance',/repair|maint|garden|machine/i,'E']];
+dash.calc('cpor',{inputs:['pl12_rows','hotel_periods'],title:'Cost per occupied room, November',description:'November Xero costs for the main cost lines divided by rooms sold in November.',
+  fn:(rows,periods)=>{const sold={};for(const h of HOTELS){const p=periods.find((q)=>q.hotel===h&&q.period==='Nov 2026 full month');sold[h]=p?+p.occ:null;}
+    const last=rows.length?rows[0].values.length-1:0;const out=[];
+    const line=(lab,f)=>{const o={line:lab};let tc=0,ts=0;for(const k of KEYS){const h=HK[k];const c=sum(rows.filter((r)=>r.hotel===h&&f(r)).map((r)=>r.values[last]));o[k]=sold[h]?c/sold[h]:null;tc+=c;ts+=sold[h]||0;}o.group=ts?tc/ts:null;out.push(o);};
+    for(const [lab,re,secs] of CP)line(lab,(r)=>secs.includes(r.section)&&re.test(r.account));
+    line('All costs',(r)=>r.section==='C'||r.section==='E');
+    const sales={line:'Sales per occupied room'};let s=0,n=0;for(const k of KEYS){const h=HK[k];const v=sum(rows.filter((r)=>r.hotel===h&&r.section==='I').map((r)=>r.values[last]));sales[k]=sold[h]?v/sold[h]:null;s+=v;n+=sold[h]||0;}sales.group=n?s/n:null;out.unshift(sales);
+    return out;}});
+
+// Draws
+const monthTable=(headName,rowsName,re,secs,labelFn)=>{
+  dash.draw(headName,(th)=>{const d=rowsOf('pl12_rows');th.replaceChildren();if(!Array.isArray(d)||!d.length)return;const tr=th.insertRow();for(const t of ['Hotel','Account',...d[0].months.map(mLab),'12 months']){const c=document.createElement('th');c.textContent=t;tr.append(c);}});
+  dash.draw(rowsName,(tb)=>{const d=rowsOf('pl12_rows');tb.replaceChildren();if(d==='error'){msg(tb,15,'The 12-month P&L did not load.');return;}if(!d)return;
+    const rs=d.filter((r)=>secs.includes(r.section)&&re.test(r.account)&&(sel()==='All hotels'||r.hotel===sel())).sort((a,b)=>d3.ascending(a.hotel,b.hotel)||d3.ascending(a.account,b.account));
+    if(!rs.length){msg(tb,15,'None.','rk-sub');return;}
+    for(const r of rs){const tr=tr0(tb,r);tr.insertCell().textContent=SHORT[r.hotel];tr.insertCell().textContent=labelFn?labelFn(r):r.account;const sign=r.section==='I'||r.section==='O'?-1:1;
+      for(const v of r.values){const td=tr.insertCell();td.textContent=v?F.gbp0(v*sign):'—';}const t=tr.insertCell();t.textContent=F.gbp0(sum(r.values)*sign);t.style.fontWeight='600';}
+    const tot=tb.insertRow();tot.className='rk-total';tot.insertCell().textContent='Total';tot.insertCell().textContent='';
+    for(let i=0;i<rs[0].values.length;i++){tot.insertCell().textContent=F.gbp0(sum(rs.map((r)=>r.values[i]*(r.section==='I'||r.section==='O'?-1:1))));}
+    tot.insertCell().textContent=F.gbp0(sum(rs.map((r)=>sum(r.values)*(r.section==='I'||r.section==='O'?-1:1))));});};
+const tr0=(tb,r)=>{const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.hotel)+','+encodeURIComponent(r.account));return tr;};
+monthTable('feem-head','feem-rows',/management charge|accounting & sales|inter ?company/i,['E','O'],(r)=>r.section==='O'?r.account+' (received)':r.account);
+monthTable('lnm-head','lnm-rows',/loan|hp interest|interest on overdue|hmrc|vat interest|leas|equipment hire/i,['E','I','O'],(r)=>r.section==='I'?r.account+' (in sales)':r.account);
+const t12=(re,secs)=>{const d=rowsOf('pl12_rows');if(!Array.isArray(d))return null;return sum(d.filter((r)=>secs.includes(r.section)&&re.test(r.account)&&(sel()==='All hotels'||r.hotel===sel())).map((r)=>sum(r.values)));};
+dash.draw('ln-t-rep',(el)=>{const v=t12(/loan repayment/i,['E']);el.textContent=v==null?'—':F.gbp0(v);});
+dash.draw('ln-t-rep-n',(el)=>{const v=t12(/loan repayment/i,['E']);el.textContent=v?'About '+F.gbp0(v/12)+' a month, St Helens only':'None posted for this hotel';});
+dash.draw('ln-t-tax',(el)=>{const v=t12(/hmrc|vat interest|interest on overdue/i,['E']);el.textContent=v==null?'—':F.gbp0(v);});
+dash.draw('ln-t-lease',(el)=>{const v=t12(/leas|equipment hire/i,['E']);el.textContent=v==null?'—':F.gbp0(v);});
+const pickM=()=>{const d=rowsOf('mgmt_hotels');return Array.isArray(d)?d.find((r)=>r.hotel===sel()):null;};
+dash.draw('fee-t-fee',(el)=>{const r=pickM();el.textContent=r?F.gbp0(r.fee):'—';});
+dash.draw('fee-t-fee-n',(el)=>{const r=pickM();el.textContent=r?'Now '+F.gbp0(r.now)+' a month'+(sel()==='All hotels'?' across the four':''):'—';});
+dash.draw('fee-t-oth',(el)=>{const r=pickM();el.textContent=r?F.gbp0(r.acct+r.staff):'—';});
+dash.draw('fee-t-pct',(el)=>{const r=pickM();el.textContent=r?F.pct(r.pct):'—';});
+dash.draw('fee-t-pct-n',(el)=>{const r=pickM();el.textContent=r?F.gbp0(r.net)+' after recharges received':'—';});
+dash.draw('fee-t-owed',(el)=>{const d=rowsOf('mgmt_bills');if(!Array.isArray(d)){el.textContent='—';return;}el.textContent=F.gbp0(sum(d.filter((b)=>/estee management/i.test(b.supplier)&&(sel()==='All hotels'||b.hotel===sel())).map((b)=>b.due)));});
+const hotelTable=(name,id,n,cells)=>dash.draw(name,(tb)=>{const d=rowsOf(id);tb.replaceChildren();if(d==='error'){msg(tb,n,'This did not load.');return;}if(!d)return;
+  for(const r of d){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.hotel));if(r.hotel==='All hotels')tr.className='rk-total';else if(r.hotel===sel())tr.className='rk-sel';
+    cells(r).forEach(([v,bad])=>{const td=tr.insertCell();td.textContent=v;if(bad)td.className='rk-bad';});}});
+hotelTable('bs-rows','balance_sheet',8,(r)=>[[SHORT[r.hotel]],[F.gbp0(r.cash)],[F.gbp0(r.assets)],[F.gbp0(r.cur)],[F.gbp0(r.noncur),r.noncur<0],[F.gbp0(r.liab)],[F.gbp0(r.equity),r.equity<0],[F.gbp0(r.wc),r.wc<0]]);
+hotelTable('pay-rows','payables',6,(r)=>[[SHORT[r.hotel]],[F.int(r.n)],[F.gbp0(r.owed)],[F.gbp0(r.young)],[F.gbp0(r.old),r.old>0],[r.top]]);
+const billTable=(name,id)=>dash.draw(name,(tb)=>{const d=rowsOf(id);tb.replaceChildren();if(d==='error'){msg(tb,7,'Bills did not load.');return;}if(!d)return;
+  const rs=d.filter((x)=>sel()==='All hotels'||x.hotel===sel());if(!rs.length){msg(tb,7,'None since 1 November.','rk-sub');return;}
+  for(const r of rs){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.key));
+    for(const c of [r.supplier,SHORT[r.hotel],r.bill_number,d3.utcFormat('%-d %b')(new Date(r.bill_date+'T00:00:00Z')),F.gbp(r.net),F.gbp(r.total)])tr.insertCell().textContent=c;
+    const td=tr.insertCell();td.textContent=r.due?F.gbp(r.due):'Paid';if(r.due&&r.due<r.total)td.className='rk-bad';}});
+billTable('finb-rows','finance_bills');
+dash.draw('paysup-title',(el)=>{el.textContent=sel()==='All hotels'?'Suppliers owed':'Suppliers '+sel()+' owes';});
+dash.draw('paysup-rows',(tb)=>{const d=rowsOf('payables_sup');tb.replaceChildren();if(d==='error'){msg(tb,8,'Bills did not load.');return;}if(!d)return;
+  const key=KEYS.find((k)=>HK[k]===sel());const rs=d.filter((r)=>!key||r[key]>0).slice(0,40);
+  for(const r of rs){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.supplier));tr.insertCell().textContent=r.supplier;
+    for(const k of KEYS){const td=tr.insertCell();td.textContent=r[k]?F.gbp0(r[k]):'—';if(k===key)td.classList.add('rk-selc');}
+    const t=tr.insertCell();t.textContent=F.gbp0(r.total);t.style.fontWeight='600';tr.insertCell().textContent=F.int(r.bills);
+    const o=tr.insertCell();const a=age(r.oldest);o.textContent=d3.utcFormat('%-d %b')(new Date(r.oldest+'T00:00:00Z'))+' ('+a+' days)';if(a>=30)o.className='rk-bad';}});
+dash.draw('cpor-rows',(tb)=>{const d=rowsOf('cpor');tb.replaceChildren();if(d==='error'){msg(tb,6,'This did not load.');return;}if(!d)return;
+  const key=KEYS.find((k)=>HK[k]===sel());
+  for(const r of d){const tr=tb.insertRow();tr.setAttribute('data-key',encodeURIComponent(r.line));if(r.line==='All costs'||r.line==='Sales per occupied room')tr.className='rk-total';tr.insertCell().textContent=r.line;
+    const vals=KEYS.map((k)=>r[k]);const hi=d3.max(vals);
+    for(const k of KEYS){const td=tr.insertCell();td.textContent=F.gbp(r[k]);if(r.line!=='Sales per occupied room'&&r[k]===hi&&r.group&&hi>=r.group*1.25)td.className='rk-bad';if(k===key)td.classList.add('rk-selc');}
+    tr.insertCell().textContent=F.gbp(r.group);}});
 })();
 </script>
 <script>
