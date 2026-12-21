@@ -27,6 +27,13 @@
           const v=line.split('\t');const r={bill_id:h+'-'+i};F.forEach((f,j)=>r[f]=v[j]==null?'':v[j]);
           r.net=+r.net||0;r.total=+r.total||0;r.due=+r.due||0;r.status=ST[r.status]||r.status;return r;});
       }
+      // Twelve months of Xero P&L: one line per hotel and account, with a value for each month.
+      if(!data.datasets.pl12){
+        const p=await db.collection('estee_dashboard').doc('pl12').get();
+        if(p.exists){const L=String(p.data().tsv||'').split('\n');const months=(L[0]||'').split('\t')[1].split(',');
+          data.datasets.pl12=L.slice(1).filter(Boolean).map((l)=>{const v=l.split('\t');
+            return {hotel:v[0],section:v[1],account:v[2],values:String(v[3]||'').split(',').map((x)=>x===''?0:+x),months};});}
+      }
       $('es-app').hidden=false;window.esteeLoad(data);
     }catch(err){
       $('es-app').hidden=true;$('es-login').hidden=false;document.body.classList.add('es-login-on');
