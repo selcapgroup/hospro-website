@@ -1,10 +1,38 @@
-/* Firebase settings for the Estee project (estee-d3067).
-   These values are not secret: access is controlled by the Firestore rules. */
-window.ESTEE_FIREBASE = {
-  apiKey: "AIzaSyAS5JHOGgN_auLHe4FSfoyBYjK2Y7nILkA",
-  authDomain: "estee-d3067.firebaseapp.com",
-  projectId: "estee-d3067",
-  appId: "1:391827654595:web:fa8a60d0e7681931fadf76"
-};
-window.ESTEE_LOGIN_DOMAIN = "estee.portal";
+/* Sign-in and data load for hospro.co.uk/estee. Uses the Estee Firebase project set in estee-config.js. */
+(function(){
+  const app=firebase.initializeApp(window.ESTEE_FIREBASE,'estee');
+  const domain=window.ESTEE_LOGIN_DOMAIN||'estee.portal';
+  const auth=app.auth(),db=app.firestore();
+  const $=(id)=>document.getElementById(id);
+  const toEmail=(u)=>{u=u.trim().toLowerCase();return u.includes('@')?u:u+'@'+domain;};
+  $('es-form').addEventListener('submit',async(e)=>{e.preventDefault();$('es-msg').textContent='';
+    try{await auth.signInWithEmailAndPassword(toEmail($('es-user').value),$('es-pass').value);}
+    catch(err){$('es-msg').textContent=err.code==='auth/too-many-requests'?'Too many attempts. Try again in a few minutes.':'That user name or password is not right.';}});
+  $('es-out').addEventListener('click',()=>auth.signOut());
+  auth.onAuthStateChanged(async(user)=>{
+    if(!user){$('es-app').hidden=true;$('es-login').hidden=false;return;}
+    $('es-login').hidden=true;$('es-who').textContent=user.email.replace('@'+domain,'');
+    try{
+      const snap=await db.collection('estee_dashboard').doc('snapshot').get();
+      if(!snap.exists)throw new Error('No data has been published yet.');
+      const data=JSON.parse(snap.data().json);
+      // Supplier bills are kept one document per hotel as tab-separated text.
+      const F=['supplier','bill_number','bill_date','net','total','due','status','paid_on'];
+      const ST={P:'PAID',A:'AUTHORISED',D:'DRAFT',S:'SUBMITTED'};
+      for(const h of ['darlington','dumfries','sheffield','sthelens']){
+        if(data.datasets['bills_'+h])continue;
+        const b=await db.collection('estee_dashboard').doc('bills_'+h).get();
+        if(!b.exists)continue;
+        data.datasets['bills_'+h]=String(b.data().tsv||'').split('\n').filter(Boolean).map((line,i)=>{
+          const v=line.split('\t');const r={bill_id:h+'-'+i};F.forEach((f,j)=>r[f]=v[j]==null?'':v[j]);
+          r.net=+r.net||0;r.total=+r.total||0;r.due=+r.due||0;r.status=ST[r.status]||r.status;return r;});
+      }
+      $('es-app').hidden=false;window.esteeLoad(data);
+    }catch(err){
+      $('es-app').hidden=true;$('es-login').hidden=false;
+      $('es-msg').textContent=err.code==='permission-denied'?'Your login does not have access to this dashboard.':String(err.message||err);
+      auth.signOut();
+    }
+  });
+})();
  
